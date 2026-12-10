@@ -2061,11 +2061,11 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   if(tab==='rank'){
     rankSub();
     const KS=[['pw','전투력'],['best','최고 레벨'],['top','최고 스테이지'],['cdx','도감 완성'],['kills','처치 수'],['hdmg','히데요시 딜']];
-    const rows=rankRows.filter(r=>r.nick||r.id===UID).sort((a,b)=>(b[rankKey]-a[rankKey])||(b.best-a.best));
+    const rows=rankRows.filter(r=>(r.nick||r.id===UID)&&(rankKey!=='hdmg'||r.hdmg>0)).sort((a,b)=>(b[rankKey]-a[rankKey])||(b.best-a.best));
     const val=(r,k)=>k==='pw'?fmt(r.pw):k==='top'?(r.top>=0?SN(r.top):'-'):k==='cdx'?r.cdx+' / '+MON.length:k==='kills'||k==='hdmg'?fmt(r[k]):'Lv.'+r[k];
     h=`<h2>랭킹</h2><p class="sub">이 게임을 하는 사람들의 기록이에요. 랭킹에는 실명 대신 직접 정한 아이디가 보여요. 1장 보스를 쓰러뜨리면 랭킹에 올라가고, 아이디를 정해야 다른 사람에게도 보여요.</p>${cloudRO?`<p class="sub" style="color:var(--red)">${esc(cloudMsg)}</p>`:''}${DB&&cloudOK&&!cloudRO?`<div class="row" style="margin-bottom:10px"><span>내 아이디: <b>${esc(S.nick||'아직 없음')}</b></span><button class="btn" id="nkOpen">아이디 ${S.nick?'변경':'정하기'}</button></div>`:''}
     <div class="seg" id="rk" style="margin-bottom:12px;flex-wrap:wrap">${KS.map(([k,n])=>`<button data-rk="${k}" aria-pressed="${rankKey===k}">${n}</button>`).join('')}</div>`+
-    (!DB?`<p class="sub">${esc(cloudMsg)}</p>`:!rankRows.length?`<p class="sub">${rankLoading?'불러오는 중…':'아직 기록이 없어요. 조금 플레이하면 첫 기록이 올라가요.'}</p>`:
+    (!DB?`<p class="sub">${esc(cloudMsg)}</p>`:rankRows.length&&!rows.length&&rankKey==='hdmg'?`<p class="sub">아직 히데요시에게 피해를 준 장수가 없어요. 9-5 보스를 3번 쓰러뜨리면 도전할 수 있어요.</p>`:!rankRows.length?`<p class="sub">${rankLoading?'불러오는 중…':'아직 기록이 없어요. 조금 플레이하면 첫 기록이 올라가요.'}</p>`:
     `${rkPod(rows.slice(0,3),val)}<ol class="rk">${rows.map((r,i)=>i<3?'':`<li class="${r.id===UID?'me':''}"><span class="rn">${i+1}</span><span class="rw2"><b>${esc((r.id===UID?S.nick||r.nick:r.nick)||'무명 장수')}${r.id===UID?' (나)':''}</b>${rankKey==='hdmg'&&i<3&&r.hdmg>0?`<small class="rt" style="color:#d89a00">「${HTL[i]}」</small>`:''}${r.tt>=0?`<small class="rt">「${TITLES[r.tt][0]}」</small>`:''}<small>최고 Lv.${r.best} · ${r.top>=0?SN(r.top)+' 도달':'-'} · 도감 ${r.cdx}/${MON.length} · 전사 ${fmt(r.dth)}회</small></span><span class="rv">${val(r,rankKey)}</span></li>`).join('')}</ol>`);
   }
   if(tab==='stat'){const t=ST(),hm=x=>{x=Math.floor(x/60);return x>=60?Math.floor(x/60)+'시간 '+x%60+'분':x+'분'},tp=topSt(),en=t.eo+t.ef,R=S.ry;
@@ -2208,6 +2208,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '흡혈은 이제 평타(월하 무기 효과 포함)로만 회복돼요. 스킬·함선 포격·출혈로는 회복하지 않아요.',
   '총통으로 무리를 칠 때 뒤 몹이 포탄이 닿기 전에 먼저 맞는 것처럼 보이던 연출을 고쳤어요.',
   '몹 도감 상세를 열어 둔 채 싸우면 처치 수·전리품이 바로바로 늘어나요.',
+  '랭킹 히데요시 딜 순위에는 히데요시에게 피해를 준 장수만 올라가요.',
   '업적 칭호 알림이 접속할 때마다 다시 뜨고, 통계(플레이 시간·강화 실패 등)가 접속할 때마다 0으로 돌아가던 문제를 고쳤어요.',
   '다른 기기에서 하다가 예전에 열어 둔 창으로 돌아오면 옛 기록이 새 기록을 덮어쓰던 문제를 고쳤어요. 이제 다른 기기 기록을 먼저 불러와요.',
   '알림이 게임 화면 위쪽에 떠요. 진귀 전리품·도감 완성·칭호 같은 중요한 소식은 금빛 배너로 더 오래, 새 전리품·새 장비·강화 성공·공훈 같은 좋은 소식은 금테로 보여요.',
@@ -2844,7 +2845,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796937823;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796938028;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
