@@ -849,10 +849,9 @@ const rkSpr=(sk,w)=>{w=Math.max(0,Math.min(9,w|0));const o={sprite:1,step:12,px:
 let rkPT=0;function rkPod(top,val){if(!top.length)return'';const ord=[top[1],top[0],top[2]],HJ=['壹','貳','參'],TR=[['#ffd76a','#a8801f'],['#e8ecf2','#8a8e96'],['#e0a868','#8a5a2a']],HH=[112,90,76];let miss=0;
   const DC='<svg viewBox="0 0 40 10" preserveAspectRatio="none" style="display:block;width:100%;height:9px"><rect width="40" height="10" fill="#2f7a5a"/><rect width="40" height="2" fill="#c8322a"/><rect y="8" width="40" height="2" fill="#1e3a6a"/>'+[6,20,34].map((x,i)=>`<circle cx="${x}" cy="5" r="2.4" fill="#f4e8c8"/><circle cx="${x}" cy="5" r="1.1" fill="${i===1?'#2a5aa0':'#c8322a'}"/>`).join('')+'<rect x="12" y="3" width="2" height="4" fill="#ffd76a"/><rect x="26" y="3" width="2" height="4" fill="#ffd76a"/></svg>';
   const col=r=>{if(!r)return '<div style="flex:1;max-width:126px"></div>';const i=top.indexOf(r),me=r.id===UID,sk=me?rkSk():r.sk||'',w=me?rkW():(r.w|0),ht=rankKey==='hdmg'&&r.hdmg>0,tt=me?(S.tt>=0&&tOpen(S.tt)?S.tt:-1):r.tt;
-    const key=(sk==='moon'?'rkM':sk==='red'?'rkR':'rkH')+Math.max(0,Math.min(5,w|0));if(!PXC[key])miss=1;
     const bd=ht?ttlB(HTL[i],3,-182):tt>=0&&TITLES[tt]?ttlB(TITLES[tt][0],TTIER(tt),-182):'';
     let st='';for(let k=0;k<Math.round(HH[i]/14);k++)st+=`<div style="height:14px;background:repeating-linear-gradient(90deg,#8c8478 0 26px,#6e675d 26px 28px);background-position:${k%2?14:0}px 0;border-bottom:2px solid #5a544a"></div>`;
-    return `<div style="flex:1;max-width:126px;text-align:center"><svg viewBox="-95 -205 210 212" style="overflow:visible;width:${i?118:150}px;height:${i?120:152}px;display:block;margin:0 auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))">${rkSpr(sk,w)}${bd}</svg><div style="color:#fff;font-weight:700;font-size:${i?13:15}px;text-shadow:1px 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((me?S.nick||r.nick:r.nick)||'무명 장수')}${me?' (나)':''}</div>
+    return `<div style="flex:1;max-width:126px;text-align:center"><svg viewBox="-95 -205 210 212" style="overflow:visible;width:${i?118:150}px;height:${i?120:152}px;display:block;margin:0 auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))">${(()=>{const f=rkSpr(sk,w);if(f.includes('<g opacity="0">'))miss=1;return f})()}${bd}</svg><div style="color:#fff;font-weight:700;font-size:${i?13:15}px;text-shadow:1px 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((me?S.nick||r.nick:r.nick)||'무명 장수')}${me?' (나)':''}</div>
     <div style="margin-top:6px"><div style="height:8px;margin:0 -4px;background:#3a2414;border:2px solid #1a0e08;border-bottom:0"></div>${DC}<div style="position:relative;border:2px solid #2a1a10;border-top:0;background:#7a7368;overflow:hidden">${st}<div style="position:absolute;left:50%;top:6px;transform:translateX(-50%);background:#1e1410;border:3px solid ${TR[i][0]};outline:2px solid #1a0e08;padding:3px 8px 4px;text-align:center;box-shadow:inset 0 0 0 1px ${TR[i][1]};max-width:90%"><b style="display:block;font-family:serif;font-size:${i?21:26}px;line-height:1;color:${TR[i][0]};text-shadow:1px 1px 0 #000">${HJ[i]}</b><span style="font-size:11px;font-weight:700;color:#f4e8c8;white-space:nowrap">${val(r,rankKey)}</span></div></div></div></div>`};
   const h=`<div style="background:linear-gradient(180deg,#1c1830,#3a2034 55%,#5a2c26);border:3px solid #2a1a10;box-shadow:4px 4px 0 #2a1a10;padding:14px 10px 0;margin-bottom:12px;overflow:hidden"><div style="display:flex;align-items:flex-end;justify-content:center;gap:6px">${ord.map(col).join('')}</div></div>`;
   if(miss&&rkPT<6){rkPT++;setTimeout(()=>{if(tab==='rank'){D.rank=1;render()}},700)}else if(!miss)rkPT=0;return h}
@@ -2328,6 +2327,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '흡혈은 이제 평타(월하 무기 효과 포함)로만 회복돼요. 스킬·함선 포격·출혈로는 회복하지 않아요.',
   '총통으로 무리를 칠 때 뒤 몹이 포탄이 닿기 전에 먼저 맞는 것처럼 보이던 연출을 고쳤어요.',
   '몹 도감 상세를 열어 둔 채 싸우면 처치 수·전리품이 바로바로 늘어나요.',
+  '랭킹 단상에 백의·호랑이 등 스킨과 류성룡, 월하 무기 외형이 기본 모습으로 보이던 문제를 고쳤어요.',
   '가방에서 강화할 때 상세 창이 닫히지 않아요.',
   '도감 단계 알림은 동·은·금 패로, 그 밖의 중요 알림은 붉은 인장이 찍힌 먹빛 패로 바뀌었어요.',
   '월광석 추가: 월하 무기는 이제 월광석으로만 강화해요. +11부터는 성공 확률이 10%에서 단계마다 0.5%p씩 낮아지지만(최저 3%) 기본 능력치가 13~17%씩 올라요. 월광석은 히데요시 실전 상자(높은 상자일수록 많이)와 월하 장비 분해로 얻어요. 9장 강화석을 월광석으로 바꿀 수도 있어요(가방 탭).',
@@ -2457,7 +2457,7 @@ async function rankSub(){
   if(!DB||rankLoading||Date.now()-rankAt<60000)return;rankLoading=true;rankUnsub=1;
   try{
     const d=await withTO(sbq(DB.from('rank').select('uid,nick,pw,hdmg,best,top,cdx,kills,dth,tt,sk,w').order('pw',{ascending:false}).limit(1000)));rankAt=Date.now();
-    rankRows=(d||[]).map(x=>{const n=v=>Math.max(0,Math.floor(+v||0));return{id:x.uid,nick:NICK.test(String(x.nick||''))?String(x.nick):'',best:n(x.best),top:Number.isInteger(x.top)&&x.top>=-1&&x.top<MON.length?x.top:-1,cdx:Math.min(MON.length,n(x.cdx)),kills:n(x.kills),dth:n(x.dth),tt:Number.isInteger(x.tt)&&x.tt>=0&&x.tt<TITLES.length?x.tt:-1,hdmg:n(x.hdmg),pw:n(x.pw),sk:['moon','red'].includes(x.sk)?x.sk:'',w:Number.isInteger(x.w)&&x.w>=0&&x.w<=5?x.w:0}});
+    rankRows=(d||[]).map(x=>{const n=v=>Math.max(0,Math.floor(+v||0));return{id:x.uid,nick:NICK.test(String(x.nick||''))?String(x.nick):'',best:n(x.best),top:Number.isInteger(x.top)&&x.top>=-1&&x.top<MON.length?x.top:-1,cdx:Math.min(MON.length,n(x.cdx)),kills:n(x.kills),dth:n(x.dth),tt:Number.isInteger(x.tt)&&x.tt>=0&&x.tt<TITLES.length?x.tt:-1,hdmg:n(x.hdmg),pw:n(x.pw),sk:typeof x.sk==='string'&&(SKID.includes(x.sk)||x.sk==='ryu'||(x.sk.startsWith('ryu_')&&RSKID.includes(x.sk.slice(4))))?x.sk:'',w:Number.isInteger(x.w)&&x.w>=0&&x.w<=9?x.w:0}});
   }catch(_){rankAt=Date.now()-45000}
   rankLoading=false;if(tab==='rank')render();
 }
@@ -2978,7 +2978,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796943638;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796945744;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
