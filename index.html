@@ -498,19 +498,19 @@ const fresh=()=>({skins:[],skin:'',rskins:[],rskin:'',rc:'y',gh:0,cms:0,gk:{},gf
 let bsel=-1,bfil=-1,bch=-1,gsel='weap',S=fresh(),L=true,tab='stage',mode='view',mob=null,spawnT=0,pT=0,deadT=0,sum=null;
 
 const UP=[
- ['reg','자동 체력 회복',l=>'초당 최대 체력의 '+(l*.02).toFixed(2)+'% 회복',300,20,1.35,null,0],
- ['spd','공격 속도',l=>'초당 '+(1+l*0.05).toFixed(2)+'회 공격',40,50,1.45,null,0],
+ ['reg','자동 체력 회복',l=>'+'+(l*.02).toFixed(2)+'%',300,20,1.35,null,0],
+ ['spd','공격 속도',l=>'+'+(l*.05).toFixed(2),40,50,1.45,null,0],
  ['cri','치명타 확률',l=>l+'%',60,50,1.45,null,0],
  ['cd','치명타 피해',l=>(150+l*3.5).toFixed(1).replace(/\.0$/,'')+'%',150,30,1.4,null,0],
- ['def','받는 피해 감소',l=>'받는 피해 -'+(l*.5).toFixed(1)+'%',60,30,1.4,null,0],
- ['lsu','생명력 흡수',l=>'준 피해의 '+(l*.2).toFixed(1)+'% 회복',50,40,1.45,null,0],
+ ['def','받는 피해 감소',l=>'-'+(l*.5).toFixed(1)+'%',60,30,1.4,null,0],
+ ['lsu','생명력 흡수',l=>(l*.2).toFixed(1)+'%',50,40,1.45,null,0],
  ['sk','스킬 피해',l=>'+'+l*3+'%',50,2e4,1.3,[['cri',20]],1],
  ['boss','보스 피해',l=>'+'+l*3+'%',50,2e4,1.3,[['spd',15]],1],
  ['aoe','범위 피해',l=>'+'+l*2+'%',25,3e4,1.3,[['cd',30]],1],
  ['msp','동시 스폰 확률',l=>'+'+l+'%p',20,3e4,1.3,[['lsu',15]],1],
  ['sl','시작 레벨',l=>'+'+l*2,10,1e5,1.5,[['reg',30]],1],
- ['xh','추가타',l=>l+'% 확률로 한 번 더 공격',20,2e5,1.3,[['boss',14]],2],
- ['xc','극치명',l=>'치명 100% 초과분 극치명 · 피해 '+(975+l*25)+'%',21,2e5,1.3,[['sk',14]],2],
+ ['xh','추가타',l=>l+'%',20,2e5,1.3,[['boss',14]],2],
+ ['xc','극치명',l=>(975+l*25)+'%',21,2e5,1.3,[['sk',14]],2],
  ['hpu','최대 체력',l=>'+'+l*3+'%',50,2e5,1.3,[['def',29]],2],
  ['rpu','환생 포인트',l=>'+'+l*2+'%',25,3e5,1.3,[['msp',12]],2]];
 const upOK=k=>(U(k)[6]||[]).every(([q,v])=>ul(q)>=v);
@@ -2797,7 +2797,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796906000;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796906134;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
