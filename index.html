@@ -619,14 +619,14 @@ function slotFor(it){
 }
 const better=it=>{const k=slotFor(it);return!S.g[k]||power(calc({...S.g,[k]:it}))>power(P)*1.0001};
 function addInv(it){if(S.inv.length>=invCap())return false;S.inv.push(it);return true}
-function equip(it,auto){if(HB){if(!addInv(it))S.inv.push(it);toast('히데요시전 중에는 장비를 바꿀 수 없어요');return}const k=slotFor(it),c=S.g[k];if(k==='ship'||k==='weap')setTimeout(()=>typeof drawScene==='function'&&drawScene(),0);if(auto&&!S.ng.includes(k))S.ng.push(k);S.g[k]=it;recalc();if(c&&auto&&autoDis(c))dis(c);else if(c&&!addInv(c))note('가방이 가득 차 '+iname(c)+'을(를) 잃었어요');S.hp=Math.min(S.hp,maxHp());dirty('gear','bag')}
+function equip(it,auto){if(HB){if(!addInv(it))S.inv.push(it);toast('히데요시전 중에는 장비를 바꿀 수 없어요');return}const k=slotFor(it),c=S.g[k];if(k==='ship'||k==='weap')setTimeout(()=>typeof drawScene==='function'&&drawScene(),0);if(auto&&!S.ng.includes(k))S.ng.push(k);S.g[k]=it;recalc();if(c&&auto&&autoDis(c))dis(c);else if(c&&!addInv(c)){dis(c);note('가방이 가득 차 '+iname(c)+'을(를) 분해했어요')}S.hp=Math.min(S.hp,maxHp());dirty('gear','bag')}
 const STONE=[1,5,25,125,625,3125],TCOST=100;
 const stones=c=>S.cm[c]||0;
 const ESS=[0,0,1,5,20,60];
 function dis(it){dis.cg=0;if(isU(it)||it.dg===1){const U=isU(it),e=it.e||0,g=U?BAL.cmDisU*(it.s+1):BAL.cmDis[it.r]*(it.s+1);let back=0;if(e){if(U){back=Math.floor(.8*BAL.cmCost[it.s]*e*(e+1)/2);S.cms=(S.cms||0)+back}else{back=Math.floor(.8*EB[it.r]*e*(e+1)/2);S.es[it.s]=esOf(it.s)+back}}S.cms=(S.cms||0)+g;dis.cg=g;dirty('dg');dirty('bag');return U?0:back}
   S.cm[it.s]=stones(it.s)+STONE[it.r];const e=it.e||0,back=e?Math.floor(.8*EB[it.r]*e*(e+1)/2):0;if(back)S.es[it.s]=esOf(it.s)+back;dirty('dg');return back}
 const slChk=f=>{const m=S[f]??1023,cb=(k,n,on)=>`<label class="adc"><input type="checkbox" data-slm="${f}" data-k="${k}" ${on?'checked':''}>${n}</label>`;return `<div class="adr">${cb('all','전체',m===1023)}${SL.map(([n],i)=>cb(i,n,m>>i&1)).join('')}</div>`};
-const autoDis=it=>S.ad&&it.r<=2&&!it.lk&&((S.adm??1023)>>it.sl&1);
+const autoDis=it=>S.ad&&it.r<=2&&!it.lk&&!(it.e>0)&&((S.adm??1023)>>it.sl&1);  // 잠긴 장비·강화한 장비는 자동 분해 안 함
 function gain(it){
   if(it.sl===9&&!S.shp.includes(it.s*10+it.r)){S.shp.push(it.s*10+it.r);dirty('codex')}
   if(better(it)){const on=(S.aem??1023)>>it.sl&1;if(S.ae&&on){equip(it,1);return 'eq'}if(!S.ae&&addInv(it)){dirty('bag');return 'bag'}}
@@ -2032,7 +2032,7 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
     <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="aeq" style="flex:none" ${S.ae?'checked':''}><span>더 강한 장비 자동 장착</span></label>${S.ae?slChk('aem'):''}
     <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="dcf" style="flex:none" ${S.dc?'checked':''}><span>신화 이상 분해 시 한 번 더 확인</span></label>
     <label class="chk" style="margin-bottom:8px"><input type="checkbox" id="adis" style="flex:none" ${S.ad?'checked':''}><span>영웅 이하 장비 자동 분해<br><small style="color:var(--mute);font-size:13px">새 장비가 지금 장비보다 좋으면 장착하고, 아니면 바로 분해해요. 자동 교체로 빠진 장비도 영웅 이하면 분해돼요. 이미 가방에 있는 장비와 잠긴 장비는 그대로 둬요.</small></span></label>${S.ad?slChk('adm'):''}
-    <p class="sub" id="binfo">${mode==='dis'?'탭하면 분해해서 그 장의 분해석(일반 1, 희귀 5개…, 100개면 던전 입장권 1장)과 강화석으로 바꿔요. 강화된 장비는 강화에 든 강화석의 80%를 돌려받아요. 잠긴 장비(자물쇠 표시)는 분해되지 않아요. 가방이 가득 차면 새 장비는 자동으로 분해돼요.':mode==='eq'?'탭하면 장착하고, 끼던 장비는 가방으로 들어가요.':'탭하면 장비 정보를 보여 줘요.'} <span style="color:#2e9b55">▲</span> 는 지금 장비보다 좋은 템이에요.</p>`+
+    <p class="sub" id="binfo">${mode==='dis'?'탭하면 분해해서 그 장의 분해석(일반 1, 희귀 5개…, 100개면 던전 입장권 1장)과 강화석으로 바꿔요. 강화된 장비는 강화에 든 강화석의 80%를 돌려받아요. 잠긴 장비(자물쇠 표시)와 강화한 장비는 자동 분해되지 않아요. 가방이 가득 차면 새 장비와 빠진 장비는 자동으로 분해돼요.':mode==='eq'?'탭하면 장착하고, 끼던 장비는 가방으로 들어가요.':'탭하면 장비 정보를 보여 줘요.'} <span style="color:#2e9b55">▲</span> 는 지금 장비보다 좋은 템이에요.</p>`+
     `<div class="seg bf" style="margin-bottom:6px;flex-wrap:wrap">${[[-1,'전체'],...STG.map((_,c)=>[c,(c+1)+'장'])].filter(([c])=>c<0||bch===c||S.inv.some(it=>it.s===c)).map(([c,n])=>`<button data-bc="${c}" aria-pressed="${bch===c}">${n} ${c<0?S.inv.length:S.inv.filter(it=>it.s===c).length}</button>`).join('')}</div>`+
     `<div class="seg bf" style="margin-bottom:10px;flex-wrap:wrap">${[[-1,'전체'],...SL.map((x,i)=>[i,x[0]])].map(([i,n])=>{const I0=S.inv.filter(it=>bch<0||it.s===bch),c=i<0?I0.length:I0.filter(it=>it.sl===i).length;return `<button data-bf="${i}" aria-pressed="${bfil===i}">${n} ${c}</button>`}).join('')}</div>`+
     (mode==='view'&&S.inv[bsel]?cmpBox(S.inv[bsel]):'')+
@@ -2214,6 +2214,8 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '흡혈은 이제 평타(월하 무기 효과 포함)로만 회복돼요. 스킬·함선 포격·출혈로는 회복하지 않아요.',
   '총통으로 무리를 칠 때 뒤 몹이 포탄이 닿기 전에 먼저 맞는 것처럼 보이던 연출을 고쳤어요.',
   '몹 도감 상세를 열어 둔 채 싸우면 처치 수·전리품이 바로바로 늘어나요.',
+  '강화한 장비는 영웅 이하라도 자동 분해되지 않아요(가방으로 가요).',
+  '자동 장착으로 빠진 장비가 가방이 가득 차서 사라지던 경우, 이제 분해 보상(분해석·강화석 반환)으로 바꿔 줘요.',
   '분해석도 다음 장으로 바꿀 수 있어요(10개 → 다음 장 1개, 가방의 강화석·분해석 표).',
   '장비 상세에서 강화로 늘어난 만큼을 능력치 옆 괄호(회색)로 보여 줘요. 예: 체력 +1,332 (+490).',
   '장비 상세의 강화 상승치(기본·특수 옵션·스킬 %)를 괄호 안 작은 회색 글씨로 정리했어요.',
@@ -2856,7 +2858,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796938696;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796938802;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
