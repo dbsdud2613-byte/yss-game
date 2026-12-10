@@ -155,7 +155,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;background:var(--
   <button role="tab" data-t="dg" aria-selected="false">던전</button>
   <button role="tab" data-t="rb" aria-selected="false">환생</button>
   <button role="tab" data-t="rank" aria-selected="false">랭킹</button>
-  <button role="tab" data-t="stat" aria-selected="false">기록</button>
+  <button role="tab" data-t="stat" aria-selected="false">칭호/통계</button>
   <button role="tab" data-t="save" aria-selected="false">설정</button>
 </nav>
 <main class="pane" id="pane"></main>
@@ -556,7 +556,7 @@ function ghList(){const o=[];for(const m of MON){const k=S.cx[m.id]?S.cx[m.id].k
   return o}
 let ghC=null,ghCT=0,ghSeen=null;
 function ghPend(){const n=performance.now();if(ghC&&n-ghCT<300)return ghC;if(!S.gk)S.gk={};const m={};for(const x of ghList())if(!S.gk[x[0]])m[x[0]]=x;ghC=m;ghCT=n;return m}
-const GHTAB={acct:'save',st:'stage',bs:'stage',cx:'codex',tt:'stat',ac:'stat',rc:'r_stage',r5:'r_cx',rA:'r_cx'},GHWHERE={save:'설정 탭',stage:'스테이지 탭',codex:'몹 도감 탭',stat:'기록 탭',r_stage:'류성룡 전선 탭',r_cx:'류성룡 유물 도감 탭'};
+const GHTAB={acct:'save',st:'stage',bs:'stage',cx:'codex',tt:'stat',ac:'stat',rc:'r_stage',r5:'r_cx',rA:'r_cx'},GHWHERE={save:'설정 탭',stage:'스테이지 탭',codex:'몹 도감 탭',stat:'칭호/통계 탭',r_stage:'류성룡 전선 탭',r_cx:'류성룡 유물 도감 탭'};
 function ghBd(keys){const m=ghPend();let t=0;const ks=keys.filter(k=>m[k]);ks.forEach(k=>t+=m[k][1]);return t?`<span class="ghbd" role="button" tabindex="0" data-ghk="${ks.join(',')}" aria-label="공훈 ${t} 받기">${GHI(16)}+${fmt(t)}</span>`:''}
 function ghCheck(){ghC=null;const m=ghPend(),ks=Object.keys(m),tb={};ks.forEach(k=>tb[GHTAB[k.replace(/[0-9_]+$/,'')]]=1);
   for(const b of $('tabs').children)b.classList.toggle('ghd',!!tb[b.dataset.t]);
@@ -1244,7 +1244,7 @@ function shopB0(){const g=S.gh||0,card=(x,ry)=>{const[k,nm,ds,pr,top]=x,own=(ry?
     const btn=on?`<button class="btn" disabled style="border-color:#c9a227;background:#c9a227;color:#2a1a10;opacity:1">착용 중</button>`:own?`<button class="btn" data-${a}skin="${k}">착용</button>`:g>=pr?`<button class="btn pri" data-${a}buy="${k}">구매 · ${fmt(pr)}</button>`:`<button class="btn" disabled style="opacity:.75">${GHI(13)} ${fmt(pr)}</button>`;
     const pvb=!own&&(!ry||(S.ry&&S.ry.on))?`<button class="btn shpv" data-pv="${k}" data-pvr="${ry?1:0}">미리보기</button>`:'';
     return `<div class="shc${top?' tp':''}${on?' on':''}"><svg viewBox="${ry?'-52 -162 128 166':'-62 -165 140 172'}" aria-hidden="true">${ry?rSkImg(k):heroSk(k,heroW(),'skin',{sprite:1,step:12})}</svg><b>${nm}</b>${btn}${pvb}</div>`};
-  return `<div class="shop"><div style="text-align:center">보유 공훈 ${GHI(22)} <b style="color:#c9a227;font-size:18px">${fmt(g)}</b>${(()=>{let t=0;for(const x of Object.values(ghPend()))t+=x[1];return t?`<br><small style="color:#b8322a">받을 공훈 ${fmt(t)} — 얻은 곳(스테이지·도감·기록 탭 등)의 메달을 눌러요</small>`:''})()}</div><small style="opacity:.75">외형만 바뀌고 능력치는 같아요. 공훈은 첫 클리어·도감·칭호·업적에서 얻어요.</small>
+  return `<div class="shop"><div style="text-align:center">보유 공훈 ${GHI(22)} <b style="color:#c9a227;font-size:18px">${fmt(g)}</b>${(()=>{let t=0;for(const x of Object.values(ghPend()))t+=x[1];return t?`<br><small style="color:#b8322a">받을 공훈 ${fmt(t)} — 얻은 곳(스테이지·도감·칭호/통계 탭 등)의 메달을 눌러요</small>`:''})()}</div><small style="opacity:.75">외형만 바뀌고 능력치는 같아요. 공훈은 첫 클리어·도감·칭호·업적에서 얻어요.</small>
     <div class="shsec"><b>이순신</b><button class="btn" data-skin="" ${!S.skin?'disabled':''}>기본 외형</button></div><div class="shg">${SKS.map(x=>card(x,0)).join('')}</div>
     <div class="shsec"><b>류성룡</b>${S.ry&&S.ry.on?`<button class="btn" data-rskin="" ${!S.rskin?'disabled':''}>기본 외형</button>`:''}</div>${S.ry&&S.ry.on?`<div class="shg">${RSKS.map(x=>card(x,1)).join('')}</div><small style="opacity:.7">스킨을 입으면 관직에 따른 관복 변화는 보이지 않아요.</small>`:'<div class="shlock">🔒 류성룡이 합류하면(8장) 열려요</div>'}</div>`}
 const auraV=()=>`<defs><radialGradient id="aur" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".45" stop-color="#d8c48a" stop-opacity=".28"/><stop offset=".75" stop-color="#9fb4d8" stop-opacity=".12"/><stop offset="1" stop-color="#9fb4d8" stop-opacity="0"/></radialGradient></defs>
@@ -2042,7 +2042,7 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   }
   if(tab==='stat'){const t=ST(),hm=x=>{x=Math.floor(x/60);return x>=60?Math.floor(x/60)+'시간 '+x%60+'분':x+'분'},tp=topSt(),en=t.eo+t.ef,R=S.ry;
     const row=a=>`<div class="gtot">${a.map(([n,v,c])=>`<div><small>${n}</small><b>${v}</b><small>${c||''}</small></div>`).join('')}</div>`;
-    h=`<h2>기록</h2>${ttHTML()}<h3 style="margin:18px 0 4px;font-size:20px">통계</h3><p class="sub">플레이 시간은 화면을 켜 둔 동안만 세요.</p>
+    h=`<h2>칭호/통계</h2>${ttHTML()}<h3 style="margin:18px 0 4px;font-size:20px">통계</h3><p class="sub">플레이 시간은 화면을 켜 둔 동안만 세요.</p>
     <h3 style="margin:10px 0 6px;font-size:16px">이순신</h3>${row([['플레이 시간',hm(t.pt),'시작 '+new Date(S.ep||Date.now()).toLocaleDateString()],['최고 레벨','Lv.'+S.best,'지금 Lv.'+S.lv],['최고 스테이지',tp>=0?SN(tp):'-',''],['환생',fmt(t.rb)+'회','전사 '+fmt(S.dth)+' · 백의종군 '+fmt(t.bj)],['처치',fmt(S.kills),'보스 '+fmt(t.bk)],['몹 도감 완성',MON.filter(m=>mDone(m.id)).length+' / '+MON.length,''],['히데요시 최고 피해',fmt(S.hbest||0),'도전 '+fmt(t.hb||0)+'회']])}
     <h3 style="margin:14px 0 6px">장비</h3>${row([...RN.slice(0,5).map((n,r)=>[n+' 획득',fmt(t.gi[r]||0)]),['강화',fmt(en)+'회',en?'성공 '+fmt(t.eo)+' · '+Math.round(t.eo/en*100)+'%':''],['강화석 획득',fmt(t.es)+'개','']])}
     ${R&&R.on?`<h3 style="margin:14px 0 6px">류성룡</h3>${row([['처치',fmt(R.kills||0),''],['최고 레벨','Lv.'+(R.best||1),''],['전사',fmt(R.dth||0)+'회','']])}`:''}`;
@@ -2163,7 +2163,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '<b>몹 도감 전리품</b>: 몹마다 전리품을 모아 동·은·금 단계를 올리면 보상과 칭호를 받아요.',
   '<b>아이디·비밀번호</b>를 만들면 다른 기기에서도 이어서 할 수 있어요(설정 탭). 비밀번호는 찾을 수 없으니 꼭 기억해 두세요.',
   '자리를 비운 동안 전투는 <b>최대 3시간</b>까지 진행돼요.',
-  '<b>기록 탭</b>이 생겼어요. 칭호(도감 칭호 + 업적 칭호)와 통계를 한곳에서 볼 수 있어요.',
+  '<b>칭호/통계 탭</b>이 생겼어요. 칭호(도감 칭호 + 업적 칭호)와 통계를 한곳에서 볼 수 있어요.',
   '<b>공훈과 스킨 상점</b>: 스테이지 첫 클리어·보스 첫 처치·도감·칭호·업적·류성룡 진행마다 공훈을 받아요. 받을 공훈이 생기면 그 스테이지·도감·칭호 카드 위에 메달이 떠요(탭에 금색 점). 눌러서 받으세요. 설정 탭에서 아이디를 만들면 공훈 100도 받아요. 장비 탭의 스킨 상점에서 이순신 6종·류성룡 5종 스킨을 살 수 있어요(외형만 바뀌어요).',
   '<b>강화</b>: 기본 능력치는 강화마다 +8~12%, 특수 옵션은 5단계마다 +5~10%, 장비 스킬 피해는 3단계마다 +3~7% 무작위로 올라요.',
   '특수 옵션 <b>체력 회복</b>이 <b>방어력</b>(맞을 때마다 피해를 일정량 줄임)으로 바뀌었어요.',
@@ -2800,7 +2800,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796907642;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796907994;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
