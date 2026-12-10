@@ -173,7 +173,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;background:var(--
 .dr.unk{--rc:var(--line);border-style:dashed}.dr .q{width:28px;height:28px;flex:none;display:grid;place-items:center;font-weight:700;color:var(--mute);border:1px dashed var(--line);border-radius:6px}
 .bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
 .ib{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;aspect-ratio:1;min-height:0;padding:4px;border-radius:9px;border:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 12%,var(--card))}
-.ib .ic{width:26px;height:26px}.enT{font-size:9px;color:#e07a10;margin-right:2px;font-weight:700}.chT{position:absolute;right:-2px;top:-2px;font-style:normal;font-size:9px;line-height:1;padding:2px 3px;border-radius:0 7px 0 6px;background:#3a3128;color:#f5ead2;font-weight:700;z-index:2;pointer-events:none}.ib span{font-size:11px;line-height:1;color:var(--ink);font-weight:700;white-space:nowrap}.ib .up{position:absolute;top:13px;right:3px;font-style:normal;font-size:11px;color:#2e9b55}
+.ib .ic{width:26px;height:26px}.enT{font-size:9px;margin-right:3px;font-weight:700;font-style:normal;text-shadow:-1px 0 0 #1a1410,1px 0 0 #1a1410,0 -1px 0 #1a1410,0 1px 0 #1a1410}.enS{position:absolute;left:4px;top:2px;font-size:11px;margin:0;z-index:1}.gsl .qs{top:16px}.enT.e1{color:#f4efe4}.enT.e2{color:#7ee08a}.enT.e3{color:#6cc0ff}.enT.e4{color:#d08cff;text-shadow:-1px 0 0 #1a1410,1px 0 0 #1a1410,0 -1px 0 #1a1410,0 1px 0 #1a1410,0 0 4px #b060ff}.enT.e5{color:#ffc030;text-shadow:-1px 0 0 #1a1410,1px 0 0 #1a1410,0 -1px 0 #1a1410,0 1px 0 #1a1410,0 0 5px #ff9a00;animation:enPl 1.6s ease-in-out infinite}.enT.e6{color:#ff5a4a;text-shadow:-1px 0 0 #1a1410,1px 0 0 #1a1410,0 -1px 0 #1a1410,0 1px 0 #1a1410,0 0 6px #ff2a1a;animation:enPl 1.1s ease-in-out infinite}.enT.e7{background:linear-gradient(90deg,#ff5a5a,#ffc030,#7ee08a,#6cc0ff,#d08cff,#ff5a5a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(1px 0 0 #1a1410) drop-shadow(-1px 0 0 #1a1410) drop-shadow(0 1px 0 #1a1410) drop-shadow(0 -1px 0 #1a1410) drop-shadow(0 0 3px #fff8);animation:enRb 2s linear infinite}@keyframes enPl{50%{filter:brightness(1.35)}}@keyframes enRb{to{background-position:200% 0}}@media (prefers-reduced-motion:reduce){.enT{animation:none!important}}.chT{position:absolute;right:-2px;top:-2px;font-style:normal;font-size:9px;line-height:1;padding:2px 3px;border-radius:0 7px 0 6px;background:#3a3128;color:#f5ead2;font-weight:700;z-index:2;pointer-events:none}.ib span{font-size:11px;line-height:1;color:var(--ink);font-weight:700;white-space:nowrap}.ib .up{position:absolute;top:13px;right:3px;font-style:normal;font-size:11px;color:#2e9b55}
 .gearg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.gs{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--rc);border-radius:10px;background:color-mix(in srgb,var(--rc) 10%,var(--card))}.gs .ic{width:32px;height:32px;flex:none}.gs span{display:flex;flex-direction:column;line-height:1.3}.gs small{font-size:12px;color:var(--mute)}.gs.emp{--rc:var(--line);border-style:dashed;color:var(--mute)}
 .cxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px 18px}.cxg h3{font-size:17px;margin:0 0 6px}.cxr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pt{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border:2px solid var(--line);border-radius:12px;background:var(--card);line-height:1.25}.pt:hover{border-color:var(--ink)}
@@ -1939,7 +1939,8 @@ function cmpBox(it){
   return `<div class="cmp"><div class="cc"><small>선택한 장비</small><div class="cb" style="--rc:${icol(it)}">${icon(it.sl,icol(it),it)}</div>${idesc(it)}</div>
   <div class="cc"><small>착용 중 (${SL[it.sl][0]}${k==='ring1'?' 1':k==='ring2'?' 2':''})</small>${cur?`<div class="cb" style="--rc:${icol(cur)}">${icon(cur.sl,icol(cur),cur)}</div>${idesc(cur)}`:'<div class="cb">-</div><b>비어 있음</b>'}</div>
   <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap"><button class="btn" data-lock="${S.inv.indexOf(it)}">${it.lk?'잠금 해제':'잠그기'}</button><button class="btn pri" data-eqsel="${S.inv.indexOf(it)}">장착하기</button></span></div></div>${enhUI(it).replace('id="enh"','data-benh="'+S.inv.indexOf(it)+'"')}`}
-function itemTile(it,extra=''){return `<button class="ib ${it.r>=3?'lg':''}" style="--rc:${icol(it)}" ${extra} title="${esc(iname(it))} · ${RN[it.r]} · ${istat(it)} · 품질 ${iq(it)}%" aria-label="${esc(iname(it))} ${RN[it.r]} ${istat(it)}">${qstar(it)}${icon(it.sl,icol(it),it)}<span>${it.e?`<b class="enT">+${it.e}</b>`:''}${fmt(ev(it))}</span>${better(it)?'<i class="up">▲</i>':''}${it.lk?'<i class="lk"></i>':''}${Number.isInteger(it.s)?`<i class="chT">${it.s+1}장</i>`:''}</button>`}
+const enC=e=>e>=30?'e7':e>=20?'e6':e>=15?'e5':e>=10?'e4':e>=7?'e3':e>=4?'e2':'e1';
+function itemTile(it,extra=''){return `<button class="ib ${it.r>=3?'lg':''}" style="--rc:${icol(it)}" ${extra} title="${esc(iname(it))} · ${RN[it.r]} · ${istat(it)} · 품질 ${iq(it)}%" aria-label="${esc(iname(it))} ${RN[it.r]} ${istat(it)}">${qstar(it)}${icon(it.sl,icol(it),it)}<span>${it.e?`<b class="enT ${enC(it.e)}">+${it.e}</b>`:''}${fmt(ev(it))}</span>${better(it)?'<i class="up">▲</i>':''}${it.lk?'<i class="lk"></i>':''}${Number.isInteger(it.s)?`<i class="chT">${it.s+1}장</i>`:''}</button>`}
 const done=m=>cx(m.id).d.length===TB[m.id].length;
 let mmId=null;
 const kBon=id=>Math.min(10,Math.floor(((S.cx[id]||{}).k||0)/100))/10;
@@ -1969,7 +1970,7 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   }
   if(tab==='gear'){
     const cell=g=>{const sl=GK.find(x=>x[0]===g)[1],it=S.g[g],lab=SL[sl][0]+(g==='ring1'?' 1':g==='ring2'?' 2':'');
-      return it?`<button class="gsl ${gsel===g?'sel':''} ${it.r>=3?'lg':''} ${S.ng.includes(g)?'nd':''}" data-gs="${g}" style="--rc:${icol(it)}" aria-label="${lab} ${esc(iname(it))}${S.ng.includes(g)?' 새 장비':''}">${qstar(it)}${icon(sl,icol(it),it)}<em>${it.e?`<b class="enT">+${it.e}</b>`:''}${fmt(ev(it))}</em>${Number.isInteger(it.s)?`<i class="chT">${it.s+1}장</i>`:''}</button>`
+      return it?`<button class="gsl ${gsel===g?'sel':''} ${it.r>=3?'lg':''} ${S.ng.includes(g)?'nd':''}" data-gs="${g}" style="--rc:${icol(it)}" aria-label="${lab} ${esc(iname(it))}${S.ng.includes(g)?' 새 장비':''}">${qstar(it)}${icon(sl,icol(it),it)}${it.e?`<b class="enT enS ${enC(it.e)}">+${it.e}</b>`:''}<em>${fmt(ev(it))}</em>${Number.isInteger(it.s)?`<i class="chT">${it.s+1}장</i>`:''}</button>`
               :`<button class="gsl emp" data-gs="${g}" aria-label="${lab} 비어 있음">${icon(sl,'#3a3128')}</button>`};
     const it=S.g[gsel],gl=SL[GK.find(x=>x[0]===gsel)[1]][0];
     h=`<h2>장비 정보</h2><div class="doll"><div class="dcol">${['helm','shoul','weap','neck','ring1'].map(cell).join('')}</div>
@@ -2169,6 +2170,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '몹 도감에 무리(2마리·3마리) 확률과 다음 해금까지 남은 처치 수를 보여 줘요.',
   '장비 칸에 몇 장 장비인지 보여 주고, 강화해도 기본 수치가 함께 보여요(+7 2.2만).',
   '충무 세트(던전 전설) 강화 성공 확률이 80%가 됐어요.',
+  '강화 단계 글자색이 단계마다 달라져요(+4 초록 · +7 파랑 · +10 보라 · +15 금빛 · +20 붉은빛 · +30 무지개).',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
@@ -2784,7 +2786,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796904340;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796904520;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
