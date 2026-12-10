@@ -1639,7 +1639,66 @@ const sekiV=()=>{const W='#6a4a2c',WD='#4a3220',WL='#8a6644',IR='#3a3a40';let s=
   s+=`<g stroke="#5a4028" stroke-width="3.5">${Array.from({length:8},(_,i)=>`<line x1="${-60+i*22}" y1="4" x2="${-78+i*22}" y2="30"/>`).join('')}</g>`;
   s+=`<path d="M-80,24 ${Array.from({length:12},()=>'q8,-5 16,0').join(' ')}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>`;
   return s};
-function spriteV2(m,c,d,l,k){if(m.n==='시마즈 요시히로')return shimazuV(m);
+// 왜장 개별 외형(4~8장 보스). 공통 틀: 등 깃발·미늘 갑옷·어깨 소데·손 무기
+const gBan=(bg,mon)=>`<rect x="20" y="-156" width="4" height="106" fill="#3a2414"/><path d="M24,-156 L56,-156 L56,-112 L24,-112Z" fill="${bg}"/><path d="M51,-156 L56,-156 L56,-112 L51,-112Z" fill="#000" opacity=".13"/>${mon}<rect x="24" y="-158" width="32" height="3" fill="#2a2a30"/>`;
+const gArm=(A,AL,L,G,sk)=>[-76,-71,-66,-61,-56,-51].map((y,i)=>R_(-17,y,34,4,i%2?A:AL)+R_(-17,y+3,34,1,L)).join('')+[-14,-7,0,7,13].map(x=>R_(x,-77,1.5,30,G,'.7')).join('')+`${R_(-17,-79,34,4,'#1a1210')}${R_(-12,-79,24,2,G)}`
+ +`<path d="M-20,-43 L20,-43 L23,-24 L-23,-24Z" fill="${sk||A}"/>${[-38,-33,-28].map(y=>R_(-22,y,44,1.5,L)).join('')}${[-11,0,11].map(x=>R_(x,-43,1.5,19,L)).join('')}${R_(-23,-26,46,2,G)}`;
+const gSode=(A,AL,L,E)=>`<path d="M-31,-81 L-14,-81 L-14,-54 L-33,-56Z" fill="${A}"/>${[-75,-69,-63,-58].map(y=>R_(-32,y,18,2,L)).join('')}${R_(-31,-81,17,3,E)}${R_(-32,-58,18,2,E)}${R_(-30,-80,3,24,AL)}<path d="M14,-80 L24,-80 L25,-58 L14,-56Z" fill="${A}"/>${[-75,-69,-63].map(y=>R_(14,y,11,2,L)).join('')}`;
+const gKata=(h,G,arm)=>`${R_(-23,-76,9,20,arm)}${R_(-23,-76,3,20,'#fff','.18')}<line x1="-18" y1="-56" x2="-64" y2="-116" stroke="#8a929a" stroke-width="5"/><line x1="-19" y1="-58" x2="-63" y2="-116" stroke="#f2f6f8" stroke-width="2"/><rect x="-27" y="-61" width="15" height="5" fill="${G}"/><line x1="-14" y1="-50" x2="-20" y2="-58" stroke="${h}" stroke-width="4"/>${[-52,-55].map(y=>R_(-18+(y+52)*.6,y,3,1.5,'#f4ecd6','.7')).join('')}${R_(-26,-59,12,10,arm)}${R_(-26,-59,12,2,'#fff','.25')}`;
+const gSpear=(arm,tas,side)=>`${R_(-23,-76,9,20,arm)}<line x1="-4" y1="-30" x2="-58" y2="-150" stroke="#5a3a1e" stroke-width="4"/><line x1="-5" y1="-32" x2="-57" y2="-148" stroke="#8a5a2e" stroke-width="1.5"/><path d="M-56,-146 L-66,-168 L-61,-170 L-54,-150Z" fill="#c8ccd2"/><path d="M-61,-170 L-66,-168 L-62,-160Z" fill="#f2f6f8"/>${side?`<path d="M-55,-146 L-44,-156 L-42,-153 L-52,-142Z" fill="#c8ccd2"/>`:''}<rect x="-57" y="-146" width="6" height="4" fill="${tas}"/><path d="M-54,-142 l-3,10 l3,-2 l2,8 l2,-10Z" fill="${tas}"/>${R_(-28,-70,11,10,arm)}${R_(-28,-70,11,2,'#fff','.25')}`;
+function konishiV(m){const A='#1e1c24',AL='#2e2c36',L='#0e0c12',G='#d0a840',GL='#ffe08a',GD='#8a6a20',IV='#ece0b8',IVD='#c8b480';
+  const back=gBan('#f4ecd6',`<circle cx="40" cy="-134" r="10" fill="${G}"/><circle cx="40" cy="-134" r="10" fill="none" stroke="${GD}" stroke-width="2"/>${[[36,-137],[44,-137],[40,-130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#1a1410"/>`).join('')}`);
+  let armor=gArm(A,AL,L,G);
+  armor+=`<path d="M-17,-80 L-8,-80 L-10,-44 L-24,-24 L-26,-30Z" fill="${IV}"/><path d="M-17,-80 L-14,-80 L-21,-30 L-26,-30Z" fill="${IVD}"/>${[[-14,-70],[-16,-58],[-19,-44],[-22,-34]].map(([x,y])=>R_(x,y,3,3,G)).join('')}<path d="M10,-80 L18,-80 L26,-26 L16,-28Z" fill="${IV}"/><path d="M20,-60 L26,-26 L22,-26Z" fill="${IVD}"/>${[[13,-66],[17,-50],[20,-38]].map(([x,y])=>R_(x,y,3,3,G)).join('')}`;
+  armor+=gSode(A,AL,L,G);
+  const hat=`<path d="M-15,-100 Q-12,-122 2,-123 Q18,-121 20,-100Z" fill="${A}"/><path d="M-15,-100 Q-12,-118 -3,-122 L-3,-117 Q-9,-112 -11,-100Z" fill="#3c3a46"/>${[-6,0,6,12].map(x=>R_(x,-118+Math.abs(x-3)/2,1.5,16,'#0a0a10')).join('')}
+<path d="M-26,-103 L22,-103 L26,-94 L-30,-94Z" fill="#2a2632"/>${[-98].map(y=>R_(-29,y,55,2,'#14121a')).join('')}${[-26,-18,14,20].map(x=>R_(x,-101,3,3,'#c8302a')).join('')}
+<path d="M-30,-104 L-22,-104 L-26,-90 L-34,-92Z" fill="#2a2632"/><path d="M-32,-100 L-25,-100" stroke="#c8302a" stroke-width="2"/>
+<path d="M2,-112 C20,-118 30,-136 26,-156 L31,-156 C36,-134 26,-112 4,-106Z" fill="${G}"/><path d="M26,-156 L31,-156 L29,-150Z" fill="${GL}"/><path d="M5,-110 C20,-116 28,-132 27,-148" stroke="${GL}" stroke-width="1.3" fill="none"/><path d="M-6,-108 C-14,-112 -20,-120 -20,-128 L-16,-127 C-15,-120 -10,-114 -4,-111Z" fill="${GD}"/>
+<circle cx="-1" cy="-112" r="8" fill="${G}"/><circle cx="-1" cy="-112" r="8" fill="none" stroke="${GD}" stroke-width="1.5"/>${[[-4,-114],[2,-114],[-1,-109]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#1a1410"/>`).join('')}${R_(-6,-118,2,2,GL)}`;
+  const face=`${R_(-11,-96,8,2,'#2a1a10')}${R_(-11,-83,7,1.5,'#3a2414')}${R_(-12,-86,2,3,'#3a2414')}`;
+  return humV2(m,A,'#14121a',{back,armor,hat:hat+face,front:gKata('#2a8a7a',G,A)})}
+function katoV(m){const S='#a6aab2',SL='#cdd1d8',SD='#6e727a',K2='#1a1a1e',G='#c8a040',R='#c8302a';
+  const back=gBan('#f4ecd6',`<circle cx="40" cy="-134" r="9" fill="none" stroke="#1a1410" stroke-width="5"/><rect x="28" y="-121" width="24" height="2" fill="#1a1410" opacity=".0"/>`);
+  let armor=gArm(S,SL,K2,'#e8e8ec','#2a2a30');armor+=gSode(K2,'#3a3a42','#0a0a0e',S);
+  const hat=`<path d="M-15,-100 L18,-100 L26,-150 Q22,-158 12,-156 L-8,-112Z" fill="${S}"/><path d="M-15,-100 L-8,-112 L12,-156 Q6,-154 2,-148 L-9,-104Z" fill="${SL}"/><path d="M18,-100 L26,-150 Q25,-153 22,-154 L13,-100Z" fill="${SD}"/>${[-110,-122,-134,-146].map((y,k)=>`<path d="M${-6+k*5},${y} L${16+k*3},${y-2}" stroke="${SD}" stroke-width="1"/>`).join('')}
+<circle cx="10" cy="-126" r="6" fill="${R}"/><rect x="8" y="-129" width="2" height="2" fill="#ff8a7a"/>
+<path d="M-24,-103 L22,-103 L26,-92 L-28,-92Z" fill="${K2}"/>${R_(-27,-97,52,2,S)}<path d="M-28,-104 L-20,-104 L-24,-90 L-32,-92Z" fill="${K2}"/>${R_(-30,-100,8,2,G)}`;
+  const face=`<path d="M-13,-97 L-3,-95 L-3,-94 L-13,-95Z" fill="#1a1410"/><path d="M-13,-86 L-2,-87 L10,-86 L10,-78 L6,-70 L-4,-66 L-14,-68 L-15,-78Z" fill="#1a1410"/><path d="M-12,-86 L-2,-85 L-1,-83 L-12,-83Z" fill="#2e2018"/>${R_(-9,-81,6,1.5,'#6a3a24')}${[-12,-6,0,5].map(x=>R_(x,-75,1.5,6,'#3a2a22')).join('')}`;
+  return humV2(m,S,'#2a2a30',{back,armor,hat:hat+face,front:gSpear(K2,R,1)})}
+function todoV(m){const K2='#16161c',KL='#34343f',N='#1e2a5a',NL='#2e3e7a',G='#d0a840',GL='#ffe08a';
+  const back=gBan('#f4ecd6',`<path d="M40,-144 C34,-144 30,-138 33,-133 C28,-134 28,-126 34,-126 C33,-122 38,-120 40,-124 C42,-120 47,-122 46,-126 C52,-126 52,-134 47,-133 C50,-138 46,-144 40,-144Z" fill="#1a1410"/><rect x="39" y="-126" width="2" height="8" fill="#1a1410"/>`);
+  let armor=gArm(K2,KL,'#06060a','#7a86a8');
+  armor+=`<path d="M-17,-80 L-8,-80 L-11,-44 L-25,-24 L-27,-30Z" fill="${N}"/><path d="M-17,-80 L-14,-80 L-22,-30 L-27,-30Z" fill="${NL}"/><path d="M-8,-80 L-11,-44 L-14,-44 L-11,-80Z" fill="${G}"/>${[[-16,-68],[-19,-56],[-21,-46],[-24,-35]].map(([x,y],k)=>R_(x,y,4,2,k%2?GL:G)+R_(x+1,y+2,2,2,G)).join('')}<path d="M10,-80 L18,-80 L26,-26 L16,-28Z" fill="${N}"/><path d="M10,-80 L13,-80 L19,-28 L16,-28Z" fill="${G}"/>${[[18,-62],[21,-44]].map(([x,y])=>R_(x,y,3,3,G)).join('')}`;
+  armor+=gSode(K2,KL,'#06060a','#7a86a8');
+  const hat=`<path d="M-44,-152 L-6,-120 L-2,-124 L-40,-156Z" fill="${K2}"/><path d="M-44,-152 L-40,-156 L-46,-157Z" fill="${KL}"/><path d="M40,-156 L4,-124 L8,-120 L44,-152Z" fill="${K2}"/><path d="M44,-152 L40,-156 L46,-157Z" fill="${KL}"/><path d="M-41,-154 L-5,-123" stroke="${KL}" stroke-width="1"/>
+<path d="M-14,-100 L-12,-132 Q0,-142 12,-132 L16,-100Z" fill="${K2}"/><path d="M-14,-100 L-12,-132 Q-8,-136 -4,-138 L-6,-104Z" fill="${KL}"/><path d="M8,-134 Q12,-132 13,-128 L16,-100 L12,-100Z" fill="#0a0a0e"/>${R_(-12,-112,27,2,'#0a0a0e')}
+<rect x="-18" y="-108" width="6" height="7" fill="${K2}"/><rect x="14" y="-108" width="6" height="7" fill="${K2}"/>${R_(-17,-107,2,2,KL)}
+<path d="M-22,-103 L20,-103 L24,-94 L-26,-94Z" fill="${N}"/>${R_(-25,-98,48,2,G)}`;
+  const face=`${R_(-12,-96,8,2,'#1a1410')}<path d="M-13,-84 L-6,-85 L-3,-83 L-8,-82 L-13,-81Z" fill="#1a1410"/>${R_(-8,-80,4,5,'#1a1410')}`;
+  const front=`${R_(-23,-76,9,20,N)}<path d="M-40,-146 Q-58,-80 -38,-12" stroke="#3a2414" stroke-width="4.5" fill="none"/><path d="M-40,-146 Q-58,-80 -38,-12" stroke="#6a4424" stroke-width="1.5" fill="none"/>${[-120,-96,-60,-36].map(y=>R_(-53+Math.abs(y+80)/7,y,6,2,'#d8c080')).join('')}<line x1="-40" y1="-146" x2="-38" y2="-12" stroke="#e8e0cc" stroke-width="1"/>${R_(-54,-76,10,9,'#3a2414')}${R_(-30,-66,10,9,SK)}${R_(-30,-60,10,3,SKD)}<line x1="-28" y1="-63" x2="-52" y2="-71" stroke="#c8ccd2" stroke-width="2"/>`;
+  return humV2(m,K2,'#0a0a10',{back,armor,hat:hat+face,front})}
+function wakiV(m){const N='#24336a',NL='#34488c',L='#0e1430',G='#d8b040',GL='#ffe890',GD='#9a7a1a',K2='#18181e';
+  const ring=(cx,cy,r,c,w)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  const back=gBan('#f4ecd6',ring(34,-134,7,'#1a1410',2.5)+ring(46,-134,7,'#1a1410',2.5));
+  let armor=gArm(N,NL,L,G);armor+=gSode(N,NL,L,G);
+  const hat=`<path d="M-15,-100 Q-14,-121 3,-122 Q19,-121 20,-100Z" fill="${K2}"/><path d="M-15,-100 Q-13,-117 -4,-121 L-4,-116 Q-10,-111 -11,-100Z" fill="#34343e"/>${R_(-14,-108,33,2,'#0a0a0e')}
+<path d="M-26,-103 L22,-103 L26,-93 L-30,-93Z" fill="${N}"/>${[-99,-96].map(y=>R_(-29,y,55,1.5,L)).join('')}${R_(-29,-103,55,2,G)}<path d="M-30,-104 L-22,-104 L-26,-90 L-34,-92Z" fill="${N}"/>${R_(-33,-102,9,2,G)}
+${ring(-9,-118,8,GD,4.5)}${ring(5,-118,8,GD,4.5)}${ring(-9,-118,8,G,3)}${ring(5,-118,8,G,3)}<path d="M-1,-124 A8,8 0 0 1 -1,-112" stroke="${G}" stroke-width="3" fill="none"/>${R_(-14,-125,3,2,GL)}${R_(1,-125,3,2,GL)}${R_(-4,-108,6,5,G)}`;
+  const face=`${R_(-12,-96,8,2,'#1a1410')}<path d="M-13,-85 L-4,-86 L-2,-84 L-13,-82Z" fill="#1a1410"/>${R_(-10,-81,5,4,'#1a1410')}`;
+  return humV2(m,N,'#141c3c',{back,armor,hat:hat+face,front:gSpear(N,'#c8302a',0)})}
+function kuruV(m){const R='#a8242a',RL='#cc3a34',RD='#6a1418',L='#3a080c',G='#d8b040',GL='#ffe890',GD='#9a7a1a',K2='#16161a';
+  const back=gBan('#f4ecd6',`<path d="M32,-142 L48,-142 L51,-139 L51,-127 L48,-124 L32,-124 L29,-127 L29,-139Z" fill="none" stroke="#1a1410" stroke-width="2.5"/>${[-138,-133,-128].map((y,k)=>R_(34+k,y,12-k*2+(k==2?4:0),2.5,'#1a1410')).join('')}`);
+  let armor=gArm(R,RL,L,G,RD);
+  armor+=`<path d="M-33,-84 L-12,-84 L-12,-52 L-36,-54Z" fill="${R}"/>${[-78,-72,-66,-60].map(y=>R_(-35,y,23,2.5,L)).join('')}${R_(-33,-84,21,4,K2)}${R_(-31,-83,17,2,G)}${R_(-36,-56,24,3,G)}${R_(-33,-82,3,28,RL)}<path d="M14,-80 L25,-80 L26,-56 L14,-54Z" fill="${R}"/>${[-75,-69,-63].map(y=>R_(14,y,12,2,L)).join('')}${R_(14,-80,11,2,G)}`;
+  const hat=`<path d="M-15,-100 Q-13,-121 3,-122 Q19,-121 20,-100Z" fill="${K2}"/><path d="M-15,-100 Q-13,-117 -4,-121 L-4,-116 Q-10,-111 -11,-100Z" fill="#36363e"/>${[-4,3,10].map(x=>R_(x,-120,1.5,18,'#0a0a0e')).join('')}
+<path d="M-26,-103 L22,-103 L26,-95 L-30,-95Z" fill="${R}"/>${R_(-29,-99,54,2,L)}${R_(-27,-103,50,2,K2)}<path d="M-32,-105 L-22,-105 L-26,-88 L-38,-90Z" fill="${R}"/>${R_(-37,-103,13,2,G)}${R_(-36,-96,11,2,L)}
+<path d="M-10,-108 L-24,-128 L-30,-150 L-24,-150 L-19,-130 L-6,-112Z" fill="${G}"/><path d="M8,-108 L22,-128 L28,-150 L22,-150 L17,-130 L4,-112Z" fill="${GD}"/><path d="M-30,-150 L-24,-150 L-27,-144Z" fill="${GL}"/><path d="M-21,-128 L-27,-146" stroke="${GL}" stroke-width="1.3"/>${[[-22,-136],[20,-136]].map(([x,y])=>R_(x,y,3,3,GL,'.8')).join('')}
+<path d="M-10,-110 L8,-110 L6,-102 L-8,-102Z" fill="${G}"/>${R_(-4,-108,5,4,'#c8302a')}`;
+  const face=`${R_(-12,-96,8,2,'#1a1410')}<path d="M-14,-90 L-4,-90 L4,-88 L10,-88 L10,-78 L-14,-78Z" fill="${K2}"/><path d="M-14,-90 L-6,-90 L-6,-86 L-14,-86Z" fill="#2e2e36"/><path d="M-16,-88 L-12,-86 L-12,-82Z" fill="${K2}"/>${R_(-12,-83,8,1.5,'#d8d0c0')}${R_(-12,-85,3,1.5,'#d8d0c0')}${R_(-10,-80,5,1,'#5a1418')}${[-6,-2,2].map(x=>R_(x,-79,1.5,3,'#26262c')).join('')}`;
+  return humV2(m,R,RD,{back,armor,hat:hat+face,front:gKata(K2,G,R)})}
+const GENV={'고니시 유키나가':konishiV,'가토 기요마사':katoV,'도도 다카토라':todoV,'와키자카 야스하루':wakiV,'구루시마 미치후사':kuruV};
+function spriteV2(m,c,d,l,k){if(m.n==='시마즈 요시히로')return shimazuV(m);if(GENV[m.n])return GENV[m.n](m);
   if(k==='beast'||k==='tiger')return beastV2(m,c,d,l);if(k==='snake')return snakeV2(c,d,l);if(k==='crab')return crabV2(c,d,l);if(k==='shark')return sharkV2(c,d,l,m.boss);
   if(k==='ship'||k==='bigship')return shipV2(c,k==='bigship');if(k==='samurai'||k==='general')return samuraiV2(m,c,d,k==='general');return soldierV2(m,c,d)}
 function spriteV(m){if(m.kind==='hide')return hideV();const c=m.col,d=shade(c,.62),l=shade(c,1.4),k=m.kind;return spriteV2(m,c,d,l,k);
@@ -2261,6 +2320,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '흡혈은 이제 평타(월하 무기 효과 포함)로만 회복돼요. 스킬·함선 포격·출혈로는 회복하지 않아요.',
   '총통으로 무리를 칠 때 뒤 몹이 포탄이 닿기 전에 먼저 맞는 것처럼 보이던 연출을 고쳤어요.',
   '몹 도감 상세를 열어 둔 채 싸우면 처치 수·전리품이 바로바로 늘어나요.',
+  '왜장 다섯(고니시·가토·도도·와키자카·구루시마)이 저마다 다른 투구·갑옷·무기를 갖췄어요.',
   '보스 기운을 픽셀 그림으로 새로 그렸어요(장별 불꽃·연기·물보라·번개·소용돌이).',
   '히데요시 개편: 3분 동안 쌓은 총 피해로 겨뤄요. 피해가 쌓이면 페이즈가 올라가요(2 공격력·공격 속도 상승, 3 소환, 4 대포, 5 광폭화). 혼자는 2페이즈까지, 3페이즈부터는 협공. 실전은 하루 5번, 끝나면 도달 페이즈에 따라 공훈 상자(나무·청동·은·금·옥). 연습은 무제한(기록·보상 없음).',
   '강화한 장비는 영웅 이하라도 자동 분해되지 않아요(가방으로 가요).',
@@ -2907,7 +2967,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796941364;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796941716;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
