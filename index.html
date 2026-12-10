@@ -224,7 +224,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;background:var(--
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:4px 0 8px;padding:10px;border:2px solid var(--ink);background:var(--card);font-size:13px;line-height:1.45;box-shadow:3px 3px 0 #0003}
 .cc{display:flex;flex-direction:column;gap:3px}.cc>small{color:var(--mute);font-size:12px}.cc .skl{font-size:12px}
 .cb{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--rc,var(--line));background:color-mix(in srgb,var(--rc,#888) 12%,var(--card))}.cb .ic{width:32px;height:32px}
-.cd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:8px;font-weight:700}.cd.up{color:#2e9b55}.cd.dn{color:var(--red)}
+.cd{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:8px;font-weight:700}.cd.up{color:#2e9b55}.cd.dn{color:var(--red)}
 .res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.rs{display:flex;gap:8px;align-items:center;padding:6px 10px;border:2px solid var(--line);background:var(--card);box-shadow:3px 3px 0 #0002}.rs small{display:block;color:var(--mute);font-size:12px}.rs b{font-size:16px}
 .gem{width:18px;height:18px;flex:none;background:#3fb0e0;box-shadow:inset -4px -4px 0 #1f6f9a,inset 3px 3px 0 #bfeaff;transform:rotate(45deg) scale(.8)}.gem.st{background:#a89a86;box-shadow:inset -4px -4px 0 #6e6252,inset 3px 3px 0 #e0d6c6}
 details.help{margin:6px 0 8px;border:1px dashed var(--line);padding:4px 10px;font-size:13px}details.help summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--mute)}details.help ul{margin:4px 0 8px;padding-left:18px;line-height:1.55}
@@ -1945,7 +1945,7 @@ function cmpBox(it){
   const k=slotFor(it),cur=S.g[k],np=power(calc({...S.g,[k]:it})),op=power(P),d=Math.round((np/op-1)*1000)/10;
   return `<div class="cmp"><div class="cc"><small>선택한 장비</small><div class="cb" style="--rc:${icol(it)}">${icon(it.sl,icol(it),it)}</div>${idesc(it)}</div>
   <div class="cc"><small>착용 중 (${SL[it.sl][0]}${k==='ring1'?' 1':k==='ring2'?' 2':''})</small>${cur?`<div class="cb" style="--rc:${icol(cur)}">${icon(cur.sl,icol(cur),cur)}</div>${idesc(cur)}`:'<div class="cb">-</div><b>비어 있음</b>'}</div>
-  <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap"><button class="btn" data-lock="${S.inv.indexOf(it)}">${it.lk?'잠금 해제':'잠그기'}</button><button class="btn pri" data-eqsel="${S.inv.indexOf(it)}">장착하기</button></span></div></div>${enhUI(it).replace('id="enh"','data-benh="'+S.inv.indexOf(it)+'"')}`}
+  <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap;gap:6px;margin-left:auto"><button class="btn" style="white-space:nowrap" data-lock="${S.inv.indexOf(it)}">${it.lk?'잠금 해제':'잠금'}</button><button class="btn" style="white-space:nowrap" data-bdis="${S.inv.indexOf(it)}" ${it.lk?'disabled':''}>분해</button><button class="btn pri" style="white-space:nowrap" data-eqsel="${S.inv.indexOf(it)}">장착</button></span></div></div>${enhUI(it).replace('id="enh"','data-benh="'+S.inv.indexOf(it)+'"')}`}
 const enC=e=>e>=30?'e7':e>=20?'e6':e>=15?'e5':e>=10?'e4':e>=7?'e3':e>=4?'e2':'e1';
 function itemTile(it,extra=''){return `<button class="ib ${it.r>=3?'lg':''}" style="--rc:${icol(it)}" ${extra} title="${esc(iname(it))} · ${RN[it.r]} · ${istat(it)} · 품질 ${iq(it)}%" aria-label="${esc(iname(it))} ${RN[it.r]} ${istat(it)}">${qstar(it)}${icon(it.sl,icol(it),it)}<span>${it.e?`<b class="enT ${enC(it.e)}">+${it.e}</b>`:''}${fmt(ev(it))}</span>${better(it)?'<i class="up">▲</i>':''}${it.lk?'<i class="lk"></i>':''}${Number.isInteger(it.s)?`<i class="chT">${it.s+1}장</i>`:''}</button>`}
 const done=m=>cx(m.id).d.length===TB[m.id].length;
@@ -2089,6 +2089,7 @@ $('pane').addEventListener('click',async e=>{
   else if(t.dataset.mon!==undefined){monDetail(+t.dataset.mon)}
   else if(t.dataset.m){mode=t.dataset.m;bsel=-1;render()}
   else if(t.dataset.benh!==undefined){enhInv(+t.dataset.benh)}else if(t.dataset.cv!==undefined){esConv(+t.dataset.cv,false)}else if(t.dataset.cva!==undefined){esConv(+t.dataset.cva,true)}else if(t.dataset.eqsel!==undefined){const i=+t.dataset.eqsel,it=S.inv[i];if(it){S.inv.splice(i,1);equip(it);bsel=-1;toast(iname(it)+' 장착');hud();render()}}
+  else if(t.dataset.bdis!==undefined){const i=+t.dataset.bdis,it=S.inv[i];if(!it)return;if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc){if(!(disArm&&disArm.it===it&&Date.now()-disArm.t<3000)){disArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}}disArm=null;S.inv.splice(i,1);const back=dis(it);undo=null;bsel=-1;toast(iname(it)+' 분해'+(back?' · 강화석 '+back+'개 반환':'')+(dis.cg?' · 충무강화석 +'+dis.cg:''));hud();render();save()}
   else if(t.dataset.lock!==undefined){const it=S.inv[+t.dataset.lock];if(it){it.lk=!it.lk;if(!it.lk)delete it.lk;toast(it.lk?'잠갔어요. 분해되지 않아요':'잠금을 풀었어요');save();render()}}
   else if(t.dataset.glock){const it=S.g[t.dataset.glock];if(it){it.lk=!it.lk;if(!it.lk)delete it.lk;toast(it.lk?'잠갔어요. 가방으로 빠져도 분해되지 않아요':'잠금을 풀었어요');save();render()}}
   else if(t.dataset.bf!==undefined){bfil=+t.dataset.bf;render()}
@@ -2182,6 +2183,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '랭킹: 1장 보스를 쓰러뜨리면 올라가고, 아이디를 정한 사람만 다른 사람에게 보여요.',
   '스킨 상점에서 미리보기를 누르면 게임 화면에서 10초 동안 입어 볼 수 있어요.',
   '몹이 공격을 회피했을 때 피해 숫자가 같이 뜨던 문제를 고쳤어요.',
+  '가방에서 장비를 눌러 상세를 볼 때 바로 분해할 수 있어요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
@@ -2798,7 +2800,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796906401;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796906898;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
