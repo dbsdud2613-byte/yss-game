@@ -281,6 +281,7 @@ const BAL={
  RP:[.125,.05,.01,.005,.001,0],
  UDROP:.005,
  LP:[.04,.04,.0068,.0024,.00028],
+ dgLoot:1.5,    // 던전·토벌전에서 전리품 확률 배율(2026-12-10 사용자 결정)
  // 오프라인 보상 최대 시간(시간)
  offH:3,
  // 업적 칭호(동물 처치(1~3장)·왜군 처치(4~9장)·환생(전사+백의종군)·강화 실패·플레이 시간·히데요시 도전·새벽 3시 접속(숨김)): 조건 수치,
@@ -531,7 +532,7 @@ const LOOTN=["들개 털","부러진 송곳니","들개 발톱","질긴 들개 �
 const LP=BAL.LP,ltT=id=>{const b=(S.lt||{})[id]|0;return(b&7)!==7?0:(b&15)!==15?1:b!==31?2:3};
 const MBK=['xp','xp','drop','drop','aoe','sk','sk','boss','boss'],MBV={xp:[[.03,.06,.1],[.05,.1,.15]],drop:[[.02,.04,.07],[.04,.07,.12]],aoe:[[.02,.04,.08],[.04,.07,.12]],sk:[[.03,.06,.1],[.05,.1,.15]],boss:[[.03,.06,.1],[.05,.1,.15]]};
 const ttT=i=>i>=NTC?(tOpen(i)?1:0):Math.min(...(i<9?CMON(i):MON).map(m=>ltT(m.id)));
-function lootRoll(m){if(!S.lt)S.lt={};const b0=S.lt[m.id]|0,t0=ltT(m.id),mul=1+kBon(m.id);let b=b0;for(let i=0;i<5;i++)if(!(b>>i&1)&&Math.random()<LP[i]*mul)b|=1<<i;if(b!==b0){const q0=[m.s,9].map(ttT);S.lt[m.id]=b;dirty('codex');if(L)toast('전리품 획득: '+LOOTN[m.id*5+[0,1,2,3,4].find(i=>(b^b0)>>i&1)]);const t1=ltT(m.id);if(t1>t0){recalc();if(L){setTimeout(()=>toast('도감 '+TQN[t1]+' 단계! '+m.n),1600);[m.s,9].forEach((i,j)=>{const q=ttT(i);if(q>q0[j]){if(!S.nt.includes(i))S.nt.push(i);updDots()}if(q>q0[j])setTimeout(()=>toast('칭호 '+(q0[j]?'강화':'획득')+': '+TITLES[i][0]+' ('+TQN[q]+' 단계)'),3200)})}}}}
+function lootRoll(m,dg){if(!S.lt)S.lt={};const b0=S.lt[m.id]|0,t0=ltT(m.id),mul=(1+kBon(m.id))*(dg?BAL.dgLoot:1);let b=b0;for(let i=0;i<5;i++)if(!(b>>i&1)&&Math.random()<LP[i]*mul)b|=1<<i;if(b!==b0){const q0=[m.s,9].map(ttT);S.lt[m.id]=b;dirty('codex');if(L)toast('전리품 획득: '+LOOTN[m.id*5+[0,1,2,3,4].find(i=>(b^b0)>>i&1)]);const t1=ltT(m.id);if(t1>t0){recalc();if(L){setTimeout(()=>toast('도감 '+TQN[t1]+' 단계! '+m.n),1600);[m.s,9].forEach((i,j)=>{const q=ttT(i);if(q>q0[j]){if(!S.nt.includes(i))S.nt.push(i);updDots()}if(q>q0[j])setTimeout(()=>toast('칭호 '+(q0[j]?'강화':'획득')+': '+TITLES[i][0]+' ('+TQN[q]+' 단계)'),3200)})}}}}
 const mDone=id=>ltT(id)>=1;
 // 전리품 도감 표시용: 단계 이름·색, 등급 이름·색, 아이콘, 모은 개수
 const ttHTML=()=>`<h3 style="margin:14px 0 4px;font-size:20px">칭호</h3><p class="sub" style="margin-bottom:6px">장착은 하나(머리 위에 표시), 보유 효과는 얻은 칭호 모두 적용돼요.</p><h4 class="tth">도감 칭호 <small>한 장의 몹이 모두 동 이상이면 얻고, 단계에 따라 강해져요</small></h4><div class="tts">${TITLES.slice(0,NTC).map(ttCard).join('')}</div><h4 class="tth">업적 칭호 <small>조건은 거의 다 왔을 때 드러나요</small></h4><div class="tts">${TITLES.slice(NTC).map((t,k)=>ttCard(t,NTC+k)).join('')}</div>`;
@@ -722,9 +723,9 @@ function kill(){
   if(up){S.best=Math.max(S.best,S.lv);dirty('rb');if(L)SND.play('lv'),note('레벨 업! Lv.'+S.lv+' · 체력 50% 회복')}
   if(P.sk.ration){S.hp=Math.min(maxHp(),S.hp+maxHp()*(P.sk.ration>1?.1:.05));if(L)floatT(300,120,'+'+SKN('ration',P.sk.ration),'#7be08a')}
   if(sum)sum.k++;
-  if(o!==mob){drop(m,!!o.dg);lootRoll(m);esDrop(m);if(o.dg&&S.dg){S.dg.k++;dirty('dg')}if(pkOn()&&o.x!=null)pkDead.push({m:o.m,x:o.x,y:o.gy,sc:PKS});pack.splice(pack.indexOf(o),1);if(L)pkRedraw();return}
+  if(o!==mob){drop(m,!!o.dg);lootRoll(m,!!o.dg);esDrop(m);if(o.dg&&S.dg){S.dg.k++;dirty('dg')}if(pkOn()&&o.x!=null)pkDead.push({m:o.m,x:o.x,y:o.gy,sc:PKS});pack.splice(pack.indexOf(o),1);if(L)pkRedraw();return}
   {const mb=$('mbar');if(mb)mb.setAttribute('width',0);const mg=$('mobg');if(mg)mg.classList.add('dead')}
-  const wasDg=mob.dg;if(pkOn()&&mob.slot!=null)pkDead.push({m:mob.m,x:pkS[mob.slot],y:null,sc:mob.m.boss?.95:PKS});bowC=0;drop(m,wasDg);lootRoll(m);esDrop(m);mob=null;spawnT=wasDg?.35:.6;if(pack.length){pkP=1;spawnT=.3}
+  const wasDg=mob.dg;if(pkOn()&&mob.slot!=null)pkDead.push({m:mob.m,x:pkS[mob.slot],y:null,sc:mob.m.boss?.95:PKS});bowC=0;drop(m,wasDg);lootRoll(m,wasDg);esDrop(m);mob=null;spawnT=wasDg?.35:.6;if(pack.length){pkP=1;spawnT=.3}
   if(wasDg&&S.dg){S.dg.k++;dirty('dg')}
   if(L){if(pkDead.length&&pkOn())pkRedraw();else{const g=$('mobg');if(g)g.classList.add('die')}}
 }
@@ -2010,7 +2011,7 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   if(tab==='dg'){
     const chs=STG.map((_,c)=>c).filter(c=>CMON(c).some(m=>cx(m.id).k>0)||S.cm[c]||S.ct[c]);
     const bar=(v,n)=>`<span class="mb2"><i style="width:${Math.min(100,100*v/n)}%"></i></span>`;
-    h=`<h2>특수 던전</h2><p class="sub">스테이지에서 얻은 장비를 분해해 모은 <b>분해석 ${TCOST}개</b>로 입장권을 만들어요. <b>${DGT}초</b> 동안 많이 잡을수록 이득이에요.</p><ul class="dgi"><li>정예 몹(체력 2배) · 장비 드롭 <b>4배</b> · 경험치 <b>2배</b></li><li>장마다 <b style="color:#2fb35a">던전 전설</b> 1종 · 여러 개 끼면 <b>충무 세트</b>: ${SETFX.map(([n,t])=>n+'개 '+t).join(' · ')}</li><li>던전에서 얻은 장비는 분해하면 분해석 대신 <b style="color:#2fb35a">충무강화석</b>을 줘요(높은 장·높은 등급일수록 많이 · 모든 장 공용${S.cms?` · 보유 <b>${fmt(S.cms)}</b>`:''})</li><li>충무 세트는 <b>충무강화석으로만</b> 강화해요: 성공 ${Math.round(BAL.cmRate*100)}% · 단계마다 기본 능력치 ×${1+BAL.cmG} · 낮은 장 세트일수록 최대 단계가 높아요(1장 +${BAL.cmCap[0]} ~ 9장 +${BAL.cmCap[8]})</li><li>쓰러지면 그 회차 입장권만 사라져요</li></ul>
+    h=`<h2>특수 던전</h2><p class="sub">스테이지에서 얻은 장비를 분해해 모은 <b>분해석 ${TCOST}개</b>로 입장권을 만들어요. <b>${DGT}초</b> 동안 많이 잡을수록 이득이에요.</p><ul class="dgi"><li>정예 몹(체력 2배) · 장비 드롭 <b>4배</b> · 전리품 <b>${BAL.dgLoot}배</b> · 경험치 <b>2배</b></li><li>장마다 <b style="color:#2fb35a">던전 전설</b> 1종 · 여러 개 끼면 <b>충무 세트</b>: ${SETFX.map(([n,t])=>n+'개 '+t).join(' · ')}</li><li>던전에서 얻은 장비는 분해하면 분해석 대신 <b style="color:#2fb35a">충무강화석</b>을 줘요(높은 장·높은 등급일수록 많이 · 모든 장 공용${S.cms?` · 보유 <b>${fmt(S.cms)}</b>`:''})</li><li>충무 세트는 <b>충무강화석으로만</b> 강화해요: 성공 ${Math.round(BAL.cmRate*100)}% · 단계마다 기본 능력치 ×${1+BAL.cmG} · 낮은 장 세트일수록 최대 단계가 높아요(1장 +${BAL.cmCap[0]} ~ 9장 +${BAL.cmCap[8]})</li><li>쓰러지면 그 회차 입장권만 사라져요</li></ul>
     ${S.dg?`<div class="card" style="border-color:#c98aff;margin-bottom:10px"><b>던전 진행 중</b> · ${S.dg.c+1}장 ${STG[S.dg.c].n} · 남은 시간 ${Math.ceil(S.dg.t)}초 · 처치 ${S.dg.k}마리${S.dg.rep?` · 이후 ${fmt(S.dg.rep)}회 더`:''}<div class="row" style="margin-top:8px"><button class="btn" id="dgOut">던전 나가기 (이번 회차 1장만 소멸${S.ct[S.dg.c]?`, 남은 ${fmt(S.ct[S.dg.c])}장 유지`:''})</button></div></div>`:''}
     ${chs.includes(BDC)?(()=>{const tk=S.ct[BDC]||0;return `<div class="card" style="border:2px solid #c98aff;background:linear-gradient(135deg,#1e0f2e,#3a1450);color:#f2dcff;margin-bottom:12px"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="pf" style="flex:none">${face(MON[BOSS[BDC]])}</span><div><h3 style="font-size:18px;color:#ffd76a">9장 보스 토벌전</h3><small class="chip" style="color:#f2dcff;border-color:#c98aff">9장 입장권 ${fmt(tk)} / ${BDN}장</small></div></div><p class="mstat" style="color:#e8d8f5;margin:6px 0 8px">입장권 <b style="color:#ffd76a">${BDN}장</b>으로 <b style="color:#ffd76a">${BDGT}초</b> 동안 9장 <b style="color:#ffd76a">보스급(★)만</b> 상대해요. 보상은 일반 던전과 같아요.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" id="bdGo" ${tk>=BDN&&!S.dg&&!HB?'':'disabled'}>입장 (입장권 ${BDN}장)</button><button class="btn" id="bdAll" ${tk>=BDN*2&&!S.dg&&!HB?'':'disabled'}>전부 연속 입장 (${Math.floor(tk/BDN)}회)</button></div></div>`})():''}`+
     (chs.length?`<div class="grid">${chs.map(ch=>{const mt=stones(ch),tk=S.ct[ch]||0,ok=canCraft(ch),nk=Math.floor(mt/TCOST);
@@ -2171,6 +2172,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '장비 칸에 몇 장 장비인지 보여 주고, 강화해도 기본 수치가 함께 보여요(+7 2.2만).',
   '충무 세트(던전 전설) 강화 성공 확률이 80%가 됐어요.',
   '강화 단계 글자색이 단계마다 달라져요(+4 초록 · +7 파랑 · +10 보라 · +15 금빛 · +20 붉은빛 · +30 무지개).',
+  '던전에서 전리품이 1.5배 잘 나와요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
@@ -2786,7 +2788,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796904991;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796905208;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
