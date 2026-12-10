@@ -2027,9 +2027,9 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   if(tab==='rank'){
     rankSub();
     const KS=[['pw','전투력'],['best','최고 레벨'],['top','최고 스테이지'],['cdx','도감 완성'],['kills','처치 수'],['hdmg','히데요시 딜']];
-    const rows=rankRows.slice().sort((a,b)=>(b[rankKey]-a[rankKey])||(b.best-a.best));
+    const rows=rankRows.filter(r=>r.nick||r.id===UID).sort((a,b)=>(b[rankKey]-a[rankKey])||(b.best-a.best));
     const val=(r,k)=>k==='pw'?fmt(r.pw):k==='top'?(r.top>=0?SN(r.top):'-'):k==='cdx'?r.cdx+' / '+MON.length:k==='kills'||k==='hdmg'?fmt(r[k]):'Lv.'+r[k];
-    h=`<h2>랭킹</h2><p class="sub">이 게임을 하는 사람들의 기록이에요. 랭킹에는 실명 대신 직접 정한 아이디가 보여요.</p>${cloudRO?`<p class="sub" style="color:var(--red)">${esc(cloudMsg)}</p>`:''}${DB&&cloudOK&&!cloudRO?`<div class="row" style="margin-bottom:10px"><span>내 아이디: <b>${esc(S.nick||'아직 없음')}</b></span><button class="btn" id="nkOpen">아이디 ${S.nick?'변경':'정하기'}</button></div>`:''}
+    h=`<h2>랭킹</h2><p class="sub">이 게임을 하는 사람들의 기록이에요. 랭킹에는 실명 대신 직접 정한 아이디가 보여요. 1장 보스를 쓰러뜨리면 랭킹에 올라가고, 아이디를 정해야 다른 사람에게도 보여요.</p>${cloudRO?`<p class="sub" style="color:var(--red)">${esc(cloudMsg)}</p>`:''}${DB&&cloudOK&&!cloudRO?`<div class="row" style="margin-bottom:10px"><span>내 아이디: <b>${esc(S.nick||'아직 없음')}</b></span><button class="btn" id="nkOpen">아이디 ${S.nick?'변경':'정하기'}</button></div>`:''}
     <div class="seg" id="rk" style="margin-bottom:12px;flex-wrap:wrap">${KS.map(([k,n])=>`<button data-rk="${k}" aria-pressed="${rankKey===k}">${n}</button>`).join('')}</div>`+
     (!DB?`<p class="sub">${esc(cloudMsg)}</p>`:!rankRows.length?`<p class="sub">${rankLoading?'불러오는 중…':'아직 기록이 없어요. 조금 플레이하면 첫 기록이 올라가요.'}</p>`:
     `${rkPod(rows.slice(0,3),val)}<ol class="rk">${rows.map((r,i)=>i<3?'':`<li class="${r.id===UID?'me':''}"><span class="rn">${i+1}</span><span class="rw2"><b>${esc((r.id===UID?S.nick||r.nick:r.nick)||'무명 장수')}${r.id===UID?' (나)':''}</b>${rankKey==='hdmg'&&i<3&&r.hdmg>0?`<small class="rt" style="color:#d89a00">「${HTL[i]}」</small>`:''}${r.tt>=0?`<small class="rt">「${TITLES[r.tt][0]}」</small>`:''}<small>최고 Lv.${r.best} · ${r.top>=0?SN(r.top)+' 도달':'-'} · 도감 ${r.cdx}/${MON.length} · 전사 ${fmt(r.dth)}회</small></span><span class="rv">${val(r,rankKey)}</span></li>`).join('')}</ol>`);
@@ -2058,7 +2058,7 @@ $('pane').addEventListener('change',e=>{if(e.target.id==='ret')S.ret=e.target.ch
 let undo=null;
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.sndv;if(!k)return;const v=+e.target.value;SND.set({[k]:v});const o=$('snd_'+k);if(o)o.textContent=v+'%';if(k==='sv')SND.play('hit',1)});
 // 업적 칭호 달성 확인
-setInterval(()=>{if(!S.ach)S.ach=[];if(document.visibilityState==='visible'&&new Date().getHours()===3)ST().n3=1;let ch=0;ACH.forEach((a,k)=>{const i=NTC+k;if(!S.ach.includes(i)&&tOpen(i)){S.ach.push(i);if(!S.nt.includes(i))S.nt.push(i);ch=1;toast('칭호 획득: '+a[0]+' · '+MBT(a[1]))}});if(ch){recalc();dirty('stat');updDots();save()}ghCheck()},3000);
+setInterval(()=>{if(!S.ach)S.ach=[];if(document.visibilityState==='visible'&&new Date().getHours()===3)ST().n3=1;let ch=0;ACH.forEach((a,k)=>{const i=NTC+k;if(!S.ach.includes(i)&&tOpen(i)){S.ach.push(i);if(!S.nt.includes(i))S.nt.push(i);ch=1;toast('칭호 획득: '+a[0]+' · '+MBT(a[1]))}});if(ch){recalc();dirty('stat');updDots();save()}ghCheck();if(!S.nick&&!S.nkp&&DB&&cloudOK&&!cloudRO&&((S.cx[BOSS[0]]||{}).k|0)>0&&!HB&&!S.dg){S.nkp=1;save();toast('1장 돌파! 랭킹에 올릴 아이디를 정해 주세요');setTimeout(nickOpen,600)}},3000);
 // 가방 보기: 비교 창·장비 칸 밖을 누르면 비교 창 닫기
 document.addEventListener('click',e=>{if(tab!=='bag'||mode!=='view'||bsel<0||who==='r')return;const t=e.target;if(t.closest&&(t.closest('.cmp')||t.closest('[data-inv]')||t.closest('.modal')))return;bsel=-1;render()});
 $('inm').addEventListener('click',e=>{if(e.target.id==='inm'||e.target.id==='inX'){$('inm').classList.remove('show');return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;if(d.inc){inC=d.inc}else if(d.inrep){S.rc=d.inrep;save();rankSig='';toast('랭킹 대표: '+(d.inrep==='r'?'류성룡':'이순신'))}else if(d.intt!==undefined){const i=+d.intt;S.tt=S.tt===i?-1:i;drawScene();dirty('stat');dirty('gear');save()}else if(d.shop){$('inm').classList.remove('show');shopOpen();return}else shopClick(t);$('inB').innerHTML=infoB()});
@@ -2138,7 +2138,7 @@ function decode(code){
   const g={};for(const[k]of GK)if(o.g&&okIt(o.g[k]))g[k]=o.g[k];
   const c={};for(const k in o.cx||{}){const v=o.cx[k],id=+k;if(MON[id]&&v&&Array.isArray(v.d))c[id]={k:+v.k||0,d:v.d.filter(j=>Number.isInteger(j)&&j>=0&&j<TB[id].length)}}
   const old=!(o.v>=2&&o.v<=4);
-  return Object.assign(f,{skins:arr(o.skins,x=>SKID.includes(x)),skin:SKID.includes(o.skin)&&Array.isArray(o.skins)&&o.skins.includes(o.skin)?o.skin:'',rc:o.rc==='r'?'r':'y',acct:o.acct===1?1:0,cms:Math.max(0,Math.floor(+o.cms||0)),rskins:arr(o.rskins,x=>RSKID.includes(x)),rskin:RSKID.includes(o.rskin)&&Array.isArray(o.rskins)&&o.rskins.includes(o.rskin)?o.rskin:'',gh:Math.max(0,Math.floor(+o.gh||0))+Math.max(0,Math.floor(+o.ghq||0)),gk:o.gk&&typeof o.gk==='object'&&!Array.isArray(o.gk)?Object.fromEntries(Object.keys(o.gk).filter(k=>/^[a-zA-Z0-9_]{2,12}$/.test(k)).slice(0,2000).map(k=>[k,1])):{},gf:typeof o.gf==='string'?o.gf.slice(0,20):'',hbest:Math.max(0,Math.floor(+o.hbest||0)),ad:o.ad===true,adm:o.adm==null?1023:(o.adm|0)&1023,ae:o.ae!==false,aem:o.aem==null?1023:(o.aem|0)&1023,dc:o.dc!==false,lv:old?1:o.lv,xp:old?0:(+o.xp||0),hp:old?100:(+o.hp||1),st:old?Math.min(o.st*3,MON.length-1):o.st,g,inv:o.inv.filter(okIt).slice(0,INV+24),tt:Number.isInteger(o.tt)?o.tt:-1,shp:arr([...(Array.isArray(o.shp)?o.shp:[]),...[...Object.values(g),...(o.inv||[]).filter(okIt)].filter(it=>it&&it.sl===9).map(it=>it.s*10+it.r)].filter((x,i,A)=>A.indexOf(x)===i),x=>SHIPV.includes(x)),rf:+o.rf||0,pv:+o.pv||0,pn:typeof o.pn==='string'?o.pn.slice(0,10):'',uq:arr(o.uq,x=>Number.isInteger(x)&&x>=0&&x<9),ack:Object.fromEntries(Object.entries(o.ack||{}).filter(([k,v])=>typeof v==='string').map(([k,v])=>[k,v.slice(0,400)])),es:(()=>{const e={};for(let k=0;k<9;k++){const v=Math.floor(+((o.es||{})[k])||0);if(v>0)e[k]=Math.min(v,1e12)}const x=Math.floor(+o.ess||0);if(x>0){let t=0;for(const id in c)if(c[id].k>0)t=Math.max(t,MON[id].s);e[t]=(e[t]||0)+x}return e})(),...migDg(o),ng:arr(o.ng,x=>GK.some(g=>g[0]===x)),nc:arr(o.nc,x=>Number.isInteger(x)&&x>=0&&x<MON.length),nt:arr(o.nt,x=>Number.isInteger(x)&&x>=0&&x<10),ep:+o.ep||0,uid:typeof o.uid==='string'?o.uid.slice(0,200):'',nick:NICK.test(o.nick||'')?o.nick:'',gv:+o.gv||0,cx:c,lt:(()=>{const r={};if(o.lt&&typeof o.lt==='object')for(const k in o.lt){const v=o.lt[k]|0;if(MON[+k]&&v>0)r[+k]=v&31}return r})(),ls:+o.ls||Date.now(),ret:o.ret!==false,dth:+o.dth||0,kills:+o.kills||0,best:old?1:(+o.best||o.lv),rp:Math.max(0,Math.floor(+o.rp||0)),up:Object.fromEntries([...UP,...((+o.pv||0)<1?[['atk',0,0,500],['hp',0,0,500]]:[])].map(([k,,,mx])=>[k,Math.min(mx,Math.max(0,Math.floor(+(o.up&&o.up[k])||0)))])),ry:decRy(o.ry)});
+  return Object.assign(f,{skins:arr(o.skins,x=>SKID.includes(x)),skin:SKID.includes(o.skin)&&Array.isArray(o.skins)&&o.skins.includes(o.skin)?o.skin:'',rc:o.rc==='r'?'r':'y',acct:o.acct===1?1:0,nkp:o.nkp===1?1:0,cms:Math.max(0,Math.floor(+o.cms||0)),rskins:arr(o.rskins,x=>RSKID.includes(x)),rskin:RSKID.includes(o.rskin)&&Array.isArray(o.rskins)&&o.rskins.includes(o.rskin)?o.rskin:'',gh:Math.max(0,Math.floor(+o.gh||0))+Math.max(0,Math.floor(+o.ghq||0)),gk:o.gk&&typeof o.gk==='object'&&!Array.isArray(o.gk)?Object.fromEntries(Object.keys(o.gk).filter(k=>/^[a-zA-Z0-9_]{2,12}$/.test(k)).slice(0,2000).map(k=>[k,1])):{},gf:typeof o.gf==='string'?o.gf.slice(0,20):'',hbest:Math.max(0,Math.floor(+o.hbest||0)),ad:o.ad===true,adm:o.adm==null?1023:(o.adm|0)&1023,ae:o.ae!==false,aem:o.aem==null?1023:(o.aem|0)&1023,dc:o.dc!==false,lv:old?1:o.lv,xp:old?0:(+o.xp||0),hp:old?100:(+o.hp||1),st:old?Math.min(o.st*3,MON.length-1):o.st,g,inv:o.inv.filter(okIt).slice(0,INV+24),tt:Number.isInteger(o.tt)?o.tt:-1,shp:arr([...(Array.isArray(o.shp)?o.shp:[]),...[...Object.values(g),...(o.inv||[]).filter(okIt)].filter(it=>it&&it.sl===9).map(it=>it.s*10+it.r)].filter((x,i,A)=>A.indexOf(x)===i),x=>SHIPV.includes(x)),rf:+o.rf||0,pv:+o.pv||0,pn:typeof o.pn==='string'?o.pn.slice(0,10):'',uq:arr(o.uq,x=>Number.isInteger(x)&&x>=0&&x<9),ack:Object.fromEntries(Object.entries(o.ack||{}).filter(([k,v])=>typeof v==='string').map(([k,v])=>[k,v.slice(0,400)])),es:(()=>{const e={};for(let k=0;k<9;k++){const v=Math.floor(+((o.es||{})[k])||0);if(v>0)e[k]=Math.min(v,1e12)}const x=Math.floor(+o.ess||0);if(x>0){let t=0;for(const id in c)if(c[id].k>0)t=Math.max(t,MON[id].s);e[t]=(e[t]||0)+x}return e})(),...migDg(o),ng:arr(o.ng,x=>GK.some(g=>g[0]===x)),nc:arr(o.nc,x=>Number.isInteger(x)&&x>=0&&x<MON.length),nt:arr(o.nt,x=>Number.isInteger(x)&&x>=0&&x<10),ep:+o.ep||0,uid:typeof o.uid==='string'?o.uid.slice(0,200):'',nick:NICK.test(o.nick||'')?o.nick:'',gv:+o.gv||0,cx:c,lt:(()=>{const r={};if(o.lt&&typeof o.lt==='object')for(const k in o.lt){const v=o.lt[k]|0;if(MON[+k]&&v>0)r[+k]=v&31}return r})(),ls:+o.ls||Date.now(),ret:o.ret!==false,dth:+o.dth||0,kills:+o.kills||0,best:old?1:(+o.best||o.lv),rp:Math.max(0,Math.floor(+o.rp||0)),up:Object.fromEntries([...UP,...((+o.pv||0)<1?[['atk',0,0,500],['hp',0,0,500]]:[])].map(([k,,,mx])=>[k,Math.min(mx,Math.max(0,Math.floor(+(o.up&&o.up[k])||0)))])),ry:decRy(o.ry)});
 }
 function save(){try{localStorage.setItem(KEY,encode());const n=$('saveNote');if(n)n.textContent='자동 저장: '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}catch(_){const n=$('saveNote');if(n)n.textContent='이 브라우저는 자동 저장을 막고 있어요. 저장 코드를 꼭 복사해 두세요.'}}
 function away(sec){
@@ -2173,6 +2173,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '충무 세트(던전 전설) 강화 성공 확률이 80%가 됐어요.',
   '강화 단계 글자색이 단계마다 달라져요(+4 초록 · +7 파랑 · +10 보라 · +15 금빛 · +20 붉은빛 · +30 무지개).',
   '던전에서 전리품이 1.5배 잘 나와요.',
+  '랭킹: 1장 보스를 쓰러뜨리면 올라가고, 아이디를 정한 사람만 다른 사람에게 보여요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
@@ -2250,7 +2251,7 @@ async function cloudSave(){
     if(cd.h&&cd.h!==TAB&&Date.now()-(+cd.t||0)<75000){goPassive();cloudBusy=false;return}
     await tryW(savePut);cloudSig=sig;
     const r=rankDoc(),rs=[Math.round(Math.log(Math.max(1,r.pw))*50),r.hdmg,r.nick,r.best,r.top,r.cdx,r.tt,r.dth,Math.floor(r.kills/50),r.sk,r.w].join();
-    if(rs!==rankSig){try{await tryW(()=>rankPut(r));rankSig=rs}catch(e){
+    if(rs!==rankSig&&rkOK()){try{await tryW(()=>rankPut(r));rankSig=rs}catch(e){
       if(e.code==='23505'){S.nick='';rankSig='';save();toast('이 아이디는 이미 누가 쓰고 있어서 새로 정해야 해요');nickOpen()}
       else if(e.code==='23514'){rankSig=rs;cloudErr='랭킹 값 검사 실패 · '+new Date().toLocaleTimeString('ko-KR')}
       else throw e}}
@@ -2273,6 +2274,7 @@ async function rankSub(){
   rankLoading=false;if(tab==='rank')render();
 }
 const NICK=/^[가-힣a-zA-Z0-9_]{2,12}$/;
+const rkOK=()=>!!S.nick||((S.cx[BOSS[0]]||{}).k|0)>0;
 function nickOpen(){$('nkIn').value=S.nick||'';$('nkErr').textContent='';$('nk').classList.add('show');setTimeout(()=>$('nkIn').focus(),50)}
 async function setNick(n){
   n=n.trim();if(!NICK.test(n))return'2~12자의 한글, 영문, 숫자, _ 만 쓸 수 있어요.';
@@ -2788,7 +2790,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796905208;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796905546;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
