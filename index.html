@@ -615,7 +615,7 @@ const slChk=f=>{const m=S[f]??1023,cb=(k,n,on)=>`<label class="adc"><input type=
 const autoDis=it=>S.ad&&it.r<=2&&!it.lk&&((S.adm??1023)>>it.sl&1);
 function gain(it){
   if(it.sl===9&&!S.shp.includes(it.s*10+it.r)){S.shp.push(it.s*10+it.r);dirty('codex')}
-  if(better(it)){if(S.ae&&((S.aem??1023)>>it.sl&1)){equip(it,1);return 'eq'}if(addInv(it)){dirty('bag');return 'bag'}}
+  if(better(it)){const on=(S.aem??1023)>>it.sl&1;if(S.ae&&on){equip(it,1);return 'eq'}if(!S.ae&&addInv(it)){dirty('bag');return 'bag'}}
   if(autoDis(it)){dis(it);dirty('bag');return 'ad'}
   if(addInv(it)){dirty('bag');return 'bag'}
   dis(it);return 'dis';
@@ -2786,7 +2786,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796904853;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796904991;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
