@@ -67,7 +67,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .ban{font:28px "Galmuri11","Galmuri11","Noto Sans KR",sans-serif;paint-order:stroke;stroke:#1a1208;stroke-width:5px;animation:banr 1s ease-out forwards}.ban.sm{font-size:20px}
 @keyframes banr{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.12)}75%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
 .mob.atk{transform:translateX(-16px)}
-.mob.hit{filter:brightness(1.8)}
+.mob.hit{filter:brightness(1.8)}.dodge{opacity:.4}
 .mob.die{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
 .dmg{font:700 22px "Galmuri11","Noto Sans KR",sans-serif;paint-order:stroke;stroke:#000;stroke-width:4px;animation:rise .8s ease-out forwards}
 @keyframes rise{to{transform:translateY(-40px);opacity:0}}
@@ -655,7 +655,7 @@ function spawn(){if(pkP&&pack.length&&!HB){pkP=0;mob=pack.shift();if(bowC){mob.h
   if(L)drawScene();
 }
 let nA=0,tT=0,rsCd=0;
-function dmgMob(d,raw,ev){if(!raw){if(ev??roll('evade')){mfx('회피!');return false}if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(mob.m.boss||mob.dg))d*=1.13}if(mob.m.boss)d*=1+P.b.boss;if(P.b.ls||P.lsu){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}mob.hp-=d;if(mob.hp<=0){kill();return true}
+function dmgMob(d,raw,ev){if(!raw){if(ev===undefined?roll('evade')&&(mfx('회피!'),1):ev)return false;if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(mob.m.boss||mob.dg))d*=1.13}if(mob.m.boss)d*=1+P.b.boss;if(P.b.ls||P.lsu){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}mob.hp-=d;if(mob.hp<=0){kill();return true}
   if(!raw){if(roll('heal')){mob.hp=Math.min(mob.max,mob.hp+mob.max*(BW()?.04:.05));mfx('재생','#7be08a')}if(roll('counter')){mob.t=mob.m.iv;mob.cnt=1;mfx('반격!','#ff6b6b')}if(hasP('enrage')&&!mob.rage&&mob.hp<mob.max*.3){mob.rage=1;mfx('분노!','#ff4040')}}
   return false}
 let shipT=0,vstk=0,roarT=0,undT=0,pStun=0,pDot={t:0,dps:0};
@@ -670,7 +670,7 @@ function moonFx(){const w=Math.max(0,P.wc),M=BAL.moon[w];if(!M||Math.random()>=M
   if(w===3&&mob&&!mob.hb&&!(mob.stun>0)&&Math.random()<(mob.m.boss?BAL.moonStunB:BAL.moonStun)){mob.stun=1;if(L)mfx('기절!','#9fd8ff')}
   return dmgMob(d)}
 function moonArrow(d){if(L){const px=fxP.x+40,y=fxM.y-20+rnd(-14,14);addFx(`<g class="arrow" style="--dx:${fxM.x-px-40}px"><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#9fd8ff" stroke-width="7" opacity=".35"/><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#e8f6ff" stroke-width="3"/><path d="M${px+44},${y-5} L${px+52},${y} L${px+44},${y+5}Z" fill="#ffd76a"/></g>`,600);floatT(fxM.x+26,fxM.y-40,'달빛 '+fmt(d),'#9fd8ff','dmg moon')}}
-function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc;let d=atk()*(0.9+Math.random()*0.2)*(xc?P.xcd:cr?P.cd:1);if(P.wc===2&&!pack.length)d*=BAL.bowOne;const ev=!!mob&&roll('evade');if(L&&!ev)fxHit(d,cr);pkAoe(d,'atk');if(dmgMob(d,0,ev))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(mob.m.boss||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
+function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc;let d=atk()*(0.9+Math.random()*0.2)*(xc?P.xcd:cr?P.cd:1);if(P.wc===2&&!pack.length)d*=BAL.bowOne;const ev=!!mob&&roll('evade');if(L)fxHit(d,cr,ev);pkAoe(d,'atk');if(dmgMob(d,0,ev))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(mob.m.boss||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
   if(P.us[0]&&Math.random()<.1){mob.bl=3;if(L)floatT(fxM.x+30,fxM.y-40,'출혈','#ff4040')}
   if(cr&&P.us[6]){dS='etc';if(L)floatT(fxM.x-30,fxM.y-50,'포위!','#2fb35a');if(dmgMob(atk()*.27))return true}
   return false}
@@ -1800,7 +1800,7 @@ const SND=(()=>{let ac=null,mg,sg,bg,nb,bgT=0,step=0,mel=4;const last={};let C={
  ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{if(!C.m&&(C.b||C.s))init();if(ac&&ac.state==='suspended'&&document.visibilityState==='visible')ac.resume()},true));
  return api})();
 SND.bossF=()=>!!(HB||(who==='r'?rMobs.some(m=>m.boss&&!m.dead):mob&&mob.m.boss));
-let fxHitT=0;function fxHit(d,cr){SND.play('hit',cr);{const _n=performance.now();if(_n-fxHitT<150)return;fxHitT=_n}
+let fxHitT=0;function fxHit(d,cr,ev){if(ev){pulse('pl','atk');const w=P.wc,fl=w===2&&!isMoon()?170:w===4?300:0;setTimeout(()=>{pulse('mobg','dodge');floatT(fxM.x,fxM.y-70,'회피!','#c98aff','dmg')},fl);return}SND.play('hit',cr);{const _n=performance.now();if(_n-fxHitT<150)return;fxHitT=_n}
   // 무기별 타격 효과: 검 베기 선 · 창 관통 · 활 화살(날아가서 꽂힘) · 둔기 충격파 · 총통 포탄 폭발. 활·총통은 닿을 때 효과
   pulse('pl','atk');
   const x=fxM.x+rnd(-12,12),y=fxM.y+rnd(-20,10),wc=P.wc,px=fxP.x+40,py=fxP.y,mn=isMoon(),BOW=wc===2&&!mn,FLY=BOW?170:wc===4?300:0;
@@ -2182,7 +2182,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '던전에서 전리품이 1.5배 잘 나와요.',
   '랭킹: 1장 보스를 쓰러뜨리면 올라가고, 아이디를 정한 사람만 다른 사람에게 보여요.',
   '스킨 상점에서 미리보기를 누르면 게임 화면에서 10초 동안 입어 볼 수 있어요.',
-  '몹이 공격을 회피했을 때 피해 숫자가 같이 뜨던 문제를 고쳤어요.',
+  '몹이 공격을 회피하면 공격 모션은 그대로 나오고, 피해 숫자 대신 "회피!"가 떠요.',
   '가방에서 장비를 눌러 상세를 볼 때 바로 분해할 수 있어요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
@@ -2800,7 +2800,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796906898;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796907274;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
