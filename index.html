@@ -269,8 +269,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
    한 줄에 한 항목(키:값,) 형식을 지킬 것: sim/balpatch.py가 이 형식으로 값을 바꿔 시뮬레이션한다. */
 const BAL={
  // 몹: 장별 체력·공격력 배율. 장비 강화 기준(4장=3장 영웅+3 … 9-5 약 74~81시간, sim/gate.py·tune_es.py)
- MF:[2.08,2.2,0.7,0.89,0.635,1.07,1.04,1.52,7.45],
- MFA:[.48,.5,1.43,1,1,1,1,1,1],  // 장별 몹 공격력만 추가 배율(MF에 곱함). 1~3장 공격력 = MF×MFA (2026-12-10 초반 진행: 1장 30분·2장 40분·3장 1시간)
+ MF:[2.08,2.4,0.7,0.89,0.635,1.22,1.15,1.52,7.9],
+ MFA:[.48,.458,1.2,1,1,1,1,1,1],  // 장별 몹 공격력만 추가 배율(MF에 곱함). 1~3장 공격력 = MF×MFA (2026-12-10 초반 진행: 1장 30분·2장 40분·3장 1시간)
  // 다중 스폰 (일반 스테이지만): 그 스테이지 처치 pkK1 이상이면 2마리 pkP1, pkK2 이상이면 3마리 pkP3·2마리 pkP2
  pkK1:100,
  pkP1:.3,
@@ -313,6 +313,7 @@ const BAL={
  mcSpl:.5,      // 둔기: 평타가 뒤 전체에
  gunSpd:.95,    // 총통: 공속 배율
  gunSpl:.7,     // 총통: 평타가 뒤 전체에
+ wPow:[1,1.01,1,1.07,1.04], // 전투력(power) 무기 종류 보정 검·창·활·둔기·총통 — 공식에 안 들어가는 범위·기절·관통·단일 보너스 몫(wsurv.py 실전 종합 ÷ 전투력)
  // 히데요시 (단독·협공 공통). 공격력 = 9-5 보스(MON[35]) 공격력 × hbAtk
  hbAtk:.13,
  hbIv:.7,       // 공격 간격(초)
@@ -589,7 +590,7 @@ function calc(g=S.g){
   {const cf=1+p.cri*(p.cd-1),am=1+ex.spd/p.spd+p.cri*ex.cd/cf,hm=1+ex.def/(1-p.def);p.ox={a:am-1,h:hm-1,ex};p.a*=am;p.h*=hm}
   return p;
 }
-const power=p=>Math.sqrt((p.a*p.spd*(1+p.cri*(p.cd-1))+(p.ship||0)*(1+((p.sk||{}).fleet||0))/2.5)*(p.h*(1+(p.regp||0)*20)+p.reg*20)/(1-(p.def||0)))*(1+.15*Object.values(p.sk).reduce((a,b)=>a+b,0)+.04*Object.keys(p.us||{}).length);
+const power=p=>Math.sqrt((p.a*p.spd*(1+p.cri*(p.cd-1))+(p.ship||0)*(1+((p.sk||{}).fleet||0))/2.5)*(p.h*(1+(p.regp||0)*20)+p.reg*20)/(1-(p.def||0)))*(1+.15*Object.values(p.sk).reduce((a,b)=>a+b,0)+.04*Object.keys(p.us||{}).length)*(BAL.wPow[p.wc]||1);
 let P=calc(fresh().g);const recalc=()=>{P=calc()};
 const maxHp=()=>Math.round(P.h);
 const atk=()=>Math.round(P.a);
@@ -2817,7 +2818,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796908460;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796908717;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
