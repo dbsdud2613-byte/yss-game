@@ -655,7 +655,7 @@ function spawn(){if(pkP&&pack.length&&!HB){pkP=0;mob=pack.shift();if(bowC){mob.h
   if(L)drawScene();
 }
 let nA=0,tT=0,rsCd=0;
-function dmgMob(d,raw){if(!raw){if(roll('evade')){mfx('회피!');return false}if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(mob.m.boss||mob.dg))d*=1.13}if(mob.m.boss)d*=1+P.b.boss;if(P.b.ls||P.lsu){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}mob.hp-=d;if(mob.hp<=0){kill();return true}
+function dmgMob(d,raw,ev){if(!raw){if(ev??roll('evade')){mfx('회피!');return false}if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(mob.m.boss||mob.dg))d*=1.13}if(mob.m.boss)d*=1+P.b.boss;if(P.b.ls||P.lsu){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}mob.hp-=d;if(mob.hp<=0){kill();return true}
   if(!raw){if(roll('heal')){mob.hp=Math.min(mob.max,mob.hp+mob.max*(BW()?.04:.05));mfx('재생','#7be08a')}if(roll('counter')){mob.t=mob.m.iv;mob.cnt=1;mfx('반격!','#ff6b6b')}if(hasP('enrage')&&!mob.rage&&mob.hp<mob.max*.3){mob.rage=1;mfx('분노!','#ff4040')}}
   return false}
 let shipT=0,vstk=0,roarT=0,undT=0,pStun=0,pDot={t:0,dps:0};
@@ -670,7 +670,7 @@ function moonFx(){const w=Math.max(0,P.wc),M=BAL.moon[w];if(!M||Math.random()>=M
   if(w===3&&mob&&!mob.hb&&!(mob.stun>0)&&Math.random()<(mob.m.boss?BAL.moonStunB:BAL.moonStun)){mob.stun=1;if(L)mfx('기절!','#9fd8ff')}
   return dmgMob(d)}
 function moonArrow(d){if(L){const px=fxP.x+40,y=fxM.y-20+rnd(-14,14);addFx(`<g class="arrow" style="--dx:${fxM.x-px-40}px"><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#9fd8ff" stroke-width="7" opacity=".35"/><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#e8f6ff" stroke-width="3"/><path d="M${px+44},${y-5} L${px+52},${y} L${px+44},${y+5}Z" fill="#ffd76a"/></g>`,600);floatT(fxM.x+26,fxM.y-40,'달빛 '+fmt(d),'#9fd8ff','dmg moon')}}
-function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc;let d=atk()*(0.9+Math.random()*0.2)*(xc?P.xcd:cr?P.cd:1);if(P.wc===2&&!pack.length)d*=BAL.bowOne;if(L)fxHit(d,cr);pkAoe(d,'atk');if(dmgMob(d))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(mob.m.boss||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
+function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc;let d=atk()*(0.9+Math.random()*0.2)*(xc?P.xcd:cr?P.cd:1);if(P.wc===2&&!pack.length)d*=BAL.bowOne;const ev=!!mob&&roll('evade');if(L&&!ev)fxHit(d,cr);pkAoe(d,'atk');if(dmgMob(d,0,ev))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(mob.m.boss||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
   if(P.us[0]&&Math.random()<.1){mob.bl=3;if(L)floatT(fxM.x+30,fxM.y-40,'출혈','#ff4040')}
   if(cr&&P.us[6]){dS='etc';if(L)floatT(fxM.x-30,fxM.y-50,'포위!','#2fb35a');if(dmgMob(atk()*.27))return true}
   return false}
@@ -689,7 +689,7 @@ function step(dt0){
   const sk=P.sk,U=P.us;mob.age=(mob.age||0)+dt;
   if(mob.bl>0){mob.bl-=dt;dS='etc';if(dmgMob(atk()*.2*dt))return}
   if(U[1]){roarT+=dt;if(roarT>=12){roarT=0;mob.t-=.7;if(L)floatT(fxP.x,fxP.y-90,'포효!','#2fb35a')}}
-  if(P.ship>0){shipT+=dt;if(shipT>=2.5){shipT=0;const n=1+(sk.fleet||0);for(let i=0;i<n;i++){const d=P.ship*(0.9+Math.random()*0.2);if(L)fxShip(d,i);dS='ship';{const j=Math.floor(Math.random()*(pack.length+1));if(j<pack.length){pkHit(pack[j],d);continue}}if(dmgMob(d))return}}}
+  if(P.ship>0){shipT+=dt;if(shipT>=2.5){shipT=0;const n=1+(sk.fleet||0);for(let i=0;i<n;i++){const d=P.ship*(0.9+Math.random()*0.2);dS='ship';{const j=Math.floor(Math.random()*(pack.length+1));if(j<pack.length){if(L)fxShip(d,i);pkHit(pack[j],d);continue}}{const ev=!!mob&&roll('evade');if(L)fxShip(d,i,ev);if(dmgMob(d,0,ev))return}}}}
   if(sk.turtle){tT+=dt;if(tT>=10){tT=0;if(blast(sk.turtle>1?8:5,'turtle'))return}}
   pT+=pStun>0?dt*.6:dt;
   const SPD=P.spd*(U[3]&&mob.age<3?1.17:1);
@@ -1847,8 +1847,8 @@ function addFxS(h,ms){addFx(h,ms,'s')}
 function addFx(h,ms,c){if(c==='s'?!FXC.sk:!FXC.ot)return;const f=$('fx');if(!f)return;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;f.appendChild(g);setTimeout(()=>g.remove(),ms||1000)}
 const ban=(t,c)=>`<text class="fxa ban" x="400" y="86" text-anchor="middle" fill="${c||'#ffd76a'}">${t}</text>`;
 let fxSea=null;
-function fxShip(d,i){SND.play('ship');const P0=fxSea&&fxSea.p.length?fxSea.p[i%fxSea.p.length]:null,x0=P0?fxSea.x+P0[0]:-30,y0=P0?fxSea.y+P0[1]:fxM.y-30-i*8,tx=fxM.x-7,ty=fxM.y-30-i*8;
-  addFx(`${P0?`<rect class="smk" style="animation-delay:${i*90}ms" x="${x0-2}" y="${y0-10}" width="18" height="18" fill="#ddd"/>`:''}<g class="cball2" style="--dx:${tx-x0}px;--dy:${ty-y0}px;animation-delay:${i*90}ms"><rect x="${x0}" y="${y0-7}" width="14" height="14" fill="#222" stroke="#ffb03a" stroke-width="3"/></g><rect class="fxa boom" style="animation-delay:${.3+i*.09}s" x="${fxM.x-22}" y="${ty-22}" width="44" height="44" fill="#ffb03a"/>`,900);if(i===0)floatT(fxM.x,fxM.y-100,'함포 '+fmt(d),'#ffb03a','dmg big')}
+function fxShip(d,i,ev){SND.play('ship');const P0=fxSea&&fxSea.p.length?fxSea.p[i%fxSea.p.length]:null,x0=P0?fxSea.x+P0[0]:-30,y0=P0?fxSea.y+P0[1]:fxM.y-30-i*8,tx=fxM.x-7,ty=fxM.y-30-i*8;
+  addFx(`${P0?`<rect class="smk" style="animation-delay:${i*90}ms" x="${x0-2}" y="${y0-10}" width="18" height="18" fill="#ddd"/>`:''}<g class="cball2" style="--dx:${tx-x0}px;--dy:${ty-y0}px;animation-delay:${i*90}ms"><rect x="${x0}" y="${y0-7}" width="14" height="14" fill="#222" stroke="#ffb03a" stroke-width="3"/></g><rect class="fxa boom" style="animation-delay:${.3+i*.09}s" x="${fxM.x-22}" y="${ty-22}" width="44" height="44" fill="#ffb03a"/>`,900);if(i===0&&!ev)floatT(fxM.x,fxM.y-100,'함포 '+fmt(d),'#ffb03a','dmg big')}
 function fxSkill(k){SND.play('skill');
   if(k==='crane')addFxS(Array.from({length:7},(_,i)=>`<line class="arw" x1="330" y1="${150+i*4}" x2="500" y2="${80+i*24}" stroke="#ffd76a" stroke-width="3" style="animation-delay:${i*40}ms"/>`).join('')+ban(SKN('crane',P.sk.crane)),1000);
   if(k==='cannon')addFxS(`<rect class="fxa ball" x="328" y="148" width="16" height="16" fill="#2a2a2a" stroke="#ff9a3c" stroke-width="4"/><rect class="fxa boom" x="482" y="136" width="48" height="48" fill="#ffb03a"/><rect class="fxa boom" x="494" y="148" width="24" height="24" fill="#fff1b0" style="animation-delay:.38s"/>`+ban(SKN('cannon',P.sk.cannon),'#ffb03a'),1000);
@@ -2181,6 +2181,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '던전에서 전리품이 1.5배 잘 나와요.',
   '랭킹: 1장 보스를 쓰러뜨리면 올라가고, 아이디를 정한 사람만 다른 사람에게 보여요.',
   '스킨 상점에서 미리보기를 누르면 게임 화면에서 10초 동안 입어 볼 수 있어요.',
+  '몹이 공격을 회피했을 때 피해 숫자가 같이 뜨던 문제를 고쳤어요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
@@ -2797,7 +2798,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796906134;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796906401;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
