@@ -1162,46 +1162,62 @@ const mechV=(w=0)=>{const CO='#242226',CD='#161418',CL='#3a383e',RS='#8a1e1a',RD
  return o};
 const taishiV=(w=0)=>{const RB='#6e2238',RBD='#4a1426',RBL='#8e3450',SC='#5a5e6e',SCD='#3a3c48',SCL='#8a8ea0',GD='#c89a3a',GDD='#8a6420',GDL='#f0d070',HL='#a82a24',HLD='#6e1612',SV='#b8bcc4',SVD='#7c808a',SVL='#e4e6ea',PW='#ece8e0',PWD='#b8b2a8';
  let o='';
- // white horsehair plume streaming back
- o+=`<path d="M2,-134 C-16,-146 -40,-138 -54,-110 C-44,-118 -36,-122 -26,-120 C-40,-110 -50,-96 -54,-80 C-40,-96 -26,-110 -6,-122Z" fill="${PW}"/><path d="M-22,-118 C-34,-110 -42,-98 -46,-86 C-36,-96 -28,-106 -14,-116Z" fill="${PWD}"/><path d="M2,-132 C-14,-140 -34,-132 -46,-108" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/>`;
- // robe back
- o+=`<path d="M-21,-80 L21,-80 L27,-5 L-29,-5Z" fill="${RBD}"/>`;
- // leather quiver on back, tilted, with arrows sticking out above the left shoulder
- o+=`<g transform="translate(-28 -70) scale(.78) rotate(-14) translate(28 70)">${[-38,-33,-28,-23].map((x,i)=>`<rect x="${x+1}" y="${-124+i%2*3}" width="1.6" height="20" fill="#d8c8a0"/><path d="M${x-0.5},${-126+i%2*3} l2.5,-6 l2.5,6 l-1,4 l-3,0Z" fill="${i%2?'#2a1c18':'#a82a24'}"/>`).join('')}
- <path d="M-41,-106 L-19,-106 L-21,-40 L-39,-40Z" fill="#5a3420"/><path d="M-27,-106 L-19,-106 L-21,-40 L-28,-40Z" fill="#3a2014"/><rect x="-42" y="-108" width="24" height="4" fill="${SV}"/><rect x="-41" y="-84" width="21" height="3" fill="${GD}"/><rect x="-40" y="-56" width="20" height="3" fill="${GD}"/><rect x="-38" y="-100" width="3" height="40" fill="#7a4a2c"/></g>`;
- // boots
- o+=`<rect x="-16" y="-9" width="14" height="9" fill="${K}"/><rect x="2" y="-9" width="14" height="9" fill="${K}"/><rect x="-16" y="-9" width="14" height="2" fill="${GDD}"/><rect x="2" y="-9" width="14" height="2" fill="${GDD}"/>`;
- // wine-red robe skirt with gold hem
- o+=`<path d="M-20,-46 L20,-46 L24,-10 L-24,-10Z" fill="${RB}"/><path d="M4,-46 L20,-46 L24,-10 L6,-10Z" fill="${RBD}"/><rect x="-24" y="-13" width="48" height="3" fill="${GD}"/><path d="M0,-44 L2,-10 L-2,-10Z" fill="${RBD}"/>`;
- // scale-armor cuirass (steel) with gold edges
- o+=`<path d="M-18,-80 L18,-80 L20,-46 L-20,-46Z" fill="${SC}"/><path d="M4,-80 L18,-80 L20,-46 L6,-46Z" fill="${SCD}"/>`;
- for(let y=-76;y<-48;y+=4)for(let x=-16;x<18;x+=5)o+=`<path d="M${x+(y%8?2.5:0)},${y} q2.5,3 5,0" stroke="${x>3?'#2a2c36':SCL}" stroke-width="1" fill="none"/>`;
- o+=`<rect x="-18" y="-80" width="36" height="2" fill="${GD}"/><rect x="-20" y="-48" width="40" height="3" fill="${GD}"/>`;
- // belt with round gold buckle
- o+=`<rect x="-20" y="-46" width="40" height="5" fill="#2a1c18"/><circle cx="0" cy="-43.5" r="3.5" fill="${GD}"/><circle cx="0" cy="-43.5" r="1.5" fill="${GDD}"/>`;
- // back arm: robe sleeve + gold bracer
+ const CP='#9a1c2c',CPD='#5e0e1a',CPL='#c83a46',WD='#6a3a1c',WDL='#b07040',ST='#e8e0c8',OL='#1a1410';
+ // 흰 말총 깃(원래 모양) + 외곽선 + 털 결 + 은 꼭지
+ o+=`<path d="M2,-134 C-16,-146 -40,-138 -54,-110 C-44,-118 -36,-122 -26,-120 C-40,-110 -50,-96 -54,-80 C-40,-96 -26,-110 -6,-122Z" fill="${PW}" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/><path d="M-22,-118 C-34,-110 -42,-98 -46,-86 C-36,-96 -28,-106 -14,-116Z" fill="${PWD}"/>`;
+ o+=[[0,-133,-20,-141,-48,-114],[-2,-130,-22,-134,-44,-112],[-6,-126,-24,-124,-38,-108],[-14,-120,-30,-112,-46,-90],[-10,-123,-28,-118,-50,-96]].map(([a,b,c,d,e,f],i)=>`<path d="M${a},${b} Q${c},${d} ${e},${f}" stroke="${i%2?'#fff':PWD}" stroke-width="${i%2?1:.9}" fill="none" opacity=".9"/>`).join('');
+ o+=`<path d="M-54,-110 l-4,3 M-54,-80 l-3,5 M-50,-96 l-4,2" stroke="${PW}" stroke-width="1.2"/>`;
+ // 붉은 망토(뒤로 휘날림)
+ o+=`<path d="M-16,-84 C-28,-76 -32,-50 -33,-30 C-32,-18 -34,-9 -36,-5 L-14,-6 L-10,-80Z" fill="${CPD}"/><path d="M-16,-84 C-24,-74 -28,-52 -29,-32 C-28,-20 -30,-10 -31,-5 L-25,-5 C-24,-20 -23,-40 -20,-60 C-19,-70 -17,-78 -14,-82Z" fill="${CP}"/><path d="M-18,-80 C-22,-66 -25,-48 -26,-30" stroke="${CPL}" stroke-width="1.5" fill="none" opacity=".8"/>`;
+ // 등 화살통(원래 자리): 가죽 몸통 + 바느질 + 금띠·징 + 무늬 + 화살 깃
+ o+=`<g transform="translate(-33 -70) scale(.9) rotate(-16) translate(28 70)">`;
+ o+=[[-37,'#f4f0e6','#c8c0b0',0],[-32,'#2a2420','#4a403a',3],[-27,'#f4f0e6','#c8c0b0',1],[-22,'#8a6a4a','#5a4430',4]].map(([x,f1,f2,dy])=>`<rect x="${x+.6}" y="${-122+dy}" width="1.6" height="18" fill="#d8c8a0"/><rect x="${x+.6}" y="${-122+dy}" width=".6" height="18" fill="#a89870"/><path d="M${x-1},${-128+dy} L${x+1.4},${-132+dy} L${x+3.8},${-128+dy} L${x+3.8},${-120+dy} L${x+1.4},${-123+dy} L${x-1},${-120+dy}Z" fill="${OL}"/><path d="M${x-.2},${-127.5+dy} L${x+1.4},${-130.5+dy} L${x+1.4},${-123.5+dy} L${x-.2},${-121+dy}Z" fill="${f1}"/><path d="M${x+1.4},${-130.5+dy} L${x+3},${-127.5+dy} L${x+3},${-121+dy} L${x+1.4},${-123.5+dy}Z" fill="${f2}"/>`).join('');
+ o+=`<path d="M-42,-107 L-18,-107 L-20,-38 L-40,-38Z" fill="${OL}"/><path d="M-41,-106 L-19,-106 L-21,-39 L-39,-39Z" fill="#6a3a22"/><path d="M-27,-106 L-19,-106 L-21,-39 L-28,-39Z" fill="#45261a"/><path d="M-39,-104 L-37,-104 L-37,-41 L-38,-41Z" fill="#8e5434"/>`;
+ o+=[-98,-90,-82,-74,-66,-58,-50].map(y=>`<rect x="-36" y="${y}" width="1.2" height="3" fill="#2a160c"/>`).join('');
+ o+=`<path d="M-35,-78 Q-30,-84 -25,-78 Q-30,-72 -35,-78Z" fill="none" stroke="${GDD}" stroke-width="1.2"/><circle cx="-30" cy="-78" r="1.4" fill="${GD}"/>`;
+ o+=`<rect x="-43" y="-109" width="26" height="5" fill="${OL}"/><rect x="-42" y="-108" width="24" height="3.5" fill="${SV}"/><rect x="-42" y="-108" width="24" height="1" fill="${SVL}"/>`;
+ o+=[[-86,3],[-58,3],[-42,2.5]].map(([y,h])=>`<rect x="-41.5" y="${y}" width="21.5" height="${h}" fill="${GD}"/><rect x="-41.5" y="${y}" width="21.5" height=".8" fill="${GDL}"/>${[-38,-31,-24].map(x=>`<rect x="${x}" y="${y+.9}" width="1.3" height="1.3" fill="${GDD}"/>`).join('')}`).join('');
+ o+=`</g>`;
+ // 화살통 멜빵(가슴을 가로질러)
+ const STRAP=`<path d="M-17,-82 L12,-50" stroke="${OL}" stroke-width="4.2"/><path d="M-17,-82 L12,-50" stroke="#5a3420" stroke-width="2.8"/>${[[-10,-74.3],[2,-61]].map(([x,y])=>`<rect x="${x-1.6}" y="${y-1.6}" width="3.2" height="3.2" fill="${GD}"/>`).join('')}`;
+ // 장화
+ o+=`<path d="M-16,-10 L-3,-10 L-2,0 L-18,0Z" fill="${K}"/><path d="M2,-10 L15,-10 L19,0 L2,0Z" fill="${K}"/><rect x="-16" y="-10" width="13" height="2" fill="${GD}"/><rect x="2" y="-10" width="13" height="2" fill="${GD}"/>`;
+ // 붉은 전포 자락 + 금색 단
+ o+=`<path d="M-20,-46 L20,-46 L23,-11 L-23,-11Z" fill="${RB}"/><path d="M5,-46 L20,-46 L23,-11 L7,-11Z" fill="${RBD}"/><rect x="-23" y="-13" width="46" height="2.5" fill="${GD}"/>`;
+ // 갑주 치마판(좌우 두 장, 비늘 + 금테 + 붉은 술)
+ for(const [x0,dk] of [[-21,0],[2,1]]){o+=`<path d="M${x0},-44 L${x0+19},-44 L${x0+20},-20 L${x0-1},-20Z" fill="${OL}"/><path d="M${x0+1},-43 L${x0+18},-43 L${x0+19},-21 L${x0},-21Z" fill="${dk?SCD:SC}"/>`;
+   for(let y=-41;y<-22;y+=3.5)for(let x=x0+2;x<x0+18;x+=4)o+=`<path d="M${x+((y+41)/3.5%2?2:0)},${y} q2,2.6 4,0" stroke="${dk?'#2a2c36':SCL}" stroke-width="1" fill="none"/>`;
+   o+=`<rect x="${x0}" y="-44" width="20" height="2" fill="${GD}"/><rect x="${x0-1}" y="-21" width="21" height="2" fill="${GD}"/>`;
+   for(let x=x0;x<x0+20;x+=3)o+=`<rect x="${x}" y="-19" width="1.6" height="4" fill="${CP}"/>`}
+ // 흉갑: 물고기 비늘 + 호심경(둥근 거울)
+ o+=`<path d="M-19,-81 L19,-81 L21,-45 L-21,-45Z" fill="${OL}"/><path d="M-18,-80 L18,-80 L20,-46 L-20,-46Z" fill="${SC}"/><path d="M5,-80 L18,-80 L20,-46 L7,-46Z" fill="${SCD}"/>`;
+ for(let r=0,y=-77;y<-48;y+=3.5,r++)for(let x=-17;x<19;x+=4.5){const sx=x+(r%2?2.2:0),dk=sx>4;o+=`<path d="M${sx},${y} q2.2,3 4.4,0" stroke="${dk?'#2a2c36':'#3c404c'}" stroke-width="1.1" fill="none"/>${dk?'':`<rect x="${sx+1.4}" y="${y+.2}" width="1.4" height=".9" fill="${SCL}"/>`}`}
+ o+=STRAP;
+ o+=`<circle cx="-5" cy="-64" r="7.5" fill="${OL}"/><circle cx="-5" cy="-64" r="6.5" fill="${GD}"/><circle cx="-5" cy="-64" r="5" fill="${SV}"/><circle cx="-6.5" cy="-65.5" r="2.2" fill="${SVL}"/><circle cx="-5" cy="-64" r="5" fill="none" stroke="${SVD}" stroke-width=".8"/>`;
+ o+=`<rect x="-18" y="-81" width="36" height="2" fill="${GD}"/><rect x="-20" y="-49" width="40" height="2.5" fill="${GD}"/>`;
+ // 허리띠 + 사자 머리 버클
+ o+=`<rect x="-21" y="-47" width="42" height="5" fill="#2a1c18"/><rect x="-5" y="-49" width="10" height="9" fill="${GDD}"/><rect x="-4" y="-48" width="8" height="7" fill="${GD}"/><rect x="-2.5" y="-46.5" width="1.5" height="1.5" fill="${OL}"/><rect x="1" y="-46.5" width="1.5" height="1.5" fill="${OL}"/><rect x="-2" y="-43.5" width="4" height="1.2" fill="${GDD}"/>`;
+ // 뒤 팔
  o+=`<rect x="-26" y="-78" width="10" height="20" fill="${RBD}"/><rect x="-27" y="-58" width="12" height="10" fill="${GD}"/>${[-55,-52].map(y=>`<rect x="-27" y="${y}" width="12" height="1.2" fill="${GDD}"/>`).join('')}<rect x="-26" y="-48" width="10" height="8" fill="#e0a878"/>`;
- // round shoulder plates (steel, gold rim)
- o+=`<path d="M-30,-84 Q-22,-90 -14,-84 L-14,-70 Q-24,-68 -32,-72Z" fill="${SC}"/><path d="M-30,-84 Q-22,-90 -14,-84" stroke="${GD}" stroke-width="2" fill="none"/><rect x="-32" y="-73" width="18" height="2" fill="${GD}"/>`;
- o+=`<path d="M30,-84 Q22,-90 14,-84 L14,-70 Q24,-68 32,-72Z" fill="${SCD}"/><path d="M30,-84 Q22,-90 14,-84" stroke="${GDD}" stroke-width="2" fill="none"/><rect x="14" y="-73" width="18" height="2" fill="${GDD}"/>`;
- // collar
- o+=`<path d="M-12,-86 L12,-86 L10,-80 L-10,-80Z" fill="${RBL}"/>`;
- // shading
- o+=`<path d="M-22,-28 L22,-28 L24,-10 L-24,-10Z" fill="#000" opacity=".2"/><path d="M-18,-80 L-24,-10 L-21,-10 L-15,-80Z" fill="#e88aa0" opacity=".35"/>`;
- // weapon
+ // 겹친 어깨 갑옷(3단) 
+ for(const [sx,dk] of [[-1,0],[1,1]]){const c=dk?SC:SCL,g=GD;for(let i=0;i<3;i++){const y=-86+i*5;o+=`<path d="M${sx*13},${y} Q${sx*23},${y-5} ${sx*32},${y+1} L${sx*31},${y+6} Q${sx*22},${y+1} ${sx*13},${y+5}Z" fill="${OL}"/><path d="M${sx*13.5},${y+.8} Q${sx*23},${y-4} ${sx*31},${y+1.6} L${sx*30.4},${y+5} Q${sx*22},${y+.4} ${sx*13.5},${y+4}Z" fill="${c}"/><path d="M${sx*13.5},${y+.8} Q${sx*23},${y-4} ${sx*31},${y+1.6}" stroke="${g}" stroke-width="1.4" fill="none"/>`}}
+ // 붉은 목도리
+ o+=`<path d="M-11,-82 L11,-82 L12,-78 L-12,-78Z" fill="${CP}"/><path d="M-11,-82 L11,-82 L11.5,-80.6 L-11.5,-80.6Z" fill="${CPL}"/>`;
+ // 무기
  o+=w===0?`<line x1="24" y1="-58" x2="64" y2="-108" stroke="#8a929a" stroke-width="5"/><line x1="25" y1="-60" x2="63" y2="-107" stroke="#eef3f6" stroke-width="2"/><line x1="12" y1="-42" x2="23" y2="-56" stroke="#2a1c18" stroke-width="5"/><rect x="20" y="-61" width="8" height="3" fill="${GD}"/>`:(WART[w]||WART[0]);
- // front arm: sleeve + gold bracer + hand
+ // 앞 팔
  o+=`<rect x="14" y="-76" width="10" height="12" fill="${RB}"/><rect x="13" y="-66" width="12" height="9" fill="${GD}"/><rect x="13" y="-63" width="12" height="1.2" fill="${GDD}"/><rect x="18" y="-62" width="10" height="9" fill="#e0a878"/><rect x="24" y="-62" width="4" height="9" fill="#c08858"/>`;
- // head + face (clean-shaven young general, short mustache)
- o+=`<rect x="-12" y="-104" width="24" height="22" fill="${SK}"/><rect x="5" y="-104" width="7" height="22" fill="${SKD}"/>`;
- o+=`<rect x="5" y="-97" width="3" height="3" fill="${K}"/><rect x="3" y="-101" width="8" height="2" fill="#2a1a10"/><rect x="4" y="-88" width="7" height="1.5" fill="#3a2a20"/><rect x="6" y="-84" width="4" height="1.5" fill="#b87a5a"/>`;
- // silver lamellar neck/cheek guard
- o+=`<path d="M-16,-104 L-8,-104 L-8,-84 L-17,-86Z" fill="${SV}"/>${[-100,-95,-90].map(y=>`<rect x="-17" y="${y}" width="9" height="1.2" fill="${SVD}"/>`).join('')}<rect x="-17" y="-87" width="9" height="2" fill="${SVL}"/>`;
- // red lacquered dome helmet with silver ribs, silver brow band, silver finial with white horsehair tuft
- o+=`<path d="M-16,-104 Q-15,-126 0,-128 Q15,-126 16,-104Z" fill="${HL}"/><path d="M3,-127 Q15,-124 16,-104 L8,-104Z" fill="${HLD}"/>${[-9,0,9].map(x=>`<path d="M${x*0.4},-127 Q${x*1.1},-118 ${x*1.5},-105" stroke="${SV}" stroke-width="1.6" fill="none"/>`).join('')}`;
- o+=`<rect x="-18" y="-108" width="36" height="5" fill="${SV}"/><rect x="-18" y="-108" width="36" height="1.5" fill="${SVL}"/><rect x="-18" y="-104" width="36" height="1.5" fill="${SVD}"/>${[-14,-7,0,7,14].map(x=>`<rect x="${x}" y="-106.5" width="1.5" height="1.5" fill="${SVD}"/>`).join('')}<rect x="10" y="-103" width="12" height="2.5" fill="${SV}"/>`;
- o+=`<rect x="-2.5" y="-134" width="5" height="7" fill="${SV}"/><rect x="-3.5" y="-130" width="7" height="2" fill="${SVD}"/><rect x="-1.5" y="-137" width="3" height="3" fill="${SVL}"/>`;
- o+=`<path d="M-14,-108 Q-12,-122 -2,-126" stroke="#f0a098" stroke-width="2" fill="none" opacity=".7"/>`;
+ // 얼굴
+ o+=`<rect x="-6" y="-86" width="12" height="6" fill="${SKD}"/><rect x="-6" y="-86" width="12" height="2" fill="#8a5a3a" opacity=".6"/>`;
+ o+=`<path d="M-12,-104 L12,-104 L12,-90 L10,-86 L6,-83 L-3,-83 L-8,-85 L-12,-89Z" fill="${SK}"/><path d="M5,-104 L12,-104 L12,-90 L10,-86 L6,-83 L5,-83Z" fill="${SKD}"/><path d="M-3,-83 L6,-83 L10,-86 L8,-86 L5,-84.5 L-2,-84.5Z" fill="${SKD}"/><rect x="-11" y="-97" width="3" height="5" fill="${SKD}"/>`;
+ o+=`<rect x="5" y="-97" width="3" height="3" fill="${K}"/><rect x="6" y="-97" width="1" height="1" fill="#fff"/><rect x="2" y="-101" width="9" height="2" fill="#1a120c"/>`;
+ o+=`<rect x="6" y="-86" width="4" height="1.4" fill="#b87a5a"/>`;
+ // 투구: 붉은 옻칠 + 금 골 + 금 이마띠 + 뒤 목가리개
+ o+=`<path d="M-17,-104 L-9,-104 L-9,-86 L-18,-88Z" fill="${OL}"/><path d="M-16,-103 L-9.5,-103 L-9.5,-87 L-17,-88.5Z" fill="${SV}"/>${[-99,-95,-91].map(y=>`<rect x="-17" y="${y}" width="8" height="1.2" fill="${SVD}"/>`).join('')}`;
+ o+=`<path d="M-17,-104 Q-16,-127 0,-129 Q16,-127 17,-104Z" fill="${OL}"/><path d="M-16,-104 Q-15,-126 0,-128 Q15,-126 16,-104Z" fill="${HL}"/><path d="M3,-127 Q15,-124 16,-104 L8,-104Z" fill="${HLD}"/><path d="M-12,-108 Q-11,-121 -3,-125" stroke="#e8746a" stroke-width="2" fill="none" opacity=".8"/>`;
+ o+=[-8,0,8].map(x=>`<path d="M${x*0.35},-128 Q${x*1.1},-118 ${x*1.6},-105" stroke="${SVD}" stroke-width="2.4" fill="none"/><path d="M${x*0.35-.4},-128 Q${x*1.1-.4},-118 ${x*1.6-.4},-105" stroke="${SV}" stroke-width="1.3" fill="none"/>`).join('')+[-12,12].map(x=>`<rect x="${x-1}" y="-112" width="2" height="2" fill="${SVL}"/>`).join('');
+ o+=`<rect x="-19" y="-109" width="38" height="6" fill="${OL}"/><rect x="-18" y="-108" width="36" height="4.5" fill="${SV}"/><rect x="-18" y="-108" width="36" height="1.3" fill="${SVL}"/><rect x="-18" y="-104.6" width="36" height="1.1" fill="${SVD}"/>${[-14,-7,0,7,14].map(x=>`<rect x="${x}" y="-106.6" width="1.6" height="1.6" fill="${SVD}"/><rect x="${x}" y="-106.6" width=".8" height=".8" fill="${SVL}"/>`).join('')}<path d="M-3,-108 L0,-112 L3,-108Z" fill="${SV}"/><path d="M-1.6,-108 L0,-110.4 L1.6,-108Z" fill="${HL}"/><rect x="10" y="-103" width="12" height="2.5" fill="${SV}"/><rect x="10" y="-103" width="12" height=".8" fill="${SVL}"/>`;
+ o+=`<rect x="-3.5" y="-135" width="7" height="8" fill="${OL}"/><rect x="-2.5" y="-134" width="5" height="7" fill="${SV}"/><rect x="-2.5" y="-134" width="1.5" height="7" fill="${SVL}"/><rect x="-3.5" y="-130" width="7" height="2" fill="${SVD}"/><rect x="-1.5" y="-138" width="3" height="3" fill="${SVL}"/>`;
  return o};
 // 스킨(외형만). [id, 이름, 소개, 가격(공훈), 최상급]. SKF: [그림, 캐시 글자, 박스]
 const SKS=[['red','붉은 전포','붉은 갑주의 결의',200,0],['baek','백의종군','계급 없이 다시 싸운다',400,0],['tiger','착호갑사','호랑이를 잡는 부대',800,0],['mech','발자국 없는 범','강철 팔의 검객',1500,0],['taishi','태사자','활의 명수, 오나라 맹장',2000,0],['moon','통제사','달빛 아래 삼도수군통제사',2500,1]],
@@ -2186,6 +2202,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '가방에서 장비를 눌러 상세를 볼 때 바로 분해할 수 있어요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
+  '태사자 스킨을 다듬었어요(화살통·말총 깃·비늘 갑옷·호심경·망토).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
   '무리에서 다음 몹이 앞으로 나올 때 공격이 빠르게 두 번 나가던 문제를 고쳤어요.',
   '게임 화면 오른쪽 위 <b>정보</b>: 모든 능력치를 한눈에 보고, 스킨·칭호를 바꾸고, <b>랭킹 대표 캐릭터</b>(이순신/류성룡)를 정할 수 있어요.']]];
@@ -2800,7 +2817,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796907994;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796908460;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
