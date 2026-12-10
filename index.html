@@ -634,6 +634,8 @@ function pkLay(){const b=MXB();if(!mob||!pack.length||HB)return{x0:b,xs:[]};cons
   for(const o of pack){const w=W(o.m.kind);span+=Math.max(PKG,.8*(prev+w)/2);d.push(span);prev=w}const x0=Math.max(400,Math.min(b,770-span-prev/2));return{x0,xs:d.map(v=>x0+v)}}
 let pkS=null,pkBD=0,pkDead=[];// 무리 자리(웨이브 시작 때 고정), 보스가 갑판 위인지, 시체
 const pkClr=()=>{pack=[];pkP=0;pkDead=[];pkS=null;pkW=1;bowC=0},pkOn=()=>!!pkS&&!HB,MXX=()=>pkOn()&&mob&&mob.slot!=null?pkS[mob.slot]:MXB(),pkX=i=>pkOn()&&pack[i]&&pack[i].slot!=null?pkS[pack[i].slot]:MXB()+(i+1)*PKG;
+const pkPr=k=>{const q=P.msp||0,m1=x=>Math.min(1,x);if(k>=BAL.pkK2){const p3=m1(BAL.pkP3+q);return[m1(BAL.pkP3+BAL.pkP2+q)-p3,p3]}return k>=BAL.pkK1?[m1(BAL.pkP1+q),0]:[0,0]};
+const pkInfo=k=>{const[p2,p3]=pkPr(k),pc=x=>Math.round(x*1000)/10+'%',nx=k<BAL.pkK1?`${fmt(BAL.pkK1)}마리부터 무리 등장 (${fmt(BAL.pkK1-k)}마리 남음)`:k<BAL.pkK2?`${fmt(BAL.pkK2)}마리부터 3마리 무리 (${fmt(BAL.pkK2-k)}마리 남음)`:'';return `<span class="chip" style="color:#7a4ab8;border-color:#7a4ab8">${k<BAL.pkK1?'무리: '+nx:`무리 2마리 ${pc(p2)} · 3마리 ${pc(p3)}${nx?' · '+nx:''}`}</span>`};
 const pkN=m=>{if(HB)return 0;const k=cx(m.id).k,r=Math.random();const q=P.msp||0;return k>=BAL.pkK2?(r<BAL.pkP3+q?2:r<BAL.pkP3+BAL.pkP2+q?1:0):k>=BAL.pkK1?(r<BAL.pkP1+q?1:0):0};
 // 보스 스테이지 호위병: 외형은 같은 장 하위 몹, 체력·공격력·공격 간격은 보스와 같음(처치·드롭·경험치도 보스 기준)
 function pkMk(m,i){const SH=['ship','bigship'],E0=m.boss?MON.filter(q=>CH(q.id)===CH(m.id)&&!q.boss&&q.id<m.id):[m],E1=E0.filter(q=>!SH.includes(q.kind)),E=m.boss&&!SH.includes(m.kind)&&E1.length?E1:E0,e0=E.length?E[Math.floor(Math.random()*E.length)]:m,e=m.boss&&e0!==m?{...e0,hp:m.hp,atk:m.atk,iv:m.iv}:e0;return{m:e,dm:m.boss?m:null,hp:e.hp,max:e.hp,t:-0.9-.35*i}}
@@ -1943,7 +1945,7 @@ const kBon=id=>Math.min(10,Math.floor(((S.cx[id]||{}).k||0)/100))/10;
 function monDetail(id){mmId=id;if(S.nc.includes(id)){S.nc=S.nc.filter(x=>x!==id);D.codex=1;updDots()}
   if(!cx(id).k){const m=MON[id];$('mmBody').innerHTML=`<div class="mfig unseen">${face(m,1)}</div><h2>${SN(id)} ???</h2>${(id<=vMax()||id===S.st)?`<button class="btn pri" data-mgo="${id}" style="margin:2px 0 8px" ${S.st===id&&!S.dg?'disabled':''}>${S.st===id&&!S.dg?'지금 이 스테이지에서 싸우는 중':'▶ '+SN(id)+' 스테이지로 이동'}</button>`:`<button class="btn" disabled style="margin:2px 0 8px">아직 갈 수 없는 스테이지예요</button>`}<p class="mstat">아직 만나지 못한 몹이에요. 한 번 쓰러뜨리면 정보가 기록돼요.</p><div class="drops">${TB[id].map(()=>`<div class="dr unk"><span class="q">?</span><span><b>???</b><small>???</small></span></div>`).join('')}</div>`;$('mm').classList.add('show');return}
   const m=MON[id],c=cx(id);
-  $('mmBody').innerHTML=`<div class="mfig">${face(m,1)}</div><h2>${SN(id)} ${esc(m.n)}</h2>${!(id<=vMax()||id===S.st)?`<button class="btn" disabled style="margin:2px 0 8px">아직 갈 수 없는 스테이지예요</button>`:`<button class="btn pri" data-mgo="${id}" style="margin:2px 0 8px" ${S.st===id&&!S.dg?'disabled':''}>${S.st===id&&!S.dg?'지금 이 스테이지에서 싸우는 중':'▶ '+SN(id)+' 스테이지로 이동'}</button>`}<div><span class="chip">${TR[m.tr].n}</span>${m.boss?'<span class="chip">보스</span>':''}<span class="chip">처치 ${fmt(c.k)}</span><span class="chip" style="color:#2e9b55;border-color:#2e9b55">처치 보너스 드롭률 +${Math.round(kBon(id)*100)}%${kBon(id)<1?` · 다음 +10%까지 ${fmt(100-c.k%100)}마리`:' (최대)'}</span>${ltT(id)?`<span class="chip" style="color:${TQT[ltT(id)]};border-color:${TQC[ltT(id)]}">도감 ${TQN[ltT(id)]} 단계</span>`:''}${done(m)?'<span class="chip gold">장비 다 모음</span>':''}</div>
+  $('mmBody').innerHTML=`<div class="mfig">${face(m,1)}</div><h2>${SN(id)} ${esc(m.n)}</h2>${!(id<=vMax()||id===S.st)?`<button class="btn" disabled style="margin:2px 0 8px">아직 갈 수 없는 스테이지예요</button>`:`<button class="btn pri" data-mgo="${id}" style="margin:2px 0 8px" ${S.st===id&&!S.dg?'disabled':''}>${S.st===id&&!S.dg?'지금 이 스테이지에서 싸우는 중':'▶ '+SN(id)+' 스테이지로 이동'}</button>`}<div><span class="chip">${TR[m.tr].n}</span>${m.boss?'<span class="chip">보스</span>':''}<span class="chip">처치 ${fmt(c.k)}</span><span class="chip" style="color:#2e9b55;border-color:#2e9b55">처치 보너스 드롭률 +${Math.round(kBon(id)*100)}%${kBon(id)<1?` · 다음 +10%까지 ${fmt(100-c.k%100)}마리`:' (최대)'}</span>${pkInfo(c.k)}${ltT(id)?`<span class="chip" style="color:${TQT[ltT(id)]};border-color:${TQC[ltT(id)]}">도감 ${TQN[ltT(id)]} 단계</span>`:''}${done(m)?'<span class="chip gold">장비 다 모음</span>':''}</div>
   <p class="mstat">체력 <b>${fmt(m.hp)}</b> · 공격 <b>${fmt(m.atk)}</b> / ${m.iv}초 · 경험치 <b>${fmt(m.xp)}</b><br>${esc(m.d)}</p>
   <div class="psv">${MP[id].map(k=>`<div><b>${PASS[k][0]}</b> ${PASS[k][1]}</div>`).join('')}${m.boss&&MP[id].some(k=>k!=='counter')?'<div><small>보스는 패시브 발동 확률이 25% 낮고 효과도 조금 약해요.</small></div>':''}</div>${(()=>{const b=(S.lt||{})[id]|0,q=ltT(id),mul=1+kBon(id),k=MBK[m.s],v=MBV[k][m.boss?1:0];return `<h3 style="font-size:18px;margin:10px 0 2px">전리품 ${ltN(id)} / 5</h3><p class="mstat" style="margin:0">동 = 흔함 2 + 드묾 · 은 = + 귀함 · 금 = + 진귀</p><div class="lts">`+
     LGN.map((g,i)=>{const got=b>>i&1;return `<div class="lt ${got?'':'unk'} ${i===4?'sp':''}" style="--rc:${LGC[i]}">${ltIc(id*5+i)}<span><b>${got?esc(LOOTN[id*5+i]):'???'}</b><small>${g} · ${(Math.min(1,LP[i]*mul)*100).toFixed(LP[i]*mul<.001?3:2)}%</small></span></div>`}).join('')+
@@ -2163,6 +2165,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '새 몹이 나올 때 두 번 연속 빠르게 때리던 문제를 고쳤어요.',
   '몹 도감 전리품이 다시 접속하면 사라지던 문제를 고쳤어요(이미 사라진 전리품은 다시 모아야 해요. 죄송해요).',
   '여러 기기에서 할 때 도감·전리품이 줄어들지 않게 합쳐요. 새 버전이 나오면 열려 있던 옛 화면이 저장하지 않고 새로고침해요.',
+  '몹 도감에 무리(2마리·3마리) 확률과 다음 해금까지 남은 처치 수를 보여 줘요.',
   '환생 탭 위쪽에서 지금 받고 있는 환생 보너스를 펼쳐 볼 수 있어요.',
   '자동 장착·영웅 이하 자동 분해를 부위별로 고를 수 있어요(투구·갑옷·…·함선).',
   '몹 도감 은·금 단계 카드가 더 반짝여요.',
@@ -2778,7 +2781,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796901814;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796902177;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
