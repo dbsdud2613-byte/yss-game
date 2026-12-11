@@ -3048,18 +3048,25 @@ const ryuBase=(o)=>{const K='#1a1410',SK='#f0c08a',SKD='#d49a66';return {K,SK,SK
  face:`<rect x="-11" y="-104" width="22" height="22" fill="${SK}"/><rect x="4" y="-104" width="7" height="22" fill="${SKD}"/><rect x="5" y="-97" width="3" height="3" fill="${K}"/><rect x="2" y="-100" width="8" height="2" fill="#8a8a90"/>
 <path d="M-2,-87 L11,-87 L10,-84 L-2,-84Z" fill="#9a9aa2"/><path d="M0,-84 L10,-84 L8,-72 L4,-66 L1,-72Z" fill="#d8d8de"/><path d="M4,-84 L10,-84 L8,-72 L5,-68Z" fill="#a8a8b2"/>`,
  boots:`<rect x="-15" y="-8" width="13" height="8" fill="${K}"/><rect x="2" y="-8" width="15" height="8" fill="${K}"/>`}};
-// 1) 징비록: 흰 도포 선비, 정자관, 손에 징비록 책
-const ryuJingV=()=>{const B=ryuBase(),W='#ece8dc',WD='#c4bea8',WL='#fbf8f0';
- return B.boots+`<path d="M-26,-76 L-16,-80 L-14,-48 L-28,-50Z" fill="${WD}"/>
-<path d="M-18,-80 L18,-80 L26,-8 L-26,-8Z" fill="${W}"/><path d="M5,-80 L18,-80 L26,-8 L8,-8Z" fill="${WD}"/><path d="M-18,-80 L-10,-80 L-20,-8 L-26,-8Z" fill="${WL}"/>
-<path d="M-26,-8 L-22,-18 L22,-18 L26,-8Z" fill="#000" opacity=".08"/>
-<path d="M-8,-82 L4,-60 L8,-62 L-2,-82Z" fill="${WL}"/><path d="M8,-82 L-2,-62 L2,-60 L12,-80Z" fill="${WD}"/>
-<rect x="-20" y="-50" width="40" height="3" fill="#2a3a6a"/><path d="M-4,-48 L-6,-24 M-1,-48 L1,-26" stroke="#2a3a6a" stroke-width="2"/><rect x="-8" y="-26" width="4" height="5" fill="#3a5a9a"/><rect x="-1" y="-28" width="4" height="5" fill="#3a5a9a"/>
-<path d="M12,-78 L26,-62 L30,-46 L18,-42 L14,-58Z" fill="${W}"/><path d="M20,-50 L30,-46 L18,-42Z" fill="${WD}"/>
-<rect x="20" y="-74" width="16" height="22" fill="#2a3a6a"/><rect x="21" y="-73" width="2" height="20" fill="#e8e0c8"/><rect x="26" y="-70" width="7" height="12" fill="#efe4c8"/><path d="M28,-68 L28,-60 M31,-68 L31,-60" stroke="#2a1a10" stroke-width="1"/><rect x="20" y="-74" width="16" height="2" fill="#4a5a8a"/>
-<rect x="21" y="-62" width="12" height="9" fill="${B.SK}"/>
+// 1) 징비록: 흰 도포 선비, 정자관, 손에 징비록 책 — 2026-12-11 디테일 보강(색 조합 그대로)
+const ryuJingV=()=>{const B=ryuBase(),W='#ece8dc',WD='#c4bea8',WL='#fbf8f0',NV='#2a3a6a',NB='#3a5a9a',NL='#4a5a8a',HK='#1a1a22',HK2='#26262e',HK3='#3a3a46';
+ return B.boots+`<rect x="-15" y="-8" width="13" height="2" fill="#3a302a"/><rect x="2" y="-8" width="15" height="2" fill="#3a302a"/>
+<path d="M-17,-80 L-27,-75 L-34,-42 L-30,-36 L-14,-40 L-14,-58Z" fill="${WD}"/><path d="M-34,-42 L-30,-36 L-14,-40 L-15,-44 L-31,-45Z" fill="#b2ac96"/><path d="M-26,-72 L-30,-48 M-20,-74 L-22,-46" stroke="#aaa490" stroke-width="1.2"/>
+<path d="M-18,-80 L18,-80 L27,-8 L-27,-8Z" fill="${W}"/><path d="M5,-80 L18,-80 L27,-8 L8,-8Z" fill="${WD}"/><path d="M-18,-80 L-10,-80 L-21,-8 L-27,-8Z" fill="${WL}"/>
+${[[-13,-44,-17,-10],[-3,-44,-4,-10],[10,-44,13,-10],[16,-44,21,-10]].map(([a,b,c,d])=>`<path d="M${a},${b} L${c},${d}" stroke="#d2ccb8" stroke-width="1.2"/>`).join('')}<path d="M-27,-10 L27,-10" stroke="#d2ccb8" stroke-width="1.5"/>
+<path d="M-27,-8 L-24,-17 L24,-17 L27,-8Z" fill="#000" opacity=".06"/><path d="M14,-46 L22,-44 L27,-8 L20,-8Z" fill="#b8b29c" opacity=".7"/>
+<path d="M-8,-82 L4,-60 L8,-62 L-2,-82Z" fill="${WL}"/><path d="M8,-82 L-2,-62 L2,-60 L12,-80Z" fill="${WD}"/><path d="M-2,-82 L6,-66" stroke="#d2ccb8" stroke-width="1"/>
+<rect x="-21" y="-51" width="42" height="3" fill="${NV}"/><rect x="-21" y="-51" width="42" height="1" fill="${NL}"/><rect x="-6" y="-52" width="7" height="5" fill="${NV}"/><path d="M-4,-47 L-7,-22 M0,-47 L2,-24" stroke="${NV}" stroke-width="2"/>
+<rect x="-9" y="-24" width="5" height="7" fill="${NB}"/><rect x="0" y="-26" width="5" height="7" fill="${NB}"/><path d="M-8,-17 v4 M-6,-17 v5 M1,-19 v4 M3,-19 v5" stroke="${NB}" stroke-width="1"/><rect x="-9" y="-24" width="5" height="1.5" fill="${NL}"/><rect x="0" y="-26" width="5" height="1.5" fill="${NL}"/>
+<path d="M12,-79 L22,-70 L34,-46 L30,-40 L16,-40 L14,-58Z" fill="${W}"/><path d="M22,-66 L34,-46 L30,-40 L24,-44Z" fill="${WD}"/><path d="M16,-40 L30,-40 L33,-45 L17,-44Z" fill="#d8d2be"/>
+<rect x="19" y="-76" width="18" height="24" fill="${NV}"/><rect x="19" y="-76" width="18" height="2" fill="${NL}"/><rect x="35" y="-76" width="2" height="24" fill="#1a2a50"/>${[-73,-68,-63,-58,-55].map(y=>`<rect x="19" y="${y}" width="2.5" height="1.2" fill="#e8e0c8"/>`).join('')}<rect x="20.5" y="-76" width="1" height="24" fill="#e8e0c8"/>
+<rect x="26" y="-72" width="8" height="14" fill="#efe4c8"/><rect x="26" y="-72" width="8" height="14" fill="none" stroke="#c8b890" stroke-width=".8"/>${[-70,-66,-62].map(y=>`<rect x="28" y="${y}" width="4" height="2.4" fill="#2a1a10"/>`).join('')}<rect x="37" y="-74" width="2" height="20" fill="#e0d6bc"/>
+<rect x="21" y="-62" width="12" height="9" fill="${B.SK}"/><rect x="29" y="-62" width="4" height="9" fill="${B.SKD}"/>
 `+B.face+`
-<path d="M-13,-104 L13,-104 L12,-116 L-12,-116Z" fill="#1a1a22"/><path d="M-10,-116 L-6,-124 L-2,-118 L2,-126 L6,-118 L10,-124 L12,-116Z" fill="#1a1a22"/><path d="M-12,-122 L-8,-130 L-4,-124 L0,-132 L4,-124 L8,-130 L12,-122 L10,-118 L-10,-118Z" fill="#26262e"/><rect x="-13" y="-106" width="26" height="2" fill="#3a3a46"/>`};
+<path d="M-13,-104 L13,-104 L12,-116 L-12,-116Z" fill="${HK}"/>${[-9,-5,-1,3,7].map(x=>`<rect x="${x}" y="-115" width="1" height="10" fill="${HK3}" opacity=".7"/>`).join('')}
+<path d="M-10,-116 L-6,-124 L-2,-118 L2,-126 L6,-118 L10,-124 L12,-116Z" fill="${HK}"/><path d="M-12,-122 L-8,-130 L-4,-124 L0,-132 L4,-124 L8,-130 L12,-122 L10,-118 L-10,-118Z" fill="${HK2}"/>
+<path d="M-8,-130 L-6,-124 M0,-132 L2,-125 M8,-130 L9,-123" stroke="${HK3}" stroke-width="1.2"/><path d="M-12,-122 L-8,-130 L-4,-124 L0,-132 L4,-124 L8,-130 L12,-122" stroke="#4a4a58" stroke-width="1" fill="none"/>
+<rect x="-13" y="-106" width="26" height="2" fill="${HK3}"/><rect x="-14" y="-104" width="3" height="3" fill="${HK}"/>`};
 // 영의정 조복 (프리미엄): 금관 장식, 쌍학 흉배, 후수, 금테, 옥대 광택
 const ryuJoV=()=>{const K='#1a1410',SK='#f0c08a',SKD='#d49a66',R='#b02a22',RD='#7a1a14',RL='#d4503e',BLU='#24427e',BLL='#3a62a8',G='#e8b840',GD='#a8801f',GL='#fff0a8',J='#c8e8d4',JD='#7ab090';
  return `<path d="M-30,-56 L-20,-56 L-18,-8 L-32,-8Z" fill="${BLU}"/><path d="M-30,-56 L-20,-56 L-20,-52 L-30,-52Z" fill="${G}"/>${[-48,-40,-32,-24,-16].map((y,i)=>`<rect x="-29" y="${y}" width="8" height="5" fill="${i%2?'#7a2a7a':'#2a7a5a'}"/><rect x="-28" y="${y+1}" width="2" height="2" fill="${GL}"/>`).join('')}${[-30,-27,-24,-21].map(x=>`<rect x="${x}" y="-8" width="2" height="6" fill="${G}"/>`).join('')}
@@ -3088,57 +3095,74 @@ const joAuraV=()=>`<defs><radialGradient id="jau" cx="50%" cy="60%" r="50%"><sto
 <ellipse class="aurp" cx="2" cy="-70" rx="56" ry="80" fill="url(#jau)"/><ellipse cx="2" cy="-1" rx="40" ry="7" fill="url(#jgr)"/>
 <g class="aspk" fill="#fff2b8">${[[-36,-52,2.5,.85],[40,-72,2.5,.9],[-30,-118,2,.7],[30,-130,2.5,.85],[0,-152,2,.7]].map(([x,y,r,a])=>`<rect x="${x}" y="${y}" width="${r}" height="${r}" opacity="${a}"/>`).join('')}</g>`;
 
-// 3) 도체찰사 군복: 남색 철릭, 붉은 안감, 흑립+공작미, 등채(지휘채), 환도
-const ryuChalV=()=>{const B=ryuBase(),N='#24345a',ND='#16223e',NL='#3a5288',RR='#a82a24',G='#e0b040';
- return `<path d="M-24,-46 L-30,-14 L-26,-12 L-20,-44Z" fill="#2a2420"/><rect x="-30" y="-18" width="5" height="3" fill="${G}"/>`+B.boots+`<path d="M-26,-76 L-16,-80 L-14,-48 L-28,-50Z" fill="${ND}"/>
-<path d="M-18,-80 L18,-80 L26,-8 L-26,-8Z" fill="${N}"/><path d="M5,-80 L18,-80 L26,-8 L8,-8Z" fill="${ND}"/><path d="M-18,-80 L-10,-80 L-20,-8 L-26,-8Z" fill="${NL}"/>
-${[-44,-38,-32,-26,-20,-14].map(y=>`<rect x="-24" y="${y}" width="48" height="1" fill="${ND}" opacity=".7"/>`).join('')}<path d="M0,-44 L3,-8 L-1,-8Z" fill="${RR}"/>
-<path d="M-8,-82 L4,-62 L8,-62 L-2,-82Z" fill="${NL}"/>
-<rect x="-22" y="-50" width="44" height="5" fill="${RR}"/><rect x="-22" y="-50" width="44" height="1.5" fill="#d04a3a"/><path d="M8,-46 L10,-30 L13,-30 L11,-46Z" fill="${RR}"/>
+// 3) 도체찰사 군복: 남색 철릭(주름치마), 붉은 안감·광다회, 흑립+공작미·상모, 등채(지휘채), 환도 — 2026-12-11 디테일 보강(색 조합 그대로)
+const ryuChalV=()=>{const B=ryuBase(),N='#24345a',ND='#16223e',NL='#3a5288',RR='#a82a24',RL='#d04a3a',G='#e0b040',GL='#fff0a8',GT='#141418',GT2='#26242c';
+ return `<path d="M-22,-48 L-34,-12 L-30,-10 L-19,-46Z" fill="#2a2420"/><path d="M-22,-48 L-34,-12" stroke="#4a3e34" stroke-width="1"/><rect x="-35" y="-15" width="6" height="3" fill="${G}"/><rect x="-23" y="-50" width="5" height="4" fill="${G}"/><path d="M-21,-46 L-25,-38" stroke="${RR}" stroke-width="1.5"/>
+<rect x="-15" y="-14" width="13" height="14" fill="#1a1410"/><rect x="2" y="-14" width="15" height="14" fill="#1a1410"/><rect x="-15" y="-14" width="13" height="2" fill="#3a302a"/><rect x="2" y="-14" width="15" height="2" fill="#3a302a"/><rect x="-16" y="-2" width="15" height="2" fill="#f2ead8"/><rect x="1" y="-2" width="17" height="2" fill="#f2ead8"/>
+<path d="M-17,-80 L-27,-75 L-33,-44 L-29,-39 L-14,-42 L-14,-58Z" fill="${ND}"/><path d="M-33,-44 L-29,-39 L-14,-42 L-15,-46 L-31,-47Z" fill="${RR}"/><path d="M-25,-72 L-29,-50" stroke="#0e1830" stroke-width="1.2"/>
+<path d="M-18,-80 L18,-80 L20,-48 L-20,-48Z" fill="${N}"/><path d="M5,-80 L18,-80 L20,-48 L8,-48Z" fill="${ND}"/><path d="M-18,-80 L-10,-80 L-13,-48 L-20,-48Z" fill="${NL}"/>
+<path d="M-20,-48 L20,-48 L28,-12 L-28,-12Z" fill="${N}"/>${Array.from({length:10},(_,k)=>{const x=-20+k*4.4,x2=-28+k*6.2;return`<path d="M${x},-47 L${x2},-12" stroke="${k%2?ND:NL}" stroke-width="${k%2?1.6:1}"/>`}).join('')}<path d="M8,-48 L20,-48 L28,-12 L12,-12Z" fill="${ND}" opacity=".45"/>
+<path d="M-28,-12 L28,-12 L27,-15 L-27,-15Z" fill="${RR}"/><path d="M0,-46 L3,-12 L-1,-12Z" fill="${RR}"/>
+<path d="M-8,-82 L4,-62 L8,-62 L-2,-82Z" fill="${NL}"/><path d="M8,-82 L-2,-62 L1,-61 L12,-80Z" fill="${ND}"/>
+<rect x="-21" y="-52" width="42" height="5" fill="${RR}"/><rect x="-21" y="-52" width="42" height="1.5" fill="${RL}"/><rect x="5" y="-53" width="6" height="7" fill="${RR}"/><rect x="6" y="-52" width="2" height="2" fill="${RL}"/>
+<path d="M7,-46 L6,-28 L9,-28 L10,-46Z M10,-46 L13,-30 L16,-31 L12,-46Z" fill="${RR}"/><path d="M6,-28 l-1,5 M8,-28 l0,5 M13,-30 l1,5 M15,-31 l2,5" stroke="${G}" stroke-width="1"/>
 <path d="M-10,-82 Q0,-74 10,-82 L8,-78 Q0,-72 -8,-78Z" fill="#f2ead8"/>
-<path d="M12,-78 L26,-62 L30,-46 L18,-42 L14,-58Z" fill="${N}"/><path d="M20,-50 L30,-46 L18,-42Z" fill="${ND}"/><rect x="18" y="-48" width="12" height="3" fill="${RR}"/>
-<path d="M27,-56 L40,-98" stroke="#5a3a24" stroke-width="3"/><path d="M38,-96 L44,-104 L40,-94Z" fill="${RR}"/><rect x="37" y="-96" width="5" height="3" fill="${G}"/><path d="M27,-56 L24,-44" stroke="${RR}" stroke-width="2"/>
-<rect x="21" y="-62" width="12" height="9" fill="${B.SK}"/>
+<path d="M12,-79 L22,-70 L32,-46 L28,-40 L16,-40 L14,-58Z" fill="${N}"/><path d="M22,-66 L32,-46 L28,-40 L24,-44Z" fill="${ND}"/><path d="M16,-40 L28,-40 L31,-45 L17,-44Z" fill="${RR}"/>
+<path d="M27,-56 L40,-100" stroke="#3a2414" stroke-width="3.6"/><path d="M27,-56 L40,-100" stroke="#5a3a24" stroke-width="2"/>${[-66,-76,-86].map(y=>{const x=27+(y+56)*-13/44;return`<rect x="${x-1.5}" y="${y}" width="4" height="1.6" fill="${G}"/>`}).join('')}
+<path d="M38,-98 L45,-108 L41,-95Z" fill="${RR}"/><path d="M39,-98 L46,-104 L42,-94Z" fill="${RL}" opacity=".7"/><rect x="37" y="-97" width="5" height="3" fill="${G}"/><path d="M27,-56 L23,-42 M27,-55 L25,-41" stroke="${RR}" stroke-width="1.6"/>
+<rect x="21" y="-62" width="12" height="9" fill="${B.SK}"/><rect x="29" y="-62" width="4" height="9" fill="${B.SKD}"/>
 `+B.face+`
-<path d="M-30,-104 L30,-104 L28,-101 L-28,-101Z" fill="#141418"/><path d="M-11,-104 L-9,-124 L9,-124 L11,-104Z" fill="#141418"/><path d="M3,-124 L9,-124 L11,-104 L5,-104Z" fill="#26242c"/><rect x="-11" y="-108" width="22" height="2" fill="${G}"/>
-<rect x="-2" y="-130" width="4" height="6" fill="${G}"/><path d="M0,-128 Q-12,-128 -16,-114 Q-8,-120 0,-122Z" fill="${RR}"/><path d="M2,-128 Q12,-140 26,-140" stroke="#2a6a5a" stroke-width="2.5" fill="none"/><circle cx="26" cy="-140" r="3" fill="#1e5aa0"/><circle cx="26" cy="-140" r="1.4" fill="${G}"/>
-${[[-9,-100],[-9,-95],[-8,-90],[-6,-85],[10,-100],[10,-95],[9,-90],[7,-85]].map(([x,y],k)=>`<rect x="${x}" y="${y}" width="2" height="2" fill="${k%2?'#c8a040':'#8a3a2a'}"/>`).join('')}`};
-// 4) 제갈량: 학창의(흰 바탕 검은 테), 윤건, 검은 수염, 백우선
-const ryuZhugeV=()=>{const K='#1a1410',SK='#f0c08a',SKD='#d49a66',W='#eeeae0',WD='#c6c0b0',WL='#fbf9f3',BK='#4f9e96',TL='#8ccdc4',TD='#2f746e';
- return `<rect x="-15" y="-8" width="13" height="8" fill="${K}"/><rect x="2" y="-8" width="15" height="8" fill="${K}"/>
-<path d="M-26,-76 L-16,-80 L-14,-48 L-28,-50Z" fill="${WD}"/><rect x="-28" y="-53" width="14" height="4" fill="${BK}"/>
-<path d="M-18,-80 L18,-80 L26,-8 L-26,-8Z" fill="${W}"/><path d="M5,-80 L18,-80 L26,-8 L8,-8Z" fill="${WD}"/><path d="M-18,-80 L-10,-80 L-20,-8 L-26,-8Z" fill="${WL}"/>
-<rect x="-26" y="-13" width="52" height="5" fill="${BK}"/><path d="M-18,-80 L-26,-8 L-22,-8 L-14,-80Z" fill="${BK}"/><path d="M-10,-82 L4,-60 L9,-62 L-3,-82Z" fill="${BK}"/>
-${[[-14,-36],[6,-30],[-8,-22]].map(([x,y])=>`<path d="M${x},${y} q3,-4 6,0 q-3,1 -6,3Z" fill="#b8c4cc" opacity=".8"/>`).join('')}
-<rect x="-22" y="-50" width="44" height="4" fill="${TD}"/><path d="M6,-46 L8,-28 L11,-28 L9,-46Z" fill="${TD}"/><rect x="6" y="-30" width="6" height="4" fill="${TL}"/>
+<path d="M-31,-104 L31,-104 L29,-100 L-29,-100Z" fill="${GT}"/><path d="M-29,-103 L29,-103" stroke="#3a3842" stroke-width="1"/><path d="M-11,-104 L-9,-124 L9,-124 L11,-104Z" fill="${GT}"/><path d="M3,-124 L9,-124 L11,-104 L5,-104Z" fill="${GT2}"/><path d="M-9,-124 L-4,-124 L-6,-106 L-10,-106Z" fill="#2e2c36" opacity=".8"/><rect x="-11" y="-109" width="22" height="2.4" fill="${G}"/><rect x="-11" y="-109" width="22" height=".8" fill="${GL}"/>
+<rect x="-2" y="-131" width="4" height="7" fill="${G}"/><rect x="-2" y="-131" width="1.5" height="7" fill="${GL}"/><path d="M0,-128 Q-13,-129 -18,-113 Q-14,-118 -9,-118 Q-5,-123 0,-122Z" fill="${RR}"/><path d="M-1,-127 Q-10,-126 -15,-116" stroke="${RL}" stroke-width="1.2" fill="none"/>
+<path d="M2,-128 Q12,-141 27,-141" stroke="#2a6a5a" stroke-width="2.6" fill="none"/>${[[10,-136],[15,-139],[20,-141]].map(([x,y])=>`<path d="M${x},${y} l-2,-4 M${x},${y} l2,3" stroke="#3a8a6a" stroke-width="1"/>`).join('')}<circle cx="27" cy="-141" r="3.4" fill="#1e5aa0"/><circle cx="27" cy="-141" r="1.6" fill="${G}"/><circle cx="27" cy="-141" r=".7" fill="#1a1410"/>
+${[[-9,-100],[-9,-95],[-8,-90],[-6,-85],[-3,-80],[10,-100],[10,-95],[9,-90],[7,-85],[4,-80]].map(([x,y],k)=>`<rect x="${x}" y="${y}" width="2.2" height="2.2" fill="${k%2?'#c8a040':'#8a3a2a'}"/>`).join('')}`};
+// 4) 제갈량: 학창의(흰 바탕 청록 테), 윤건(띠 두 가닥), 가는 수염, 백우선 — 2026-12-11 디테일 보강(색 조합 그대로)
+const ryuZhugeV=()=>{const K='#1a1410',SK='#f0c08a',SKD='#d49a66',W='#eeeae0',WD='#c6c0b0',WL='#fbf9f3',BK='#4f9e96',TL='#8ccdc4',TD='#2f746e',HB='#2a2420';
+ return `<rect x="-15" y="-8" width="13" height="8" fill="${K}"/><rect x="2" y="-8" width="15" height="8" fill="${K}"/><rect x="-15" y="-8" width="13" height="2" fill="#3a302a"/><rect x="2" y="-8" width="15" height="2" fill="#3a302a"/>
+<path d="M-17,-80 L-26,-74 L-34,-40 L-30,-34 L-16,-38 L-14,-56Z" fill="${WD}"/><path d="M-34,-40 L-30,-34 L-16,-38 L-17,-43 L-31,-44Z" fill="${BK}"/><path d="M-26,-72 L-30,-48" stroke="#b0aa9a" stroke-width="1.2"/>
+<path d="M-18,-80 L18,-80 L27,-8 L-27,-8Z" fill="${W}"/><path d="M5,-80 L18,-80 L27,-8 L8,-8Z" fill="${WD}"/><path d="M-18,-80 L-11,-80 L-21,-8 L-27,-8Z" fill="${WL}"/>
+${[[-12,-44,-16,-12],[0,-44,1,-12],[13,-44,17,-12]].map(([a,b,c,d])=>`<path d="M${a},${b} L${c},${d}" stroke="#d4cebe" stroke-width="1.2"/>`).join('')}
+<rect x="-27" y="-15" width="54" height="7" fill="${BK}"/><rect x="-27" y="-15" width="54" height="1.5" fill="${TL}"/><rect x="-27" y="-9" width="54" height="1" fill="${TD}"/>${[-20,-6,8,20].map(x=>`<path d="M${x},-10 q2,-3 4,0 q2,-3 4,0" stroke="${TL}" stroke-width="1" fill="none"/>`).join('')}
+<path d="M-18,-80 L-27,-8 L-21,-8 L-13,-80Z" fill="${BK}"/><path d="M-14,-80 L-22,-8 L-21,-8 L-13,-80Z" fill="${TL}"/>
+<path d="M-11,-83 L4,-58 L10,-61 L-3,-83Z" fill="${BK}"/><path d="M-4,-83 L9,-61 L10,-61 L-3,-83Z" fill="${TL}"/>
+${[[-14,-36],[8,-30],[-6,-24],[16,-40]].map(([x,y])=>`<path d="M${x},${y} q2,-3 4,-1 q2,-3 4,0 q-1,2 -3,1 q-2,2 -5,0Z" fill="#b8c4cc" opacity=".75"/>`).join('')}
+<rect x="-22" y="-51" width="44" height="5" fill="${TD}"/><rect x="-22" y="-51" width="44" height="1.2" fill="${BK}"/><path d="M5,-47 L4,-26 L8,-26 L9,-47Z M9,-47 L12,-30 L15,-31 L11,-47Z" fill="${TD}"/><rect x="2" y="-50" width="9" height="6" fill="${BK}"/><rect x="3" y="-49" width="3" height="2" fill="${TL}"/>
+<circle cx="13" cy="-25" r="3" fill="none" stroke="${TL}" stroke-width="1.8"/><path d="M12,-22 L11,-16 M14,-22 L15,-16" stroke="${TD}" stroke-width="1.2"/>
 <path d="M-10,-82 Q0,-74 10,-82 L8,-78 Q0,-72 -8,-78Z" fill="#f2ead8"/>
-<path d="M12,-78 L26,-62 L30,-46 L18,-42 L14,-58Z" fill="${W}"/><path d="M20,-50 L30,-46 L18,-42Z" fill="${WD}"/><rect x="18" y="-48" width="12" height="4" fill="${BK}"/>
-<path d="M27,-58 L28,-74" stroke="#6a4a2a" stroke-width="2.5"/>
-<path d="M28,-72 C14,-80 12,-98 18,-108 C24,-112 32,-112 38,-108 C44,-98 42,-80 28,-72Z" fill="#f8f6f0"/><path d="M28,-72 C34,-80 42,-92 38,-108 C44,-98 42,-80 28,-72Z" fill="#d8d4cc"/>
-${[-14,-7,0,7,14].map(a=>`<path d="M28,-73 L${28+a*0.9},-106" stroke="#bdb8ae" stroke-width="1" opacity=".9"/>`).join('')}<rect x="25" y="-75" width="6" height="4" fill="#7a5a32"/>
-<rect x="21" y="-62" width="12" height="9" fill="${SK}"/>
-<rect x="-11" y="-104" width="22" height="22" fill="${SK}"/><rect x="4" y="-104" width="7" height="22" fill="${SKD}"/><rect x="5" y="-97" width="3" height="3" fill="${K}"/><rect x="2" y="-100" width="8" height="2" fill="#2a1a10"/>
-<path d="M-2,-87 L11,-87 L10,-84 L-2,-84Z" fill="#2a2420"/><path d="M1,-84 L9,-84 L7,-70 L4,-64 L2,-70Z" fill="#2a2420"/><path d="M-3,-84 L-1,-84 L-2,-76Z" fill="#2a2420"/><path d="M10,-84 L12,-84 L11,-76Z" fill="#2a2420"/>
-<path d="M-13,-104 L13,-104 L12,-126 Q0,-132 -12,-126Z" fill="${BK}"/><path d="M4,-129 Q10,-128 12,-126 L13,-104 L6,-104Z" fill="${TD}"/><rect x="-13" y="-108" width="26" height="3" fill="${TL}"/><path d="M-6,-130 L-6,-108 M0,-131 L0,-108 M6,-130 L6,-108" stroke="${TD}" stroke-width="1"/>
-<path d="M-12,-112 C-22,-110 -30,-100 -34,-88 C-28,-96 -22,-102 -14,-106Z" fill="${BK}"/><path d="M-12,-110 C-18,-104 -24,-94 -26,-82 C-20,-92 -16,-100 -12,-106Z" fill="${TL}"/>`};
-// 5) 사명대사: 회청색 장삼, 붉은 가사(조각 무늬), 초록 띠, 긴 염주, 금빛 석장
-const ryuSamyeongV=()=>{const K='#1a1410',SK='#e8b884',SKD='#c8925e',J='#56607e',JD='#3a4260',JL='#7a84a4',R='#b03a2a',RD='#7a2418',RL='#d0584a',GN='#2f7a52',GND='#1e5236',G='#e0b040',GD='#a8801f',BD='#7a5a3a';
- return `<rect x="-15" y="-8" width="13" height="8" fill="${K}"/><rect x="2" y="-8" width="15" height="8" fill="${K}"/>
-<path d="M-28,-78 L-16,-80 L-12,-40 L-32,-42Z" fill="${JD}"/><path d="M-32,-44 L-12,-42 L-14,-36 L-30,-38Z" fill="#e8e4dc"/>
-<path d="M-18,-80 L18,-80 L26,-8 L-26,-8Z" fill="${J}"/><path d="M5,-80 L18,-80 L26,-8 L8,-8Z" fill="${JD}"/><path d="M-18,-80 L-10,-80 L-20,-8 L-26,-8Z" fill="${JL}"/>
-<path d="M-24,-62 L22,-50 L26,-8 L-26,-8Z" fill="${R}"/><path d="M6,-54 L22,-50 L26,-8 L8,-8Z" fill="${RD}"/>
-${[-48,-36,-24].map(y=>`<path d="M-25,${y-6} L24,${y+4}" stroke="${RD}" stroke-width="1.5"/>`).join('')}${[-14,-2,10].map(x=>`<path d="M${x},${-58+(x+14)*0.25} L${x+1},-8" stroke="${RD}" stroke-width="1.5"/>`).join('')}<path d="M-24,-62 L22,-50" stroke="${RL}" stroke-width="1.5"/>
-<path d="M-16,-82 L-8,-82 L18,-46 L10,-42Z" fill="${GN}"/><path d="M-12,-82 L-8,-82 L18,-46 L14,-44Z" fill="${GND}"/><circle cx="-10" cy="-74" r="3.5" fill="${G}"/><circle cx="-10" cy="-74" r="1.5" fill="${GD}"/>
+<path d="M12,-79 L22,-70 L36,-44 L32,-38 L16,-38 L14,-58Z" fill="${W}"/><path d="M22,-66 L36,-44 L32,-38 L24,-42Z" fill="${WD}"/><path d="M16,-38 L32,-38 L36,-44 L34,-46 L18,-43Z" fill="${BK}"/><path d="M18,-43 L34,-46" stroke="${TL}" stroke-width="1.2"/>
+<path d="M27,-56 L28,-76" stroke="#6a4a2a" stroke-width="2.5"/><path d="M26,-58 l-2,8 M29,-58 l2,7" stroke="${TL}" stroke-width="1.2"/>
+${[-34,-22,-10,2,14,26].map(a=>{const r=a*Math.PI/180;return`<circle cx="${(28+Math.sin(r+.1)*16).toFixed(1)}" cy="${(-91-Math.cos(r+.1)*16).toFixed(1)}" r="4" fill="#f8f6f0"/>`}).join('')}
+<path d="M28,-75 C16,-82 14,-98 20,-106 C25,-110 31,-110 36,-106 C42,-98 40,-82 28,-75Z" fill="#f8f6f0"/><path d="M28,-75 C34,-82 41,-94 37,-106 C42,-98 41,-82 28,-75Z" fill="#d8d4cc"/>
+${[-14,-7,0,7,14].map(a=>`<path d="M28,-76 L${28+a*0.9},-108" stroke="#bdb8ae" stroke-width="1" opacity=".9"/>`).join('')}<path d="M20,-100 Q24,-106 30,-107" stroke="#fff" stroke-width="1.5" fill="none"/><rect x="25" y="-78" width="6" height="5" fill="#7a5a32"/><rect x="25" y="-78" width="6" height="1.5" fill="#a07a48"/>
+<rect x="21" y="-62" width="12" height="9" fill="${SK}"/><rect x="29" y="-62" width="4" height="9" fill="${SKD}"/>
+<rect x="-11" y="-104" width="22" height="22" fill="${SK}"/><rect x="4" y="-104" width="7" height="22" fill="${SKD}"/><rect x="-11" y="-104" width="4" height="10" fill="${HB}"/><rect x="-9" y="-97" width="4" height="5" fill="${SKD}"/>
+<rect x="5" y="-97" width="3" height="3" fill="${K}"/><rect x="6" y="-97" width="1" height="1" fill="#fff"/><path d="M1,-101 L10,-100 L10,-98 L2,-99Z" fill="${HB}"/>
+<path d="M0,-87 L11,-88 L12,-86 L1,-85Z" fill="${HB}"/><path d="M1,-86 L-3,-80 L-2,-79 L2,-84Z M11,-87 L14,-80 L13,-79 L10,-85Z" fill="${HB}"/><path d="M4,-84 L9,-84 L8,-72 L6,-62 L4,-72Z" fill="${HB}"/><path d="M6,-82 L6,-66" stroke="#4a3e34" stroke-width="1"/>
+<path d="M-13,-104 L13,-104 L12,-124 Q0,-131 -12,-124Z" fill="${BK}"/><path d="M4,-128 Q10,-127 12,-124 L13,-104 L6,-104Z" fill="${TD}"/><path d="M-12,-124 Q-6,-129 -1,-130 L-2,-110 L-12,-110Z" fill="${TL}" opacity=".45"/>
+<path d="M-6,-129 L-6,-108 M0,-130 L0,-108 M6,-129 L6,-108" stroke="${TD}" stroke-width="1.2"/><path d="M-12,-124 Q0,-133 12,-124" stroke="${TD}" stroke-width="1.5" fill="none"/><rect x="-13" y="-109" width="26" height="4" fill="${TL}"/><rect x="-13" y="-106" width="26" height="1" fill="${TD}"/>
+<path d="M-12,-112 C-22,-112 -30,-104 -36,-90 C-32,-86 -30,-92 -27,-96 C-22,-104 -18,-106 -13,-107Z" fill="${BK}"/><path d="M-13,-108 C-20,-106 -26,-100 -29,-92" stroke="${TL}" stroke-width="1.5" fill="none"/>
+<path d="M-12,-108 C-18,-100 -22,-90 -22,-78 C-18,-80 -17,-90 -14,-98 Z" fill="${TD}"/><path d="M-13,-104 C-17,-96 -20,-88 -20,-80" stroke="${BK}" stroke-width="1" fill="none"/>`};
+// 5) 사명대사: 회청색 장삼, 붉은 가사(조각보), 초록 띠·금 고리, 큰 염주, 긴 흰 수염, 금빛 석장 — 2026-12-11 디테일 보강(색 조합 그대로)
+const ryuSamyeongV=()=>{const K='#1a1410',SK='#e8b884',SKD='#c8925e',J='#56607e',JD='#3a4260',JL='#7a84a4',R='#b03a2a',RD='#7a2418',RL='#d0584a',GN='#2f7a52',GND='#1e5236',G='#e0b040',GD='#a8801f',BD='#7a5a3a',BW='#d8d8dc',BWD='#a8a8b0',BWL='#f0f0f4';
+ let patch='';for(let c=0;c<6;c++){const x=-28+c*9.4;let y=-68+(c%2?-7:0),k=0;while(y<-6){const hh=k%2?7:15;patch+=`<rect x="${x}" y="${y}" width="9.4" height="${hh}" fill="${(c+k)%2?R:'#a6352a'}" stroke="${RD}" stroke-width="1.2"/><rect x="${x+1.5}" y="${y+1.5}" width="1" height="${hh-3}" fill="${RL}" opacity=".5"/>`;y+=hh;k++}}
+ return `<defs><clipPath id="smkc"><path d="M-24,-62 L22,-50 L26,-8 L-26,-8Z"/></clipPath></defs><rect x="-15" y="-8" width="13" height="8" fill="${K}"/><rect x="2" y="-8" width="15" height="8" fill="${K}"/><rect x="-15" y="-8" width="13" height="2" fill="#3a302a"/><rect x="2" y="-8" width="15" height="2" fill="#3a302a"/>
+<path d="M-17,-80 L-28,-76 L-34,-42 L-30,-36 L-12,-38 L-13,-58Z" fill="${JD}"/><path d="M-34,-42 L-30,-36 L-12,-38 L-13,-42 L-31,-44Z" fill="#e8e4dc"/><path d="M-26,-72 L-30,-48 M-20,-74 L-22,-46" stroke="#2e3450" stroke-width="1.2"/>
+<path d="M-18,-80 L18,-80 L26,-8 L-26,-8Z" fill="${J}"/><path d="M5,-80 L18,-80 L26,-8 L8,-8Z" fill="${JD}"/><path d="M-18,-80 L-10,-80 L-20,-8 L-26,-8Z" fill="${JL}"/><rect x="-26" y="-12" width="52" height="4" fill="#e8e4dc"/>
+<g clip-path="url(#smkc)">${patch}</g><path d="M-24,-62 L22,-50" stroke="${RD}" stroke-width="3"/><path d="M-24,-63 L22,-51" stroke="${RL}" stroke-width="1.2"/><path d="M-26,-8 L26,-8" stroke="${RD}" stroke-width="3"/><path d="M22,-50 L26,-8" stroke="${RD}" stroke-width="2"/>
+<path d="M-16,-82 L-8,-82 L18,-46 L10,-42Z" fill="${GN}"/><path d="M-12,-82 L-8,-82 L18,-46 L14,-44Z" fill="${GND}"/><path d="M-15,-82 L11,-43" stroke="#4a9a6e" stroke-width="1"/>
+<circle cx="-10" cy="-73" r="4.5" fill="${G}"/><circle cx="-10" cy="-73" r="2.2" fill="${GD}"/><circle cx="-11.5" cy="-74.5" r="1.2" fill="#fff0a8"/><circle cx="14" cy="-46" r="3" fill="${G}"/><circle cx="14" cy="-46" r="1.3" fill="${GD}"/>
 <path d="M-8,-84 L4,-62 L8,-62 L-2,-84Z" fill="#e8e4dc"/><path d="M-4,-84 L4,-70" stroke="${JD}" stroke-width="1.5"/>
-${Array.from({length:13},(_,i)=>{const t=i/12,x=-9+Math.sin(t*Math.PI)*6+t*4,y=-82+t*40;return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="2.6" height="2.6" fill="${i%4?'#c89a6a':'#7a4a2a'}"/>`}).join('')}
-<path d="M12,-78 L26,-60 L32,-40 L18,-36 L14,-58Z" fill="${J}"/><path d="M20,-46 L32,-40 L18,-36Z" fill="${JD}"/><path d="M18,-40 L32,-40 L31,-36 L18,-36Z" fill="#e8e4dc"/>
-<rect x="27" y="-136" width="3" height="134" fill="#8a6a3a"/><rect x="27" y="-136" width="1" height="134" fill="#c8a060"/>
-<path d="M28.5,-152 C20,-152 20,-136 28.5,-134 C37,-136 37,-152 28.5,-152Z" fill="none" stroke="${G}" stroke-width="2.4"/><path d="M28.5,-146 L28.5,-132" stroke="${G}" stroke-width="2"/>${[[21,-142],[36,-142],[22,-136],[35,-136]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="none" stroke="${GD}" stroke-width="1.4"/>`).join('')}<rect x="25" y="-132" width="7" height="4" fill="${G}"/><path d="M29,-128 q6,10 2,22" stroke="#e8c050" stroke-width="2" fill="none"/>
-<rect x="22" y="-60" width="11" height="9" fill="${SK}"/><rect x="28" y="-60" width="5" height="9" fill="${SKD}"/>
+
+<path d="M12,-78 L24,-68 L34,-42 L30,-36 L16,-36 L14,-58Z" fill="${J}"/><path d="M22,-64 L34,-42 L30,-36 L24,-40Z" fill="${JD}"/><path d="M16,-40 L32,-40 L30,-35 L16,-35Z" fill="#e8e4dc"/><path d="M16,-62 L20,-44" stroke="${JD}" stroke-width="1.2"/>
+<rect x="27" y="-136" width="3.4" height="134" fill="#8a6a3a"/><rect x="27" y="-136" width="1.2" height="134" fill="#c8a060"/>${[-110,-80,-30].map(y=>`<rect x="26.5" y="${y}" width="4.4" height="2" fill="${BD}"/>`).join('')}<rect x="25.5" y="-6" width="6" height="4" fill="${GD}"/>
+<path d="M28.7,-156 C18,-154 18,-136 28.7,-133 C39,-136 39,-154 28.7,-156Z" fill="none" stroke="${GD}" stroke-width="3.6"/><path d="M28.7,-156 C18,-154 18,-136 28.7,-133 C39,-136 39,-154 28.7,-156Z" fill="none" stroke="${G}" stroke-width="2.2"/><path d="M22,-150 C24,-154 27,-155 29,-155" stroke="#fff0a8" stroke-width="1.2" fill="none"/>
+<path d="M28.7,-150 L28.7,-132" stroke="${G}" stroke-width="2.2"/><circle cx="28.7" cy="-158" r="2.2" fill="${G}"/>${[[19.5,-146],[38,-146],[19,-139],[38.5,-139],[21,-132],[36.5,-132]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.8" fill="none" stroke="${GD}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.8" fill="none" stroke="${G}" stroke-width="1"/>`).join('')}<rect x="25" y="-132" width="7.4" height="5" fill="${G}"/><rect x="25" y="-132" width="7.4" height="1.5" fill="#fff0a8"/><path d="M29,-127 q6,10 2,22" stroke="#e8c050" stroke-width="2" fill="none"/>
+<rect x="22" y="-60" width="11" height="9" fill="${SK}"/><rect x="28" y="-60" width="5" height="9" fill="${SKD}"/><rect x="22" y="-57" width="11" height="1" fill="${SKD}"/>
 <rect x="-11" y="-100" width="22" height="18" fill="${SK}"/><rect x="4" y="-100" width="7" height="18" fill="${SKD}"/>
-<path d="M-11,-100 Q-11,-111 0,-111 Q11,-111 11,-100Z" fill="${SK}"/><path d="M3,-110 Q11,-108 11,-100 L6,-100Z" fill="${SKD}"/><path d="M-8,-105 Q-6,-109 -1,-110" stroke="#f8dcb8" stroke-width="2" fill="none"/>
-<rect x="5" y="-95" width="3" height="3" fill="${K}"/><rect x="2" y="-98" width="8" height="2" fill="#c8c8cc"/>
-<path d="M-6,-90 L12,-90 L11,-82 L4,-74 L-2,-78 L-6,-84Z" fill="#d8d8dc"/><path d="M4,-90 L12,-90 L11,-82 L5,-75Z" fill="#a8a8b0"/><rect x="2" y="-91" width="10" height="2" fill="#c0c0c8"/>`};
+<path d="M-11,-100 Q-11,-112 0,-112 Q11,-112 11,-100Z" fill="${SK}"/><path d="M3,-111 Q11,-109 11,-100 L6,-100Z" fill="${SKD}"/><path d="M-8,-106 Q-6,-110 -1,-111" stroke="#f8dcb8" stroke-width="2" fill="none"/>
+<rect x="-10" y="-96" width="4" height="6" fill="${SKD}"/><rect x="-9" y="-95" width="2" height="3" fill="#b07a4a"/><path d="M-2,-104 L4,-105 M-3,-102 L3,-103" stroke="${SKD}" stroke-width=".8"/>
+<rect x="5" y="-95" width="3" height="3" fill="${K}"/><rect x="6" y="-95" width="1" height="1" fill="#fff"/><path d="M1,-99 L11,-98 L12,-94 L10,-95 L2,-97Z" fill="${BW}"/><path d="M10,-98 L13,-93" stroke="${BWD}" stroke-width="1"/>
+<path d="M-7,-90 L12,-90 L13,-82 L10,-70 L6,-60 L3,-64 L0,-70 L-4,-76 L-7,-84Z" fill="${BW}"/><path d="M5,-90 L12,-90 L13,-82 L10,-70 L6,-60 L6,-74Z" fill="${BWD}"/><path d="M-3,-86 L1,-72 M2,-86 L4,-66 M7,-86 L8,-70" stroke="${BWL}" stroke-width="1"/><path d="M1,-91 L12,-91 L12,-88 L1,-88Z" fill="${BWL}"/><rect x="5" y="-89" width="5" height="1.5" fill="#8a5a4a"/>${Array.from({length:19},(_,i)=>{const t=i/18,a=Math.PI*(.05+.9*t),x=1-Math.cos(a)*15,y=-80+Math.sin(a)*27;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="${i%4?'#c89a6a':'#7a4a2a'}" stroke="#4a2a14" stroke-width=".6"/><rect x="${(x-1.2).toFixed(1)}" y="${(y-1.4).toFixed(1)}" width="1" height="1" fill="#f0d0a0"/>`}).join('')}<circle cx="1" cy="-52" r="3.2" fill="#7a4a2a" stroke="#4a2a14" stroke-width=".6"/><path d="M0,-49 L-1,-40 L1,-40 L2,-49Z M2,-49 L3,-41 L4,-41 L3,-49Z" fill="${G}"/>`};
 const RSKF={jing:ryuJingV,chal:ryuChalV,jo:ryuJoV,samyeong:ryuSamyeongV,zhuge:ryuZhugeV},rSkImg=(k,o)=>(k==='jo'?joAuraV():'')+pxImg((o&&o.px?'rkS_':'ryuS_')+k,RSKF[k](),k==='samyeong'?[-48,-158,124,162]:[-48,-146,124,150],Object.assign({sprite:1,step:12},o||{}));
 const rHero=()=>{const rk=pvSk&&pvSk.ry?pvSk.k:S.rskin;if(rk&&RSKF[rk])return rSkImg(rk);const[a,b,c,d]=rTier();return pxImg(`ryu${a}${b}${c}${d}`,ryuV(a,b,c,d),[-48,-146,124,150],{sprite:1,step:12})};
 function rDraw(){PXU.clear();fitSc();const ofx=$('fx');const R=S.ry,c=R.ch,ground=250;fxP={x:290,y:ground-60};fxM={x:RMX(Math.max(0,rTgI())),y:ground-50};fxSea=null;
@@ -3340,7 +3364,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796961997;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796962737;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
