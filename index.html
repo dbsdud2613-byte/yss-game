@@ -643,7 +643,7 @@ function ghClaimK(keys,el){const m=ghPend(),ks=keys.filter(k=>m[k]&&!S.gk[k]);if
     const sx=(Math.random()-.5)*90,sy=-30-Math.random()*60,an=e.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${sx}px,${sy}px) scale(1.25)`,opacity:1,offset:.3},{transform:`translate(${dx}px,${dy}px) scale(.55)`,opacity:.95}],{duration:650+Math.random()*200,delay:i*55,easing:'cubic-bezier(.55,0,.75,.45)',fill:'backwards'});
     an.onfinish=()=>{e.remove();got++;S.gh=(S.gh||0)+share;if(to)to.animate([{transform:'scale(1.25)',background:'#c9a227'},{transform:'scale(1)'}],{duration:220});if(got===n){shopUp();save();SND.play('enh',1);toast2('+'+fmt(q)+' 공훈 ('+lb+')')}}}
   ghCheck();save()}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ghbd');if(!b)return;e.stopPropagation();e.preventDefault();ghClaimK(b.dataset.ghk.split(','),b)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ghbd,.ghall');if(!b)return;e.stopPropagation();e.preventDefault();ghClaimK(b.dataset.ghk.split(','),b)},true);
 const tOpen=i=>i>=NTC?achOK(i-NTC):i<9?CMON(i).every(m=>mDone(m.id)):MON.every(m=>mDone(m.id));
 function bonus(){const b={hp:0,enh:0,xp:0,drop:0,sk:0,boss:0,ls:0,sl:0,bag:0,off:0,rp:0,spd:0,cri:0,gs:0,def:0,aoe:0};
   for(const m of MON){const t=ltT(m.id);if(t)b[MBK[m.s]]+=MBV[MBK[m.s]][m.boss?1:0][t-1]}
@@ -2396,6 +2396,7 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   if(tab==='stage'){
     const vmax=Math.max(vMax(),S.st);
     h=`<h2>스테이지 선택</h2><p class="sub">스테이지 몹을 <b>${BAL.stN}번 연속</b> 처치하면 다음 스테이지가 열려요(죽거나 다른 스테이지로 옮기면 처음부터). 스테이지마다 한 종류의 적만 나와요. 뒤로 갈수록 경험치와 장비가 좋아져요.</p>
+    ${(()=>{const m=ghPend(),ks=Object.keys(m).filter(k=>/^(st|bs|ex)\d/.test(k));let t=0;ks.forEach(k=>t+=m[k][1]);return t?`<button class="btn pri ghall" data-ghk="${ks.join(',')}" style="display:inline-flex;align-items:center;gap:6px;margin:0 0 10px">${GHI(18)} 스테이지 공훈 모두 받기 <b>+${fmt(t)}</b> <small style="opacity:.85">(${ks.length}건)</small></button>`:''})()}
     <label class="chk"><input type="checkbox" id="ret" ${S.ret?'checked':''}> 전사하면 1-1로 후퇴 (끄면 쓰러진 스테이지의 바로 앞 스테이지에서 다시 시작)</label><div class="grid">`+
     STG.map((st,s)=>CMON(s)[0].id>vmax?'':`<div class="card ${CH(S.st)===s?'cur':''}"><h3>${s+1}. ${st.n}</h3><p class="mstat" style="margin-bottom:6px">최고 드롭 <b style="color:${RC[MAXR[s]]}">${RN[MAXR[s]]}</b></p><div class="mini">`+
       MON.filter(m=>m.s===s&&m.id<=vmax).map(m=>`<button class="mb ${m.id===S.st?'on':''}" data-go="${m.id}" ${m.id===S.st?'aria-current="true"':''}>${ghBd(['st'+m.id,'bs'+m.id])}<b>${SN(m.id)} ${esc(m.n)}${m.boss?' ★':''}${!stCl(m.id)?` <span class="chip" style="color:inherit">연속 ${stkN(m.id)}/${BAL.stN}</span>`:''}</b><small>체력 ${fmt(m.hp)} · 공격 ${fmt(m.atk)} · 경험치 ${fmt(m.xp)}</small><small>패시브: ${MP[m.id].map(k=>PASS[k][0]).join(', ')}</small></button>`).join('')+`</div></div>`).join('')+`</div>`;
@@ -3207,7 +3208,7 @@ function rSim(sec){const R=S.ry;if(!R||!R.on||R.go===0)return null;const L0=rL;r
 function rAwayHTML(sec){const r=rSim(sec);if(!r)return'';const L2=[`<b style="color:#2a8a5a">류성룡</b> 처치 ${fmt(r.k2-r.k)}마리 · 장 클리어 ${fmt(r.clr2-r.clr)}회`,r.mx2>r.mx?`새로 열린 장: ${r.mx2+1}장 ${RCH[r.mx2].n}`:'',r.d2>r.d?`쓰러짐 ${r.d2-r.d}회 · 복직 포인트 +${fmt(r.rp2-r.rp)} · 현재 Lv.${S.ry.lv}`:`Lv.${r.lv} → ${S.ry.lv}`].filter(Boolean);return L2.map(x=>`<li>${x}</li>`).join('')}
 let rSel='hol',rBsel=-1;
 function rItemInfo(it){const[a,b]=rRng(it),f=es(it);return `<b style="color:${RC[it.r]}">${esc(rName(it))}</b> · ${RN[it.r]} ${RSL[it.sl][0]}<br>${RSL[it.sl][1]==='atk'?'공격':'체력'} +${fmt(ev(it))} <small style="color:var(--mute)">(범위 ${fmt(a)}~${fmt(b)}, 품질 ${rIq(it)}%)</small>${(it.x||[]).map(([k,v])=>`<br>${rSTN(k)} ${rFmtS(k,v*f)}`).join('')}${it.e?`<br><b style="color:#e08a00">강화 +${it.e}</b> (기본 +${it.e*10}%, 추가 +${it.e*5}%, 스킬 효과 +${it.e*5}%)`:''}${rskT(it)?`<div class="skl ${rskT(it)>1?'myth':''}"><b>${rskT(it)>1?'신화 ':''}스킬 · ${RSK[it.sl][0]}</b> ${RSK[it.sl][4](rskT(it))}</div>`:''}`}
-const rTile=(it,sel,attr,hm)=>`<button class="ib ${it.r>=3?'lg':''}" ${attr} style="width:58px;--rc:${RC[it.r]};${sel?'outline:3px solid #4ac08a;outline-offset:2px':''}">${icon(RIC[it.sl],RC[it.r])}<span>${it.e?'+'+it.e:RN[it.r]}</span>${it.lk?'<i class="lk"></i>':hm?'<i class="hm"></i>':''}</button>`;
+const rTile=(it,sel,attr,hm)=>{const q=rIq(it);return `<button class="ib ${it.r>=3?'lg':''}" ${attr} style="--rc:${RC[it.r]};${sel?'outline:3px solid #4ac08a;outline-offset:2px':''}" title="${RN[it.r]} · ${fmt(ev(it))} · 품질 ${q}%">${q>=90?'<i class="qs g">★</i>':q>=70?'<i class="qs">★</i>':''}${icon(RIC[it.sl],RC[it.r])}<span>${it.e?`<b class="enT ${enC(it.e)}">+${it.e}</b>`:''}${fmt(ev(it))}</span>${rBetter(it)?'<i class="up">▲</i>':''}${it.lk?'<i class="lk"></i>':hm?'<i class="hm"></i>':''}${Number.isInteger(it.c)?`<i class="chT">${it.c+1}장</i>`:''}</button>`};  // 이순신 가방 칸과 같은 모양(품질 별·강화 배지·수치·▲·장 표시, 2026-12-11)
 let rBm='view',rDisArm=null,rBulk=0,rDisArm2=0;  // 류성룡 가방: 보기 / 분해(탭하면 바로 분해)
 function rRender(){const R=S.ry,PN=$('pane');let h='';
   if(tab==='r_stage'){const tg=rTarget();
@@ -3234,7 +3235,7 @@ function rRender(){const R=S.ry,PN=$('pane');let h='';
     <label class="chk" style="margin-bottom:8px"><input type="checkbox" data-rc="ad" style="flex:none" ${R.ad?'checked':''}><span>자동 분해: <select data-rcs="adr" class="selx">${[1,2,3].map(r=>`<option value="${r}" ${(R.adr||1)===r?'selected':''}>${['','희귀 이하','영웅 이하','전설 이하'][r]}</option>`).join('')}</select><br><small style="color:var(--mute);font-size:13px">새 장비가 지금 장비보다 좋으면 장착하고, 아니면 바로 분해해요. 자동 교체로 빠진 장비도 이 등급 이하면 분해돼요. 이미 가방에 있는 장비, 강화한 장비, 잠긴 장비는 그대로 둬요.</small></span></label>${R.ad?rSlChk('adm'):''}
     <p class="sub">${rBm==='dis'?'탭하면 바로 분해해서 분해석으로 바꿔요. 잠긴 장비(자물쇠 표시)는 분해되지 않아요.':'탭하면 장비 정보를 보여 주고, 거기서 장착·잠금·분해할 수 있어요.'}</p>
     ${sel&&rBm==='view'?`<div class="card">${rItemInfo(sel)}${R.g[RGK[sel.sl]]?`<br><small style="color:var(--mute)">지금 장착: ${esc(rName(R.g[RGK[sel.sl]]))}</small>`:''}<div class="row" style="gap:8px;margin-top:8px"><button class="btn pri" data-r="eq" data-v="${rBsel}">장착</button><button class="btn" data-r="lk" data-v="${rBsel}">${sel.lk?'잠금 해제':'잠금'}</button><button class="btn" data-r="dis" data-v="${rBsel}" ${sel.lk?'disabled':''}>분해 (분해석 +${STONE[sel.r]*(1+(sel.e||0))})</button></div></div>`:''}
-    <div class="row" style="gap:6px;margin:10px 0;flex-wrap:wrap">${L2.map(([it,i])=>rTile(it,rBm==='view'&&i===rBsel,`data-r="bs" data-v="${i}"`,rBm==='dis')).join('')||'<p class="sub">비어 있어요</p>'}</div>
+    <div class="bag" style="margin:10px 0">${L2.map(([it,i])=>rTile(it,rBm==='view'&&i===rBsel,`data-r="bs" data-v="${i}"`,rBm==='dis')).join('')||'<p class="sub">비어 있어요</p>'}</div>
     <h3>장별 분해석 · 강화석</h3><p class="sub"><b>강화석</b>은 몹을 잡으면 그 장 것이 떨어지고, 같은 장 장비에만 쓸 수 있어요. 앞 장 강화석 <b>${ESC}개</b>로 다음 장 강화석 <b>1개</b>를 만들 수 있어요. <b>분해석</b>은 장비를 분해하면 쌓이고 유물 각인에 써요. 최대 드롭 등급보다 높은 등급이 걸리면 장비 대신 그 등급의 분해석 꾸러미를 받아요.</p>
     <div class="grid">${RCH.map((s,c)=>rOwn(c)?`<div class="card"><b>${c+1}장 ${s.n}</b><br>분해석 ${fmt(R.st[c]||0)} · 강화석 ${fmt(R.es[c]||0)}<div class="row" style="gap:6px;margin-top:6px">${c<8?`<button class="btn" data-r="cv1" data-v="${c}" ${(R.es[c]||0)>=ESC?'':'disabled'}>${c+2}장 강화석 1개 만들기</button><button class="btn" data-r="cva" data-v="${c}" ${(R.es[c]||0)>=ESC?'':'disabled'}>전부</button>`:''}</div></div>`:'').join('')}</div>`;
   }else if(tab==='r_cx'){const re=rEqR(),all=RCH.every((_,c)=>rEng(c));
@@ -3364,7 +3365,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796962737;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796963787;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
