@@ -198,7 +198,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;background:var(--
 .gsl .ic{width:74%;height:74%;filter:drop-shadow(0 0 6px var(--rc))}
 .gsl:not(.emp){border-color:color-mix(in srgb,var(--rc) 70%,#4a3a28)}
 .gsl em{position:absolute;right:3px;bottom:1px;font:700 12px "Galmuri11","Noto Sans KR",sans-serif;font-style:normal;color:#8fc4ff;text-shadow:0 0 2px #000,0 0 2px #000}
-.gsl.sel{outline:2px solid #ffd76a;outline-offset:1px}
+.gsl.sel{outline:2px solid #ffd76a;outline-offset:1px}.doll.ry{border-color:#2a5a40;background:radial-gradient(ellipse at 50% 45%,#3a7a52 0%,#173a2a 45%,#08140e 80%)}
 .dmid{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:280px}
 .dmid svg{width:100%;max-width:220px;height:auto;flex:1;filter:drop-shadow(0 6px 12px #000)}
 .dmid span{color:#f3e3bf;font:16px "Galmuri11","Galmuri11","Noto Sans KR",sans-serif;margin-top:4px}
@@ -2548,6 +2548,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '전설 장비 두 개를 합쳐 신화로 만드는 합성을 없앴어요(월하 합성은 그대로).',
   '레벨이 높을수록 레벨 효과가 덜 커지게 바꿨어요(죽지 않고 레벨만 쌓아 밀어붙이기보다 환생 스탯이 중요해져요). 2장 몹은 조금 세지고 9장 몹은 조금 약해졌어요. 9장 적의 공격력은 절반이 되고, 대신 9-5 보스(시마즈 요시히로)가 훨씬 단단해졌어요. 히데요시 세기는 그대로예요.',
   '쓰러져 기다리는 중에 후퇴·전진을 누르면 체력 0인 채로 싸우던 문제를 고쳤어요.',
+  '류성룡 <b>장비 탭</b>이 이순신처럼 바뀌었어요(장비 인형·능력치 칸·발동 중인 스킬·스킨 상점).',
   '류성룡은 합류한 뒤 위쪽 <b>류성룡</b> 버튼을 처음 누를 때 시작 장면과 함께 출사해요(그전까지는 진행하지 않아요).',
   '<b>환생 포인트</b>: 높은 레벨(100레벨 이상)에서 쓰러지거나 백의종군할수록 포인트를 더 많이 받아요(130레벨 약 1.3배, 160레벨 2배). 대신 8-5·9-5 보스가 조금 더 단단해졌어요.',
   '가방의 일괄 분해·자동 분해 등급을 드롭다운으로 고르게 바꿨어요(자동 분해는 희귀·영웅·전설 이하). 분해 모드는 다른 탭에 다녀오면 보기 모드로 돌아와요. 배 위 보스 무리에서 보스가 쓰러질 때 배가 사라졌다 생기던 문제를 고쳤어요. 히데요시·던전 도중에는 새 버전 새로고침을 미뤄요.',
@@ -3082,12 +3083,17 @@ function rRender(){const R=S.ry,PN=$('pane');let h='';
     RCH.map((s,c)=>{const open=c<=R.mx;return `<div class="card" style="position:relative;${c===R.ch?'border:2px solid #4ac08a':''}${open?'':';opacity:.55'}">${ghBd(['rc'+c])}<h3 style="font-size:17px">${c+1}장 ${s.n}${c===R.ch?' <small style="color:#2a8a5a">· 진행 중</small>':''}</h3>
       <p class="mstat">관직 장비: <b>${RKN[c]}</b> · 최대 드롭 <b style="color:${RC[RMAXR[c]]}">${RN[RMAXR[c]]}</b><br>보스: ${esc(RBN[c])} · 분해석 ${fmt(R.st[c]||0)} · 강화석 ${fmt(R.es[c]||0)}</p>
       ${open?`<button class="btn ${R.tg===c?'pri':''}" data-r="tg" data-v="${c}">${R.tg===c?'이 장 반복 중':'이 장에서 반복'}</button>`:`<p class="sub" style="margin:0">🔒 이전 장 보스를 쓰러뜨리면 ${c<=(R.top||0)?'다시 ':''}열려요</p>`}</div>`}).join('')+'</div>';
-  }else if(tab==='r_gear'){const it=R.g[rSel];
-    h=`<h2>장비</h2><p class="sub">관직이 오를수록(뒤의 장일수록) 좋은 장비가 나와요. 장비는 <b>같은 장 강화석</b>으로만 강화할 수 있어요.</p>
-    <label class="chk"><input type="checkbox" data-rc="ae" ${R.ae?'checked':''}> 더 강한 장비 자동 장착</label>
-    <div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap">${RGK.map((k,i)=>R.g[k]?rTile(R.g[k],rSel===k,`data-r="gs" data-v="${k}"`):`<button class="ib" data-r="gs" data-v="${k}" style="width:58px;--rc:var(--line);${rSel===k?'outline:3px solid #4ac08a;outline-offset:2px':''}">${icon(RIC[i],'var(--mute)')}<span>${RSL[i][0]}</span></button>`).join('')}</div>
-    <div class="card">${it?`<button class="btn" style="float:right;min-height:36px" data-r="glk" data-v="${rSel}">${it.lk?'잠금 해제':'잠그기'}</button>`+rItemInfo(it)+rEnhUI(it):`<b>${RSL[RGK.indexOf(rSel)][0]}</b> 비어 있어요.`}</div>
-    <div class="grid" style="margin-top:10px">${[['공격력',fmt(Math.round(RPw.a))],['최대 체력',fmt(rMax())],['공격 속도',RPw.spd.toFixed(2)+'회/초'],['치명타',Math.round(RPw.cri*100)+'% · 피해 '+Math.round(RPw.cd*100)+'%'],['방어력',fmt(Math.round(RPw.arm||0))+' · 회복 '+fmt(Math.round(RPw.reg+rMax()*RPw.regp))+'/초'],['범위 피해','뒤 2명에게 '+Math.round(RPw.aoe*100)+'%']].map(([a,b])=>`<div class="card"><small>${a}</small><br><b style="font-size:20px">${b}</b></div>`).join('')}</div>`;
+  }else if(tab==='r_gear'){const it=R.g[rSel];  // 이순신 장비창처럼: 장비 인형(왼쪽 모자·옷·허리띠, 오른쪽 홀·신발) + 상세 + 능력치 칸 + 발동 스킬
+    const rc=k=>{const i=RGK.indexOf(k),it=R.g[k],lab=RSL[i][0];return it?`<button class="gsl ${rSel===k?'sel':''} ${it.r>=3?'lg':''}" data-r="gs" data-v="${k}" style="--rc:${RC[it.r]}" aria-label="${lab} ${esc(rName(it))}">${icon(RIC[i],RC[it.r])}${it.e?`<b class="enT enS ${enC(it.e)}">+${it.e}</b>`:''}<em>${fmt(ev(it))}</em><i class="chT">${it.c+1}장</i></button>`:`<button class="gsl emp ${rSel===k?'sel':''}" data-r="gs" data-v="${k}" aria-label="${lab} 비어 있음">${icon(RIC[i],'#3a3128')}</button>`};
+    const sk=RGK.map(k=>R.g[k]).filter(x=>x&&rskT(x));
+    h=`<h2>장비 정보</h2><div class="doll ry"><div class="dcol">${['hat','robe','belt'].map(rc).join('')}</div>
+      <div class="dmid"><svg viewBox="-48 -146 118 150" aria-hidden="true">${rHero()}</svg><span>류성룡 Lv.${R.lv}</span></div>
+      <div class="dcol">${['hol','shoe'].map(rc).join('')}</div></div>
+      <div class="skrow"><b>스킨</b><span>${skNm(S.rskin)}</span><button class="btn" data-r="shop">스킨 상점</button><small style="opacity:.75">${GHI(16)} <b style="color:#c9a227">${fmt(S.gh||0)}</b></small></div>
+      <div class="ginfo">${it?`<button class="btn" style="float:right;min-height:36px" data-r="glk" data-v="${rSel}">${it.lk?'잠금 해제':'잠그기'}</button>`+rItemInfo(it)+rEnhUI(it):`<b>${RSL[RGK.indexOf(rSel)][0]}</b> · 비어 있음`}</div>
+      <div class="gtot">${[['공격력',fmt(Math.round(RPw.a)),''],['최대 체력',fmt(rMax()),''],['공격 속도',RPw.spd.toFixed(2)+'회/초',''],['치명타',Math.round(RPw.cri*100)+'%','피해 '+Math.round(RPw.cd*100)+'%'],['방어력',fmt(Math.round(RPw.arm||0)),'회복 '+fmt(Math.round(RPw.reg+rMax()*RPw.regp))+'/초'],['범위 피해',Math.round(RPw.aoe*100)+'%','뒤 2명에게']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}</b><small>${c}</small></div>`).join('')}</div>
+      ${sk.length?`<div class="ginfo"><b>발동 중인 스킬</b>${sk.map(x=>`<div class="skl ${rskT(x)>1?'myth':''}"><b>${rskT(x)>1?'신화 ':''}${RSK[x.sl][0]}</b> ${RSK[x.sl][4](rskT(x))}</div>`).join('')}</div>`:''}
+      <p class="sub" style="margin-top:10px">칸을 누르면 장비 정보가 나와요. 관직이 오를수록(뒤의 장일수록) 좋은 장비가 나오고, 장비는 <b>같은 장 강화석</b>으로만 강화할 수 있어요. 자동 장착은 가방 탭에서 정해요.</p>`;
   }else if(tab==='r_bag'){const sel=R.inv[rBsel];const L2=R.inv.map((it,i)=>[it,i]).sort((a,b)=>b[0].c-a[0].c||b[0].r-a[0].r||a[0].sl-b[0].sl);
     h=`<h2>가방 <small>${R.inv.length}/${RINV}</small></h2>
     <div class="row" style="gap:8px;margin:8px 0;flex-wrap:wrap"><div class="seg"><button data-r="bm" data-v="view" aria-pressed="${rBm==='view'}">보기</button><button data-r="bm" data-v="dis" aria-pressed="${rBm==='dis'}">분해</button></div><span class="bulk"><select data-rcs="bulk" aria-label="일괄 분해 등급">${['일반','희귀 이하','영웅 이하','전설 이하'].map((n,r)=>`<option value="${r}" ${rBulk===r?'selected':''}>${n}</option>`).join('')}</select><button class="btn" data-r="disr" data-v="b">일괄 분해</button></span></div>
@@ -3116,6 +3122,7 @@ function rEnhUI(it){const R=S.ry,e=it.e||0;if(e>=10)return `<div class="enh"><b>
 function rAct(a,v){const R=S.ry;
   if(a==='tg'){R.tg=+v;const t=rTarget();if(R.tg>=0&&R.ch!==t){R.ch=t;R.w=0;R.wk=0;rMobs=[];rSp=.4;if(who==='r')rDraw()}toast(R.tg<0?'자동 진격: 가장 높은 장까지 올라가요':`${t+1}장 ${RCH[t].n}에서 반복해요`)}
   else if(a==='gs')rSel=v;
+  else if(a==='shop'){shopOpen();return}
   else if(a==='bm'){rBm=v==='dis'?'dis':'view';rBsel=-1}
   else if(a==='bs'){if(rBm==='dis'){const it=R.inv[+v];if(!it)return;if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc&&!(rDisArm&&rDisArm.it===it&&Date.now()-rDisArm.t<3000)){rDisArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}rDisArm=null;R.inv.splice(+v,1);rDis(it);toast(rName(it)+' 분해')}else rBsel=rBsel===+v?-1:+v}
   else if(a==='eq'){if(HB&&HB.co){toast('협공 중에는 류성룡 장비를 바꿀 수 없어요');return}const it=R.inv[+v];if(it){const k=RGK[it.sl],old=R.g[k];R.inv.splice(+v,1);R.g[k]=it;if(old)R.inv.push(old);rRe();R.hp=Math.min(R.hp,rMax());rBsel=-1;if(who==='r')rDraw();toast('장착: '+rName(it))}}
@@ -3224,7 +3231,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796959173;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796959701;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
