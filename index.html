@@ -2057,7 +2057,7 @@ function enhUI(it){const e=it.e||0,dgN=it.dg===1&&!isU(it)?`<p class="sub" style
   if(isU(it)){const c=ecost(it),h=S.cms||0,cap=emax(it);return `<div class="enh"><div><b>충무 세트 강화 +${e}${e<cap?' → +'+(e+1):''}</b> <small style="color:#2fb35a;font-weight:700">(이 장 최대 +${cap})</small><br><small>${e<cap?`성공 ${Math.round(BAL.cmRate*100)}% · 충무강화석 ${fmt(c)}개 (보유 ${fmt(h)}) · 기본 능력치 ×${1+BAL.cmG}`:'최대 단계예요'} · 낮은 장 세트일수록 최대 단계가 높아요</small></div>${e<cap?`<button class="btn pri" id="enh" ${h>=c?'':'disabled'}>강화</button>`:''}</div>${e<cap&&h<c?'<p class="sub" style="margin:6px 0 0">충무강화석은 던전에서 얻은 장비를 분해하면 생겨요. 높은 장 장비일수록 많이 줘요.</p>':''}`}
   if(isMn(it)){const c=ecost(it),h=S.ms||0;return `<div class="enh" style="border-color:#5aa0d8"><div><b style="color:#2a6aa8">월하 강화 +${e} → +${e+1}</b><br><small>성공 확률 ${Math.round(erate(it)*1000)/10}% · <b>월광석</b> ${fmt(c)}개 (보유 ${fmt(h)}) · 기본 능력치 +${e<10?Math.round(BAL.eMainLo*100)+'~'+Math.round(BAL.eMainHi*100):Math.round(BAL.mMain2[0]*100)+'~'+Math.round(BAL.mMain2[1]*100)}% · 실패하면 월광석만 사라져요</small></div><button class="btn pri" id="enh" ${h>=c?'':'disabled'}>강화</button></div>${h<c?'<p class="sub" style="margin:6px 0 0">월광석은 히데요시 실전 상자에서 얻어요(높은 상자일수록 많이). 9장 강화석 ${BAL.msConv}개로 1개를 만들 수 있고(가방 탭), 쓰지 않는 월하 장비를 분해해도 생겨요.</p>':''}`}
   if(e>=emax(it))return dgN+`<div class="enh"><b>강화 +${e} (최대)</b></div>`;const c=ecost(it);return dgN+`<div class="enh"><div><b>강화 +${e} → +${e+1}</b><br><small>성공 확률 ${Math.round(erate(it)*1000)/10}% · ${it.s+1}장 강화석 ${c}개 (보유 ${fmt(esOf(it.s))}) · 실패하면 강화석만 사라져요</small></div><button class="btn pri" id="enh" ${esOf(it.s)>=c?'':'disabled'}>강화</button></div>${esOf(it.s)<c?`<p class="sub" style="margin:6px 0 0">${it.s+1}장 강화석이 모자라요. ${it.s+1}장 몹을 잡으면 떨어지고${it.s?`, ${it.s}장 강화석 ${ESC}개로 1개를 만들 수도 있어요(가방 탭)`:''}.</p>`:''}${ESSHELP}`}
-function mergeOK(it){return !!it&&!Number.isInteger(it.u)&&it.sl!==9&&(it.r===3||(it.r===4&&it.sl===8&&it.s===8))}
+function mergeOK(it){return !!it&&!Number.isInteger(it.u)&&it.sl!==9&&it.r===4&&it.sl===8&&it.s===8}
 function mergeCands(it){if(!mergeOK(it)||(it.e||0)<10)return[];return S.inv.filter(b=>b!==it&&b.sl===it.sl&&b.r===it.r&&(b.e||0)>=10&&!Number.isInteger(b.u)&&!b.lk&&(it.r<4||(b.s===8&&wcls(b)===wcls(it))))}
 let mgArm=0;
 function mergeUI(it){if(!mergeOK(it))return'';const nr=it.r+1,cs=mergeCands(it),ready=cs.length>0,arm=Date.now()-mgArm<4000,ttl=nr===5?'월하 합성 · '+MOONN[Math.max(0,wcls(it))]:'신화 합성',col=RC[nr];
@@ -2328,6 +2328,7 @@ const PNS=[['1.0',['정식 공개! 함께해 주셔서 고마워요.',
   '총통으로 무리를 칠 때 뒤 몹이 포탄이 닿기 전에 먼저 맞는 것처럼 보이던 연출을 고쳤어요.',
   '몹 도감 상세를 열어 둔 채 싸우면 처치 수·전리품이 바로바로 늘어나요.',
   '랭킹 단상에 백의·호랑이 등 스킨과 류성룡, 월하 무기 외형이 기본 모습으로 보이던 문제를 고쳤어요.',
+  '전설 장비 두 개를 합쳐 신화로 만드는 합성을 없앴어요(월하 합성은 그대로).',
   '류성룡 가방이 <b>80칸</b>으로 늘었어요. 가방 탭에서 이순신처럼 자동 장착·자동 분해(부위별 선택, 희귀 이하/영웅 이하)를 정하고, 장비를 <b>잠가</b> 분해되지 않게 할 수 있어요.',
   '가방에서 강화할 때 상세 창이 닫히지 않아요.',
   '도감 단계 알림은 동·은·금 패로, 그 밖의 중요 알림은 붉은 인장이 찍힌 먹빛 패로 바뀌었어요.',
@@ -2984,7 +2985,7 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796953961;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796954032;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
