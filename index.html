@@ -166,6 +166,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;background:var(--
 .toast button{color:var(--gold);font-weight:700;padding:0 10px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:30}
 .modal.show{display:grid}
+.modal,.modal .card{overscroll-behavior:contain}html.mlock,html.mlock body{overflow:hidden}
 .modal .card{max-width:380px;width:100%}
 .mmc{max-width:460px!important;max-height:88vh;overflow:auto}.mfig{height:150px;background:linear-gradient(#cfe0e8,#efe9dc);border-radius:10px;margin:0 0 10px}.mfig{overflow:hidden;padding:8px}.mfig svg{display:block;width:100%;height:100%}.mfig.unseen svg{filter:brightness(0) opacity(.55)}
 .chip.gold{border-color:var(--gold);color:var(--gold)}
@@ -1854,7 +1855,83 @@ function hataV(m){const K='#141a2e',KL='#26304e',L='#06080e',G='#e0b840',GL='#ff
   const hat=`${sun}<rect x="-2" y="-118" width="4" height="10" fill="${G}"/>${zuH(K,KL,L)}${shiko(K,L,G)}<path d="M-30,-104 L-22,-104 L-26,-90 L-34,-92Z" fill="${G}"/><path d="M26,-103 L22,-103 L26,-93 L30,-95Z" fill="${G}"/>`;
   const face=`${R_(-12,-96,8,2,'#1a1410')}`+menpo('#1a1a22',G);
   return humV2(m,K,'#0a0c16',{back,armor,hat:hat+face,front:gKata(K,G,K)})}
-const GENV={'고니시 유키나가':konishiV,'가토 기요마사':katoV,'도도 다카토라':todoV,'와키자카 야스하루':wakiV,'구루시마 미치후사':kuruV,'혼다 다다카쓰':hondaV,'도쿠가와 이에야스':ieyasuV,'붉은 갑옷 무사대':akaV,'본성 친위대':shinV,'하타모토 정예':hataV};
+// 구로다 나가마사(류성룡 2장 보스, 2026-12-11 사용자 참고 그림): 은빛 이치노타니(一の谷) 투구 — 높고 넓은 판, 검정 바탕 금·올리브 꽃무늬 진바오리, 초록·붉은 끈 갑옷, 활
+function kurodaV(m){const K2='#18181c',KL='#2e2e36',S1='#c8ccd4',S2='#eef2f6',S3='#8a929c',GA='#b8a060',GB='#6e6a3a',GC='#d8c890',AG='#2a4a3a',AGL='#3a6a52',AR='#8a2a2a';
+  const pat=(x0,y0,w,h,k)=>{let o='';for(let y=y0;y<y0+h;y+=4)for(let x=x0;x<x0+w;x+=4){const v=((x*37+y*61+k*17)^(x*y+k))%7;if(v>4)continue;if(v<2)o+=R_(x,y,v?2:3,2,v?GA:GB);else if(v===2)o+=R_(x+1,y+1,1.5,1.5,GC)}return o};
+  const back=gBan('#f4ecd6',`<circle cx="40" cy="-134" r="9" fill="none" stroke="#1a1410" stroke-width="2.5"/>${[[40,-140],[35,-131],[45,-131]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#1a1410"/>`).join('')}`);
+  let armor=[-76,-70,-64,-58,-52].map((y,i)=>R_(-8,y,16,4,i%2?AR:AG)+R_(-8,y+3,16,1,'#101a14')).join('')+R_(-8,-79,16,3,'#1a1210');
+  armor+=`<path d="M-18,-80 L-8,-80 L-8,-20 L-22,-20 L-21,-46Z" fill="${K2}"/><path d="M8,-80 L18,-80 L21,-46 L22,-20 L8,-20Z" fill="${K2}"/>`+pat(-20,-78,12,56,1)+pat(9,-78,12,56,3)+`${R_(-9,-80,2,60,GC,'.8')}${R_(7,-80,2,60,GC,'.8')}${R_(-22,-22,14,2,GC,'.7')}${R_(8,-22,14,2,GC,'.7')}`;
+  armor+=`<path d="M-33,-82 L-14,-82 L-15,-52 L-35,-54Z" fill="${K2}"/>`+pat(-33,-80,18,26,5)+`<path d="M14,-80 L25,-80 L26,-56 L14,-54Z" fill="${K2}"/>`+pat(14,-78,11,22,2);
+  const hat=`<path d="M-15,-100 Q-14,-118 2,-119 Q18,-118 19,-100Z" fill="${S3}"/><path d="M-15,-100 Q-13,-114 -3,-118 L-4,-113 Q-10,-109 -11,-100Z" fill="${S1}"/>
+<path d="M-24,-104 L22,-104 L26,-94 L-28,-94Z" fill="${K2}"/>${R_(-27,-99,52,1.5,KL)}<path d="M-28,-104 L-20,-104 L-25,-88 L-32,-90Z" fill="${K2}"/>
+<path d="M-8,-116 L-12,-152 L28,-158 L22,-118Z" fill="${S1}"/><path d="M-12,-152 L-17,-160 L22,-166 L28,-158Z" fill="${S2}"/><path d="M-17,-160 L-20,-157 L-12,-152Z" fill="${S3}"/><path d="M22,-118 L28,-158 L30,-156 L25,-117Z" fill="${S3}"/>${R_(-9,-140,30,1.5,S3,'.6')}${R_(-6,-128,26,1.5,S3,'.45')}<path d="M-8,-116 L22,-118 L20,-112 L-6,-111Z" fill="${S3}"/>`;
+  const face=`${R_(-12,-96,8,2,'#1a1410')}<path d="M-13,-86 L-5,-87 L-2,-85 L-13,-83Z" fill="#1a1410"/>${R_(-9,-81,4,5,'#1a1410')}`;
+  const front=`<path d="M-23,-80 L-13,-80 L-14,-56 L-24,-56Z" fill="${K2}"/>`+pat(-23,-78,9,20,4)+`<path d="M-40,-150 Q-60,-82 -38,-10" stroke="#4a2a14" stroke-width="4.5" fill="none"/><path d="M-40,-150 Q-60,-82 -38,-10" stroke="#7a4a24" stroke-width="1.5" fill="none"/>${[-128,-112,-100,-62,-48,-30].map(y=>R_(-54+Math.abs(y+80)/7,y,6,2,'#e8e0cc')).join('')}<line x1="-40" y1="-150" x2="-38" y2="-10" stroke="#e8e0cc" stroke-width="1"/>${R_(-54,-76,10,9,'#3a2414')}${R_(-30,-66,10,9,SK)}${R_(-30,-60,10,3,SKD)}<line x1="-28" y1="-63" x2="-52" y2="-71" stroke="#c8ccd2" stroke-width="2"/>`;
+  return humV2(m,K2,'#101014',{back,armor,hat:hat+face,front})}
+// 류성룡 장 보스 외형(2026-12-11): 소장 갑옷 기록이 드문 장수는 가문 문장·알려진 특징으로 디자인
+const kbBowl=(K2,KL,N,E)=>`<path d="M-15,-100 Q-14,-121 3,-122 Q19,-121 20,-100Z" fill="${K2}"/><path d="M-15,-100 Q-13,-117 -4,-121 L-4,-116 Q-10,-111 -11,-100Z" fill="${KL}"/>${R_(-14,-108,33,2,'#0a0a0e')}<path d="M-26,-103 L22,-103 L26,-93 L-30,-93Z" fill="${N}"/>${[-99,-96].map(y=>R_(-29,y,55,1.5,'#0a0a0e')).join('')}${R_(-29,-103,55,2,E)}<path d="M-30,-104 L-22,-104 L-26,-90 L-34,-92Z" fill="${N}"/>${R_(-33,-102,9,2,E)}`;
+const gSword=`<line x1="-18" y1="-56" x2="-64" y2="-116" stroke="#8a929a" stroke-width="5"/><line x1="-19" y1="-58" x2="-63" y2="-116" stroke="#f2f6f8" stroke-width="2"/><rect x="-26" y="-61" width="14" height="5" fill="#e0b040"/><line x1="-14" y1="-50" x2="-20" y2="-58" stroke="#1a1410" stroke-width="4"/>${R_(-25,-59,11,9,SK)}${R_(-25,-53,11,3,SKD)}`;
+const gFace=(beard,bc)=>`${R_(-12,-96,8,2,bc||'#1a1410')}`+(beard===0?'':`<path d="M-13,-86 L-5,-87 L-2,-85 L-13,-83Z" fill="${bc||'#1a1410'}"/>`)+(beard===2?`<path d="M-13,-83 L-1,-83 L-3,-74 L-8,-70 L-12,-76Z" fill="${bc}"/>`:beard===1?R_(-9,-81,4,5,bc||'#1a1410'):'');
+const monAt=(f,c)=>{let o='';const cx=40,cy=-134;
+  if(f==='yotsu')[[0,-7],[-7,0],[7,0],[0,7]].forEach(([dx,dy])=>o+=`<path d="M${cx+dx},${cy+dy-4.5} L${cx+dx+4.5},${cy+dy} L${cx+dx},${cy+dy+4.5} L${cx+dx-4.5},${cy+dy}Z" fill="none" stroke="${c}" stroke-width="2"/>`);
+  if(f==='gyoyo')o+=`<path d="M40,-123 C29,-127 27,-140 33,-146 C35,-138 37,-131 40,-123Z M40,-123 C51,-127 53,-140 47,-146 C45,-138 43,-131 40,-123Z" fill="${c}"/><path d="M33,-146 C36,-142 38,-136 39,-128" stroke="#f4ecd6" stroke-width="1" fill="none"/>${R_(39,-126,2,5,c)}`;
+  if(f==='hiki')o+=`<circle cx="40" cy="-134" r="13" fill="none" stroke="${c}" stroke-width="2.5"/>${[[-143,14],[-135.75,21],[-128.5,14]].map(([y,w])=>R_(40-w/2,y,w,3.5,c)).join('')}`;
+  if(f==='tomoe'){o+=`<circle cx="40" cy="-134" r="13" fill="${c}"/>`;for(let k=0;k<3;k++){const a=k*2.094-1.57,b=a+2.2,q=a+1.1;o+=`<path d="M40,-134 Q${(cx+9*Math.cos(q)).toFixed(1)},${(cy+9*Math.sin(q)).toFixed(1)} ${(cx+13*Math.cos(b)).toFixed(1)},${(cy+13*Math.sin(b)).toFixed(1)}" stroke="#f4ecd6" stroke-width="2.4" fill="none"/>`}o+=`<circle cx="40" cy="-134" r="2" fill="#f4ecd6"/>`}
+  if(f==='kata')for(let k=0;k<3;k++){const a=k*2.094-1.57,b=a+1.047;o+=`<circle cx="${(cx+7*Math.cos(a)).toFixed(1)}" cy="${(cy+7*Math.sin(a)).toFixed(1)}" r="4.6" fill="${c}"/><path d="M${(cx+2.5*Math.cos(b-.4)).toFixed(1)},${(cy+2.5*Math.sin(b-.4)).toFixed(1)} L${(cx+15*Math.cos(b)).toFixed(1)},${(cy+15*Math.sin(b)).toFixed(1)} L${(cx+2.5*Math.cos(b+.4)).toFixed(1)},${(cy+2.5*Math.sin(b+.4)).toFixed(1)}Z" fill="${c}"/>`}
+  return o};
+// 1장 소 요시토시: 쓰시마 영주, 세례명 다리오(천주교) — 남색 갑옷, 은빛 초승달 앞장식, 묵주 십자가, 창. 가문 문장 隅立四つ目結
+function soV(m){const N='#22305a',NL='#34487a',L='#0e1630',S='#c8ccd4',SL='#f0f4f8',K2='#1a1a20';
+  const back=gBan('#f4ecd6',monAt('yotsu','#1a1410'));
+  let armor=gArm(N,NL,L,S)+gSode(N,NL,L,S);
+  armor+=`<path d="M-12,-79 Q0,-62 12,-79" stroke="#5a3a24" stroke-width="1.2" fill="none" stroke-dasharray="1.5 1.5"/>${R_(-1,-67,2,9,'#d8b040')}${R_(-4,-64,8,2,'#d8b040')}`;
+  const hat=kbBowl(K2,'#34343e',N,S)+`<path d="M-24,-126 Q-6,-104 14,-104 Q34,-104 40,-128 Q30,-110 14,-110 Q-4,-110 -24,-126Z" fill="${S}"/><path d="M-20,-122 Q-4,-108 14,-107" stroke="${SL}" stroke-width="1.5" fill="none"/>${R_(-3,-110,8,6,S)}`;
+  return humV2(m,N,'#141c3c',{back,armor,hat:hat+gFace(1),front:gSpear(N,'#c8302a',0)})}
+// 4장 나베시마 나오시게: 히데요시에게 남만 모자를 바친 일화 → 남만 투구(모리온), 연두 끈 갑옷(사가 번 갑옷 青漆塗萌黄糸威), 문장 杏葉, 칼
+function nabeV(m){const A='#24384a',AL='#345068',L='#0c1620',G='#9ac850',GL='#c8e890',S='#b8bec8',SL='#eef2f6',SD='#7a828c';
+  const back=gBan('#f4ecd6',monAt('gyoyo','#1a1410'));
+  let armor=gArm(A,AL,L,G)+gSode(A,AL,L,G);
+  const hat=`<path d="M-26,-103 L22,-103 L26,-91 L-30,-91Z" fill="${A}"/>${R_(-29,-98,55,1.5,G)}${R_(-29,-94,55,1.5,G)}
+<path d="M-15,-101 Q-14,-122 3,-123 Q19,-122 20,-101Z" fill="${S}"/><path d="M-15,-101 Q-13,-118 -3,-122 L-3,-116 Q-10,-112 -11,-101Z" fill="${SL}"/><path d="M-6,-121 Q3,-140 12,-121Z" fill="${S}"/><path d="M-6,-121 Q-1,-132 3,-134 L3,-121Z" fill="${SL}"/>
+<path d="M-32,-104 Q-26,-98 -14,-101 L20,-101 Q30,-98 34,-108 L32,-100 Q24,-94 4,-96 Q-18,-94 -30,-98Z" fill="${SD}"/><path d="M-32,-104 Q-24,-100 -14,-102" stroke="${SL}" stroke-width="1.5" fill="none"/>${R_(-8,-110,22,1.5,SD)}`;
+  return humV2(m,A,'#101a24',{back,armor,hat:hat+gFace(2,'#3a2a20'),front:gSword})}
+// 5장 깃카와 히로이에: 깃카와 모토하루의 아들, 문장 丸に三つ引両 — 붉은 칠 갑옷, 큰 금빛 쿠와가타, 언월도(나기나타)
+function kikkV(m){const R='#a02a22',RL='#c8402e',L='#3a0c08',G='#d8b040',GL='#ffe890',K2='#1a1418';
+  const back=gBan('#f4ecd6',monAt('hiki','#1a1410'));
+  let armor=gArm(R,RL,L,G)+gSode(R,RL,L,G);
+  const hat=kbBowl(K2,'#34303a',R,G)+`<path d="M-4,-110 L-26,-146 L-30,-144 L-10,-108Z M8,-110 L30,-146 L34,-144 L14,-108Z" fill="${G}"/><path d="M-6,-112 L-26,-145" stroke="${GL}" stroke-width="1.2"/><circle cx="2" cy="-112" r="5" fill="${G}"/><circle cx="2" cy="-112" r="2.5" fill="#b8322a"/>`;
+  const front=`${R_(-23,-76,9,20,R)}<line x1="-4" y1="-30" x2="-56" y2="-146" stroke="#3a2414" stroke-width="4"/><path d="M-54,-142 Q-70,-160 -64,-176 Q-58,-164 -50,-148Z" fill="#d8dce2"/><path d="M-64,-176 Q-62,-166 -56,-152" stroke="#fff" stroke-width="1" fill="none"/>${R_(-56,-146,7,5,G)}${R_(-28,-70,11,10,R)}`;
+  return humV2(m,R,'#4a1410',{back,armor,hat:hat+gFace(1),front})}
+// 7장 고바야카와 다카카게(사용자 참고 그림): 말 탄 노장 — 검은 투구·금빛 Y자 쿠와가타와 원판, 갈색 마름모 무늬 진바오리, 흰 군선(三つ巴)을 앞으로 뻗음. 말까지 넣어 general 칸에 맞게 ×.8
+function kobaV(m){const K2='#1c1a20',KL='#34323c',A='#2a2a30',AL='#3e3e48',L='#0c0c10',G='#d8b040',GL='#ffe890',B1='#6a4a30',B2='#3e2a1c',BE='#c8b080';
+  const back=gBan('#f4ecd6',monAt('tomoe','#1a1410'));
+  let chk='';for(let y=-78;y<-22;y+=5)for(let x=-21;x<21;x+=5){if(x>-9&&x<6)continue;chk+=R_(x,y,5,5,((x+y)/5&1)?B1:B2)}
+  let armor=gArm(A,AL,L,'#c84a3a')+`<path d="M-21,-80 L-9,-80 L-9,-22 L-24,-22Z" fill="${B2}"/><path d="M9,-80 L21,-80 L24,-22 L9,-22Z" fill="${B2}"/>`+chk+`${R_(-10,-74,1.5,52,BE)}${R_(8,-74,1.5,52,BE)}`+gSode(A,AL,L,'#c84a3a');
+  const hat=kbBowl(K2,KL,K2,'#5a5a64')+`<path d="M0,-110 L-10,-122 L-11,-146 M4,-110 L14,-122 L15,-146" stroke="${G}" stroke-width="3.5" fill="none"/><path d="M-12,-146 L-9,-140 M16,-146 L13,-140" stroke="${GL}" stroke-width="2"/><circle cx="2" cy="-112" r="5" fill="${G}"/><circle cx="1" cy="-113" r="2" fill="${GL}"/>`;
+  const face=`${R_(-12,-96,8,2,'#8a8a8a')}<path d="M-13,-86 L-4,-87 L-1,-85 L-13,-83Z" fill="#9a9a9a"/>${R_(-9,-81,4,3,'#9a9a9a')}`;
+  const fx=-52,fy=-112;let fan=`<path d="M${fx},${fy} L${fx-24},${fy-24} A34,34 0 0 1 ${fx+20},${fy-28}Z" fill="#e8e6e0"/>`;for(let k=0;k<7;k++){const a=-2.36+k*.24;fan+=`<line x1="${fx}" y1="${fy}" x2="${(fx+33*Math.cos(a)).toFixed(1)}" y2="${(fy+33*Math.sin(a)).toFixed(1)}" stroke="#b8b4aa" stroke-width="1"/>`}
+  fan+=`<circle cx="${fx-1}" cy="${fy-22}" r="7" fill="#1a1410"/><path d="M${fx-1},${fy-22} Q${fx+5},${fy-26} ${fx+5},${fy-18} M${fx-1},${fy-22} Q${fx-7},${fy-18} ${fx-7},${fy-26}" stroke="#e8e6e0" stroke-width="1.8" fill="none"/>`;
+  const front=`<path d="M-24,-78 L-15,-78 L-44,-104 L-50,-98Z" fill="${A}"/>${R_(-54,-108,8,8,SK)}`+fan;
+  const rider=humV2(m,A,'#18181c',{back,armor,hat:hat+face,front});
+  const H='#6a3a20',HD='#4a2812',HL='#8a5432',M='#2a1810',RB='#c0302a';
+  const horse=`<path d="M54,-60 Q70,-48 62,-18 Q58,-40 48,-50Z" fill="${M}"/>
+${[[-40,HD],[30,HD],[-30,H],[40,H]].map(([x,c])=>`${R_(x,-36,8,30,c)}${R_(x-1,-8,10,8,'#1a1410')}`).join('')}
+<path d="M-48,-64 Q-50,-30 -36,-28 L44,-28 Q56,-32 54,-60 Q46,-70 20,-70 L-30,-70Z" fill="${H}"/><path d="M-46,-62 Q-40,-68 -20,-68 L30,-68 Q-10,-62 -46,-50Z" fill="${HL}"/><path d="M-40,-30 L44,-30 Q52,-34 54,-44 Q30,-34 -40,-34Z" fill="${HD}"/>
+<path d="M-46,-64 L-30,-70 L-44,-104 L-58,-98Z" fill="${H}"/><path d="M-58,-98 L-46,-106 L-42,-100 L-60,-74 L-70,-71 L-74,-79Z" fill="${H}"/><path d="M-70,-71 L-74,-79 L-68,-80 L-64,-73Z" fill="${HD}"/>${R_(-56,-96,3,3,'#1a1410')}<path d="M-50,-104 L-49,-114 L-44,-104Z" fill="${HD}"/>
+<path d="M-46,-106 L-40,-104 L-28,-70 L-34,-70Z" fill="${M}"/>
+<path d="M-52,-102 L-66,-79 M-70,-82 L-61,-77 M-64,-78 L-24,-66" stroke="${RB}" stroke-width="2" fill="none"/>
+<path d="M-26,-72 L26,-72 L28,-58 L-28,-58Z" fill="${RB}"/>${R_(-26,-72,52,3,'#e05a40')}${R_(-30,-58,60,4,'#1a1410')}`;
+  const leg=`<path d="M-4,-74 L8,-74 L-6,-56 L-16,-60Z" fill="#2e2824"/><path d="M-16,-60 L-6,-56 L-8,-40 L-16,-40Z" fill="#40372e"/>${R_(-18,-40,13,5,'#7a6440')}<path d="M-20,-35 L-4,-35 L-6,-31 L-18,-31Z" fill="none" stroke="#3a3a40" stroke-width="1.6"/>`;
+  return `<g transform="scale(.8)"><g transform="translate(6 -38)">${rider}</g>${horse}${leg}</g>`}
+// 8장 우키타 히데이에(사용자 참고 그림): 젊은 장수 — 큰 금빛 둥근 고리(초승달) 앞장식, 검은 미늘에 붉은 끈 점박이 갑옷, 금 테두리, 칼을 치켜듦, 허리에 검은 칼집 두 자루
+function ukiV(m){const A='#24222a',AL='#3a3842',L='#0c0a10',R='#c02a2a',G='#d8b040',GL='#ffe890',K2='#1c1a20';
+  const back=gBan('#f4ecd6',monAt('kata','#1a1410'))+`<line x1="-6" y1="-46" x2="40" y2="-30" stroke="#16141a" stroke-width="4"/><line x1="-6" y1="-42" x2="36" y2="-22" stroke="#16141a" stroke-width="4"/>`;
+  const dots=(x0,y0,w,h)=>{let o='';for(let y=y0;y<y0+h;y+=5)for(let x=x0;x<x0+w;x+=4)o+=R_(x,y,2,2,R);return o};
+  let armor=gArm(A,AL,L,R)+dots(-15,-75,32,28)+`${R_(-17,-79,34,2,G)}`+gSode(A,AL,L,G)+dots(-30,-77,14,20);
+  const hat=`<path d="M-22,-100 Q-14,-124 2,-124 Q20,-124 26,-100Z" fill="${K2}"/>${[-14,-6,2,10,18].map(x=>`<path d="M${x},-122 L${x*1.3},-101" stroke="${G}" stroke-width="1.2"/>`).join('')}<path d="M-26,-103 L24,-103 L28,-94 L-30,-94Z" fill="${K2}"/>${R_(-29,-103,57,2,G)}${R_(-29,-98,57,1.5,R)}
+<path d="M-6,-116 A22,22 0 1 1 12,-116" stroke="#9a7a1a" stroke-width="6" fill="none" transform="rotate(180 3 -140)"/><path d="M-6,-116 A22,22 0 1 1 12,-116" stroke="${G}" stroke-width="4" fill="none" transform="rotate(180 3 -140)"/><path d="M-14,-150 A22,22 0 0 1 -6,-160" stroke="${GL}" stroke-width="1.5" fill="none"/><circle cx="3" cy="-116" r="5" fill="${G}"/><circle cx="2" cy="-117" r="2" fill="${GL}"/>`;
+  const face=`${R_(-12,-96,8,2,'#1a1410')}`;
+  return humV2(m,A,'#141218',{back,armor,hat:hat+face,front:gSword})}
+const GENV={'구로다 나가마사':kurodaV,'선봉장 소 요시토시':soV,'나베시마 나오시게':nabeV,'깃카와 히로이에':kikkV,'고바야카와 다카카게':kobaV,'우키타 히데이에':ukiV,'고니시 유키나가':konishiV,'가토 기요마사':katoV,'도도 다카토라':todoV,'와키자카 야스하루':wakiV,'구루시마 미치후사':kuruV,'혼다 다다카쓰':hondaV,'도쿠가와 이에야스':ieyasuV,'붉은 갑옷 무사대':akaV,'본성 친위대':shinV,'하타모토 정예':hataV};
 function spriteV2(m,c,d,l,k){if(m.n==='시마즈 요시히로')return shimazuV(m);if(GENV[m.n])return GENV[m.n](m);
   if(k==='beast'||k==='tiger')return beastV2(m,c,d,l);if(k==='snake')return snakeV2(c,d,l);if(k==='crab')return crabV2(c,d,l);if(k==='shark')return sharkV2(c,d,l,m.boss);
   if(k==='shield')return shieldV(m,c,d);if(k==='ninja')return ninjaV(m,c,d);if(k==='ship'||k==='bigship')return shipV2(c,k==='bigship');if(k==='samurai'||k==='general')return samuraiV2(m,c,d,k==='general');return soldierV2(m,c,d)}
@@ -1931,7 +2008,7 @@ async function auraMk(su,ti,seed){const img=new Image();await new Promise((r,j)=
     if(t==='swirl'){const cy=OH-4,rx=OW*.46,ry=3.2;for(let k=0;k<120;k++){const a=k/120*Math.PI*2,x=Math.round(OW/2+Math.cos(a)*rx),y=Math.round(cy+Math.sin(a)*ry),p=y*OW+x;if(y>=0&&y<OH&&!M[p]&&((k+f*5)%15)<9)put(p,k%2?G:Q,220)}}
     g.putImageData(id,0,0);R.push(cv.toDataURL())}
   return{u:R,PL,PT,W,OW,OH}}
-function bAura(m,ti){const su=PXC['m2'+m.id];if(!su)return'';const k='au'+m.id+'_'+ti,v=SVB(m.kind);if(!pxW)PXU.add(k);const a=AUC[k];
+function bAura(m,ti){const q=m.sk||m.id,su=PXC['m2'+q];if(!su)return'';const k='au'+q+'_'+ti,v=SVB(m.kind);if(!pxW)PXU.add(k);const a=AUC[k];
   if(!a){if(!AUQ[k]){AUQ[k]=1;auraMk(su,ti,m.id).then(x=>{AUC[k]=x;if(PXU.has(k))pxDirty();else pxUI()}).catch(()=>{})}return''}
   const px=v[2]/a.W,x=v[0]-a.PL*px,y=v[1]-a.PT*px,w=a.OW*px,h=a.OH*px,du=BFXT[ti][4]==='smoke'?1.2:.48;
   return `<g class="bfAu">`+a.u.map((u,i)=>`<image class="bfF" href="${u}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" style="image-rendering:pixelated;animation-duration:${du}s;animation-delay:${-i*du/3}s"/>`).join('')+`</g>`}
@@ -1945,7 +2022,7 @@ const BFX=(m,f,th)=>{const ti=th!=null?th:m&&(m.ex!=null?(m.ex===4?15:16):m.s>=3
     :`<rect x="${x}" y="${y}" width="6" height="6" fill="${q}"/><rect x="${x+1.5}" y="${y+1.5}" width="3" height="3" fill="${pc}"/><rect x="${x+2}" y="${y-6}" width="2" height="4" fill="${g}"/>`)+'</g>').join('')};
 const MSZ=m=>m&&m.boss&&m.kind!=='hide'&&m.s>=0&&m.s<9?[1.3,1.45,1.4,1.12,1.15,1.12,1.15,1.15,1.2][m.s]:m&&m.boss&&m.ex!=null?(m.ex===4?1.2:1.28):1;
 const SVB=k=>({hide:[-96,-250,190,256],ship:[-100,-170,200,190],bigship:[-125,-215,250,235],beast:[-72,-82,120,86],tiger:[-72,-82,120,86],snake:[-92,-54,166,60],crab:[-64,-66,128,70],shark:[-82,-96,160,98],samurai:[-70,-136,110,140],general:[-70,-156,130,160],elite:[-70,-162,130,166]}[k]||[-88,-140,120,144]);
-const sprite=m=>pxImg('m2'+m.id,spriteV(m),SVB(m.kind),{sprite:1,step:8,shade:1,px:2});
+const sprite=m=>pxImg('m2'+(m.sk||m.id),spriteV(m),SVB(m.kind),{sprite:1,step:8,shade:1,px:2});
 const heroW=()=>S.g.weap&&S.g.weap.r===5&&S.g.weap.sl===8?[6,7,5,8,9][Math.max(0,wcls(S.g.weap))]:Math.max(0,wcls(S.g.weap)),hero=()=>heroSk(pvSk&&!pvSk.ry?pvSk.k:S&&S.skin,heroW(),'skin',{sprite:1,step:12});
 const panok=()=>pxImg('panok',panokV(),[-136,-126,272,152],{sprite:1,step:12});
 const narV=()=>`<path d="M-84,-26 L88,-30 L70,4 L-66,4Z" fill="#9a7448"/><rect x="-86" y="-30" width="176" height="5" fill="#6a4a28"/><rect x="-74" y="-14" width="150" height="2" fill="#6a4a28"/><rect x="-60" y="-6" width="124" height="2" fill="#6a4a28"/><line x1="-64" y1="-44" x2="-104" y2="14" stroke="#5a3a1e" stroke-width="5"/><rect x="-110" y="8" width="14" height="8" fill="#5a3a1e"/>`;
@@ -2774,7 +2851,7 @@ const RKN=['정자','수찬','좌랑','부제학','대사헌','판서','우의�
 const RSL=[['모자','hp',20],['옷','hp',40],['신발','hp',15],['홀','atk',8],['허리띠','atk',4]],RGK=['hat','robe','shoe','hol','belt'],RIC=[0,1,5,8,4];
 const RPC=[c=>c<3?'복두':c<6?'사모':'금사모',c=>c<2?'녹포':c<5?'청포':'홍포',c=>c<3?'흑피화':c<6?'목화':'운혜',c=>c<4?'목홀':c<8?'상아홀':'등채',c=>c<4?'흑각대':c<6?'은대':c<8?'금대':'서대'];
 const RBN=['선봉장 소 요시토시','구로다 나가마사','고니시 유키나가','나베시마 나오시게','깃카와 히로이에','고니시 유키나가 (평양성)','고바야카와 다카카게','우키타 히데이에','가토 기요마사 (울산성)'];
-const HUMK=['spear','gun','bow','samurai','general'],RPOOL=MON.filter(m=>!m.boss&&HUMK.includes(m.kind)),RBP=MON.filter(m=>m.boss&&HUMK.includes(m.kind));
+const HUMK=['spear','gun','bow','samurai','general'],RPOOL=MON.filter(m=>!m.boss&&HUMK.includes(m.kind)),RBP=[[20,'#3a4a30'],[25,'#26262c'],[12],[30,'#4a3a20'],[20,'#2a3a5a'],[12],[25,'#5a2a3a'],[30,'#3a2a50'],[16]].map(([i,c],k)=>c?{...MON[i],col:c,sk:'rb'+k,n:RBN[k]}:MON[i]);  // 류성룡 장 보스 외형: 고니시(2·5장)·가토(8장)는 이순신 쪽과 같은 그림, 나머지 왜장은 다른 갑옷 색(2026-12-11)
 const RARMB=[];const rArmB=c=>{c=Math.max(0,Math.min(8,c));if(RARMB[c]==null){let t=0;for(let w=0;w<9;w++)t+=rFoe(c,w).atk/3;RARMB[c]=t/9}return RARMB[c]};
 const RSUB={...SUB,arm:[c=>rArmB(c)*BAL.armK,0],aoe:[s=>2+.6*s,1]},rsrng=(k,s,r)=>{const b=RSUB[k][0](s)*(1+.3*r),d=10**RSUB[k][1],f=x=>Math.max(1/d,Math.round(x*d)/d);return[f(b*.7),f(b*1.3)]},rFmtS=(k,v)=>k==='aoe'?'+'+(Math.round(v*10)/10)+'%':fmtS(k,v),rSTN=k=>k==='aoe'?'범위 피해':STN[k];
 const rName=it=>(it.e?'+'+it.e+' ':'')+RKN[it.c]+'의 '+RPC[it.sl](it.c);
@@ -2817,7 +2894,7 @@ function rMk(c,sl,r){const[a,b]=rRng({c,sl,r}),v=a+Math.floor(Math.random()*(b-a
   for(let i=0;i<r&&pool.length;i++){const k=pool.pop(),[c0,c1]=rsrng(k,c,r),d=10**RSUB[k][1];x.push([k,Math.round((c0+Math.random()*(c1-c0))*d)/d])}return{c,sl,r,v,x,e:0}}
 const rBetter=it=>{const R=S.ry,k=RGK[it.sl];if(!R.g[k])return true;return rPow(rCalc({...R.g,[k]:it}))>rPow(RPw)*1.0001};
 let RPE=BAL.rRPE,RDB=BAL.rRDB,RK=BAL.rRK,RXM=BAL.rRXM,RAM=BAL.rRAM,RBH=BAL.rRBH,RBA=BAL.rRBA,REA=BAL.rREA.slice();const rNeed=lv=>Math.round(10*lv**2.5);
-function rFoe(c,w){const boss=w>=10,T=c*RK+(boss?2/3:(w/9)*.6),sp=boss?RBP[Math.min(c,RBP.length-1)]:RPOOL[(c*3+(w%3))%RPOOL.length],t=TR[sp.tr]||TR.fast;
+function rFoe(c,w){const boss=w>=10,T=c*RK+(boss?2/3:(w/9)*.6),sp=boss?RBP[Math.min(c,8)]:RPOOL[(c*3+(w%3))%RPOOL.length],t=TR[sp.tr]||TR.fast;
   return{sp,n:boss?RBN[c]:sp.n,boss,hp:Math.round(45*3.3**T*t.h*(boss?RBH:1)*(BAL.rRMF[c]||1)),atk:Math.max(1,4.5*3.4**T*t.a/3*(boss?RBA:1)*(REA[c]||1)*(BAL.rRMF[c]||1)),iv:+(t.iv/2).toFixed(2),xp:Math.round(5*3.2**T*(boss?1.6:1))}}
 const rTarget=()=>{const R=S.ry;return R.tg<0?R.mx:Math.min(R.tg,R.mx)};
 function rInit(){if(!S.ry||typeof S.ry!=='object')S.ry=rFresh();rRe();if(S.ry.hp<=0||S.ry.hp>rMax())S.ry.hp=rMax();rMobs=[];rSp=.3;rHold=1.5;rDead=0;rUI()}
@@ -3231,13 +3308,16 @@ function coHud(){const H=HB;let o=$('coBar');if(!H||!H.co){if(o)o.style.display=
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1796959701;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1796961348;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
 cloudInit();
 pxWarm();
 }
+// 팝업(.modal)이 열려 있는 동안 뒤 화면이 스크롤되지 않게(2026-12-11): 페이지 스크롤 잠금 + 배경 부분 터치 스크롤 막기
+(()=>{const M=[...document.querySelectorAll('.modal')],up=()=>document.documentElement.classList.toggle('mlock',M.some(e=>e.classList.contains('show')));
+  const mo=new MutationObserver(up);M.forEach(e=>{mo.observe(e,{attributes:true,attributeFilter:['class']});e.addEventListener('touchmove',ev=>{if(!ev.target.closest('.card'))ev.preventDefault()},{passive:false})})})();
 </script>
 </body>
 </html>
