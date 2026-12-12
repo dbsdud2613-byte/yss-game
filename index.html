@@ -656,7 +656,9 @@ const BAL={
  rU_aoe:[.01,40,2e4,1.15,20],    // 중급(공속 Lv): 범위 피해 +
  rU_sl:[2,10,5e4,1.5,20],       // 중급(회복 Lv): 시작 레벨 +
  rU_gut:[.01,10,6e6,1.5,45],   // 상급(받는 피해 Lv): 불굴 체력(기본 14%) +
+ healCd:4,      // 몹 패시브 '재생' 재사용(초) — 2026-12-12 사용자: 맞을 때마다 굴러 공속이 높을수록 더 회복하던 문제(9-2가 안 죽음)
  rGutCd:60,     // 불굴 재사용 시간(초, 게임 시간) — 2026-12-12 사용자: 장마다 1회 → 쿨타임(화면을 가렸다 오면 다시 차던 문제). 남은 시간은 S.ry.gt로 저장
+ rLvCap:500,     // 류성룡 레벨이 이 값을 넘으면 공격력·체력이 더 오르지 않음(레벨·복직 포인트는 계속, 2026-12-12 사용자). 21차: 재등반으로 9장 첫 클리어할 때 레벨이 약 400이라 그 위 — 진행 영향 없음, 내정 근무·장기 생존 레벨(수천)은 전투력에 안 들어감
  rU_co:[.03,50,6e6,1.1,45],    // 상급(보스 피해 Lv): 협공 중 두 장수 피해 +%
  rU_esg:[.02,50,6e6,1.1,9],    // 상급(시작 레벨 Lv): 강화석 획득 +%
  rU_rpg:[.02,50,6e6,1.1,45],   // 상급(회복·보호막 Lv): 복직 포인트 +%
@@ -702,10 +704,9 @@ const BAL={
  exOn:0,        // 1이면 원정 강제 열림(테스트 빌드). 공개판은 히데요시 3페이즈를 처음 보면 열림(S.hp3, 2026-12-12 사용자)
  fqN:3,         // 백의종군(이순신)·낙향(류성룡) 하루 각각 이만큼(2026-12-12 사용자: 무한 자살로 포인트 쌓기 막기)
  cm8:200,       // 충무강화석 이만큼 → 8장 강화석 1개(2026-12-12 사용자: 쌓이기만 하는 충무강화석 활용처). 13차 그대로: 현실적 유저(nd_sim b) 130h에 남는 충무강화석 240만 → 8장 1.2만 → 9장 2,400(9장 사냥 약 5시간·월광석 1개) = 보조 출구
- njR:[90,35,.07,.5],  // 류성룡 내정(2026-12-12 사용자: 관청 4곳 — 이순신 둔전 9장 강화석·류성룡 둔전 9장 강화석·군기시 월광석·비변사 공훈) 레벨 0 시간당 생산량(근무 중에만). 15차(13차 [30,15,.1,.3]): 군기시 = 이순신 둔전÷msConv×2(사용자), 공훈 ≈ 월광석×7(히데요시 상자 비율 약 8). 관직 9장(×1.4) 하루 레벨0~20 — 이순신 강화석 3,000~9,100(이순신 9장 사냥 시간당 약 400의 32~95%), 류성룡 1,200~3,500(류성룡 9장 전선 약 146/h의 34~100%), 월광석 2.4~7.1(원정+상자 하루 약 80~100의 2~9%), 공훈 17~50(상자 125~375의 5~40%)
- njLvS:2,      // 내정 근무(2026-12-12 사용자: 근무 중엔 전투 멈춤, 경험치가 저절로 쌓여 낙향으로 복직 포인트) — 레벨 0에서 한 레벨 걸리는 초. 15차(초안 60): 8시간 근무 Lv 약 2,210 → 하루 3번 낙향 ≈ 전선(내정 열릴 무렵, sim/nj_sim.py) 복직 포인트의 약 60%, 하루 1번(24시간 Lv 약 3,960)이면 약 87%
- njLvK:200,    // 레벨이 이만큼 오를 때마다 한 레벨 걸리는 시간 +njLvS(레벨 L: njLvS×(1+L/njLvK)초) — 밸런스 담당
- njLv:.1,       // 관청 레벨마다 생산 +10%
+ njR:[90,153,.07,.5],  // 류성룡 내정(2026-12-12 사용자: 관청 4곳 — 이순신 둔전 9장 강화석·류성룡 둔전 9장 강화석·군기시 월광석·비변사 공훈) 레벨 0 시간당 생산량(근무 중에만). 15차(13차 [30,15,.1,.3]): 군기시 = 이순신 둔전÷msConv×2(사용자), 공훈 ≈ 월광석×7(히데요시 상자 비율 약 8). 관직 9장(×1.4) 하루 레벨0~20 — 이순신 강화석 3,000~9,100(이순신 9장 사냥 시간당 약 400의 32~95%), 류성룡(23차 153, Lv당 njLv[1]) 시간당 214~357(류성룡 9장 뺑뺑이 마패 238/h의 0.9~1.5배, 사용자), 월광석 2.4~7.1(원정+상자 하루 약 80~100의 2~9%), 공훈 17~50(상자 125~375의 5~40%)
+ njXpK:800,    // 내정 근무 경험치 = 9장 일반 몹(rFoe(8,4)) 이만큼 잡은 경험치/시간(경험치 보너스 그대로) — 2026-12-12 사용자: 레벨과 상관없이 몇 초마다 레벨업 → 9장 뺑뺑이 시간당 경험치의 약 80%로. 23차(초안 1000): 무사 9장 순환 = rFoe(8,4) 약 1,000~1,030마리분/h(웨이브 몹 경험치 절반·처치 약 1,700/h, 뺑뺑이 성립·내정 열림 캐릭터 중앙) → 800 = 약 78~80%
+ njLv:[.1,.0333,.1,.1],  // 관청 레벨마다 생산 +(관청별: 이순신 둔전·류성룡 둔전·군기시·비변사) — 류성룡 둔전은 2026-12-12 사용자: 9장 뺑뺑이 강화석의 Lv0 0.9·Lv10 1.2·Lv20 1.5배(23차 확인: 뺑뺑이 마패 장착 238/h → 관직 9장 Lv0 214·Lv10 286·Lv20 357)
  njMax:20,      // 관청 최대 레벨
  njKw:.05,      // 류성룡 관직(장비 장) 단계마다 전체 생산 +5%
  njCap:2,       // 창고: 최대 몇 시간분(2026-12-12 사용자 6→2 — 자리를 비운 동안 생산·근무 경험치도 최대 이만큼)
@@ -801,7 +802,7 @@ const LEG=["들개", "멧돼지", "늑대 우두머리", "독사", "반달곰", 
 const MF=BAL.MF;
 let _id=0;const MON=STG.flatMap((st,s)=>st.m.map((m,k)=>{const t=TR[m[2]],n=st.m.length,boss=k===n-1,T=PT(s,k,n),lg=LEG.indexOf(m[0]);return{id:_id++,s,k,boss,tbBoss:boss||(lg>=0&&lg%3===2),seed:lg>=0?lg*101+7:(1000+s*10+k)*101+7,legacy:lg,n:m[0],kind:m[1],tr:m[2],col:m[3],d:m[4],hp:Math.round(45*3.6**T*t.h*MF[s]*(boss?BAL.bHP[s]:s===8?BAL.s9H[k]||1:s===0&&k===0?BAL.s11H:1)),atk:Math.max(1,Math.round(4.5*3.7**T*t.a*MF[s]*(BAL.MFA[s]||1)*(boss?BAL.bAT[s]:s===8?BAL.s9A[k]||1:1))),iv:t.iv,xp:Math.round(BAL.xpB*BAL.xpG**T*(boss?1.6:1))}}));
 const BOSS=STG.map((_,c)=>MON.find(m=>m.s===c&&m.boss).id),CMON=c=>MON.filter(m=>m.s===c);
-const PASS={multi:['연속 공격','타격 시 15% 확률로 한 번 더 공격',.15],crit:['강타','타격 시 20% 확률로 피해 2배',.2],bleed:['출혈','타격 시 15% 확률로 3초 동안 초당 공격력 30% 피해',.15],poison:['독','타격 시 25% 확률로 4초 동안 초당 공격력 20% 피해',.25],stun:['둔화','타격 시 5% 확률로 2.5초 동안 이순신의 공격 속도 -40%',.05],drain:['흡혈','타격 시 준 피해의 40%만큼 체력 회복',1],guard:['방어','피격 시 20% 확률로 받는 피해 절반',.2],evade:['회피','피격 시 12% 확률로 공격을 피함',.12],counter:['반격','피격 시 7.5% 확률로 즉시 반격 (평소의 40% 피해)',.075],heal:['재생','피격 시 10% 확률로 최대 체력 5% 회복',.1],enrage:['분노','체력이 30% 아래로 떨어지면 공격력 1.5배',1]};
+const PASS={multi:['연속 공격','타격 시 15% 확률로 한 번 더 공격',.15],crit:['강타','타격 시 20% 확률로 피해 2배',.2],bleed:['출혈','타격 시 15% 확률로 3초 동안 초당 공격력 30% 피해',.15],poison:['독','타격 시 25% 확률로 4초 동안 초당 공격력 20% 피해',.25],stun:['둔화','타격 시 5% 확률로 2.5초 동안 이순신의 공격 속도 -40%',.05],drain:['흡혈','타격 시 준 피해의 40%만큼 체력 회복',1],guard:['방어','피격 시 20% 확률로 받는 피해 절반',.2],evade:['회피','피격 시 12% 확률로 공격을 피함',.12],counter:['반격','피격 시 7.5% 확률로 즉시 반격 (평소의 40% 피해)',.075],heal:['재생','피격 시 10% 확률로 최대 체력 5% 회복 (재사용 '+BAL.healCd+'초)',.1],enrage:['분노','체력이 30% 아래로 떨어지면 공격력 1.5배',1]};
 const MPL=[['multi'],['guard'],['bleed','enrage'],['poison'],['stun'],['crit','bleed'],['guard'],['poison','evade'],['drain','enrage'],['evade'],['counter'],['crit'],['multi','evade'],['counter','crit'],['guard','enrage','crit'],['multi','evade'],['guard','heal'],['stun','heal'],['crit','stun'],['guard','heal'],['counter','bleed','enrage'],['multi','enrage'],['guard','heal','stun'],['drain','crit','evade'],['crit','multi'],['evade','heal','guard'],['counter','enrage','drain','stun']];
 const MPN={'고니시 유키나가':['counter','multi','guard'],'가토 기요마사':['guard','enrage','stun'],'도도 다카토라':['heal','crit','evade'],'왜 수군 저격수':['crit','evade'],'세키부네':['multi','guard'],'독화살 궁수':['poison','multi'],'불화살 선단':['bleed','crit'],'시마즈 창기병':['multi','counter','bleed'],'시마즈 친위대':['guard','counter','enrage']};
 const MP=MON.map(m=>m.legacy>=0?MPL[m.legacy]:MPN[m.n]||['guard']);
@@ -876,7 +877,7 @@ const istat=it=>'+'+fmt(ev(it))+' '+({atk:'공격',hp:'체력',ship:'함포'}[SL
 function fmt(x){x=Math.floor(x);if(x<1e4)return x.toLocaleString('ko-KR');const u=['','만','억','조'],k=Math.min(3,Math.floor(Math.log10(x)/4)),v=x/10**(4*k);return(v<100?v.toFixed(1):Math.floor(v))+u[k]}
 
 /* ---------- state ---------- */
-const KEY='yss-idle-v1',INV=80,PNV='1.7';
+const KEY='yss-idle-v1',INV=80,PNV='1.8';
 const fresh=()=>({skins:[],skin:'',rskins:[],rskin:'',rc:'y',gh:0,cms:0,ms:0,gk:{},gf:'',hbest:0,ad:false,ae:true,dc:true,v:4,shp:[],pv:2,pn:PNV,rf:0,uq:[],ack:{},cm:{},es:{},ct:{},dg:null,ng:[],nc:[],nt:[],ep:Date.now(),tt:-1,uid:'',nick:'',rp:0,up:{},lv:1,xp:0,hp:100,st:0,g:{},inv:[],cx:{},ls:Date.now(),ret:true,dth:0,kills:0,best:1});
 let bulkR=0,bsel=-1,bfil=-1,bch=-1,gsel='weap',S=fresh(),L=true,tab='stage',mode='view',mob=null,spawnT=0,pT=0,deadT=0,sum=null;
 
@@ -1065,7 +1066,7 @@ function spawn(){if(pkP&&pack.length&&!HB){pkP=0;mob=pack.splice(S.ex?ieIdx():0,
 }
 let nA=0,tT=0,rsCd=0;
 function dmgMob(d,raw,ev){if(!raw){if(ev===undefined?roll('evade')&&(mfx('회피!'),1):ev)return false;if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(mob.m.boss||mob.dg))d*=1.13}if(mob.m.boss)d*=1+P.b.boss;if(mob.hb)d*=1+P.b.hbD;else if(!HB)d*=exDm(mob);if(P.mrW&&dS==='atk'&&wkCd<=0&&Math.random()<BAL.mrWkP){mfx('달빛 약화','#9fd8ff');mob.wk=BAL.mrWkT;wkCd=BAL.mrWkCd}if((P.b.ls||P.lsu)&&(dS==='atk'||dS==='moon')){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}if(mob.ie){d=ieD(mob,d);if(d<=0){if(L)mfx('방패진 · 무적','#9ab8f0');return false}}mob.hp-=d;if(mob.hp<=0){kill();return true}
-  if(!raw){if(roll('heal')){mob.hp=Math.min(mob.max,mob.hp+mob.max*(BW()?.04:.05));mfx('재생','#7be08a')}if(roll('counter')){mob.t=mob.m.iv;mob.cnt=1;mfx('반격!','#ff6b6b')}if(hasP('enrage')&&!mob.rage&&mob.hp<mob.max*.3){mob.rage=1;mfx('분노!','#ff4040')}}
+  if(!raw){if(!(mob.hcd>0)&&roll('heal')){mob.hcd=BAL.healCd;mob.hp=Math.min(mob.max,mob.hp+mob.max*(BW()?.04:.05));mfx('재생','#7be08a')}if(roll('counter')){mob.t=mob.m.iv;mob.cnt=1;mfx('반격!','#ff6b6b')}if(hasP('enrage')&&!mob.rage&&mob.hp<mob.max*.3){mob.rage=1;mfx('분노!','#ff4040')}}
   return false}
 let shipT=0,vstk=0,roarT=0,undT=0,pStun=0,pDot={t:0,dps:0};
 const szF=m=>!m||HB?1:m.s===8?1-Math.min(.5,P.b.sz||0):m.s===9?1-Math.min(.5,P.b.ezA||0):1;  // 9-1 도감: 시마즈 군(9장 몹·보스·호위병, 던전 포함) 공격력 감소
@@ -1123,7 +1124,7 @@ function step(dt0){
     if(sk.cannon&&Math.random()<(sk.cannon>1?.18:.12)&&blast(sk.cannon>1?4:2.5,'cannon'))return;
   }
   if(!HB&&pack.length)for(const o of pack){if(o.stun>0){o.stun-=dt;continue}o.t+=dt;if(o.t>=o.m.iv){o.t-=o.m.iv;if(sk.dodge&&Math.random()<(sk.dodge>1?.2:.12))continue;if(P.mrE&&Math.random()<BAL.mrEv){if(L)floatT(fxP.x-20,fxP.y-70,'회피','#9fd8ff');continue}let d=o.m.atk*szF(o.m)*(0.9+Math.random()*0.2)*(1-P.def);if(sk.iron)d*=sk.iron>1?.75:.85;d=armD(d);if(L){floatT(fxP.x-20,fxP.y-70,'-'+fmt(d),'#ff9a3c');pulse('pk'+pack.indexOf(o),'atk')}if(hurtP(d))return}}
-  if(mob.wk>0)mob.wk-=dt;if(mob.stun>0)mob.stun-=dt;else mob.t+=dt;
+  if(mob.wk>0)mob.wk-=dt;if(mob.hcd>0)mob.hcd-=dt;if(mob.stun>0)mob.stun-=dt;else mob.t+=dt;
   const IV=mob.hb&&HB?mob.m.iv/hbSpd():mob.m.iv;if(mob.t>=IV){mob.t-=IV;
     if(sk.dodge&&Math.random()<(sk.dodge>1?.2:.12)){if(L)fxSkill('dodge');return}if(P.mrE&&Math.random()<BAL.mrEv){pfx('달빛 회피','#9fd8ff');return}
     const ma=(mob.hb?HIDE.atk*hbMul():mob.m.atk*szF(mob.m))*(mob.rage?(BW()?1.3:1.5):1)*(mob.cnt?.4:1)*(mob.wk>0?1-BAL.mrWk:1),hits=(mob.cnt=0)||roll('multi')?2:1;if(hits>1)mfx('연속 공격!','#ff9a3c');
@@ -1933,7 +1934,7 @@ function infoB(){const o=pxW;pxW=1;try{return infoB0()}finally{pxW=o}}
 function infoB0(){const ry=!!(S.ry&&S.ry.on),c=ry?inC:'y',pc=x=>Math.round(x*1000)/10+'%',row=(n,v,d)=>`<div class="inr"><span>${n}</span><b>${v}</b>${d?`<small>${d}</small>`:''}</div>`,sec=(t,a)=>`<h3 class="inh">${t}</h3><div class="ing">${a.join('')}</div>`;
   const rep=repR()?'r':'y',tab2=`<div class="seg" style="margin:0 auto 8px;width:max-content"><button data-inc="y" aria-pressed="${c==='y'}">이순신</button><button data-inc="r" aria-pressed="${c==='r'}" ${ry?'':'disabled'}>${ry?'류성룡':'🔒 류성룡'}</button></div>`;
   const fig=c==='r'?rHero():hero(),sks=c==='r'?[['',' 기본'],...RSKS.filter(x=>S.rskins.includes(x[0]))]:[['','기본'],...SKS.filter(x=>S.skins.includes(x[0]))],cur=c==='r'?S.rskin:S.skin;
-  const top=`<div class="inhero"><svg viewBox="-60 -165 140 172" aria-hidden="true">${fig}</svg><div><b style="font-size:18px">${c==='r'?'류성룡 Lv.'+S.ry.lv:'이순신 Lv.'+S.lv}</b>${S.tt>=0&&tOpen(S.tt)?`<small style="display:block;color:#c9a227">「${TITLES[S.tt][0]}」</small>`:''}
+  const top=`<div class="inhero"><svg viewBox="-60 -165 140 172" aria-hidden="true">${fig}</svg><div><b style="font-size:18px">${c==='r'?'류성룡 Lv.'+S.ry.lv:'이순신 Lv.'+S.lv}</b>${c==='r'&&S.ry.lv>BAL.rLvCap?`<small style="display:block;opacity:.7">레벨 능력치는 Lv.${fmt(BAL.rLvCap)}까지 적용</small>`:''}${S.tt>=0&&tOpen(S.tt)?`<small style="display:block;color:#c9a227">「${TITLES[S.tt][0]}」</small>`:''}
     <div style="margin-top:6px">${rep===c?'<span class="inrep">★ 랭킹 대표</span>':`<button class="btn pri" data-inrep="${c}">랭킹 대표로 정하기</button>`}</div></div></div>
     <h3 class="inh">스킨</h3><div class="inch">${sks.map(([k,n])=>`<button class="btn" data-${c==='r'?'r':''}skin="${k}" aria-pressed="${(cur||'')===k}">${n.trim()}</button>`).join('')}<button class="btn" data-shop="1">🛒 상점</button></div>
     <h3 class="inh">칭호</h3><div class="inch">${TITLES.map((t,i)=>tOpen(i)?`<button class="btn" data-intt="${i}" aria-pressed="${S.tt===i}">${t[0]}</button>`:'').join('')||'<small style="opacity:.7">아직 얻은 칭호가 없어요</small>'}</div>`;
@@ -3296,7 +3297,12 @@ function away(sec){
 }
 function refund(){if((S.pv||0)>=1)return 0;let t=0;for(const k in OLDUP){const[c0,g]=OLDUP[k];for(let i=0;i<(S.up[k]||0);i++)t+=Math.round(c0*g**i)}S.up={};S.rp=(S.rp||0)+t;S.pv=1;S.rf=t;return t}
 // 패치노트: 새 패치는 PNS 맨 앞에 [버전, 항목들]을 넣고 PNV를 올린다. 아직 못 본 버전만 보여 줌
-const PNS=[['1.7',[
+const PNS=[['1.8',[
+  '몹 패시브 <b>재생</b>: 한 번 회복하면 <b>4초</b> 동안 다시 회복하지 않아요. 공격이 빠를수록 더 자주 회복하던 문제를 고쳐 9-2 퇴각 선단이 덜 버텨요.',
+  '류성룡 <b>내정 근무</b> 경험치: 레벨과 상관없이 몇 초마다 레벨이 오르던 방식 → 9장 사냥 경험치의 약 80%를 받아요(레벨이 오를수록 느려져요).',
+  '<b>류성룡 둔전</b> 생산량이 늘었어요(관청 레벨 0·10·20에서 9장 사냥의 약 0.9·1.2·1.5배).',
+  '류성룡 레벨 능력치는 <b>Lv.500</b>까지만 공격력·체력에 반영돼요. 레벨과 복직 포인트는 계속 올라요.',
+  '자격루 설명을 알기 쉽게 바꿨어요.']],['1.7',[
   '<b>9-4</b> 몹 체력이 줄고, <b>9-5 시마즈 요시히로</b>는 체력이 늘고 공격력이 조금 줄었어요. 보스 피해 옵션 때문에 9-5가 앞 스테이지보다 빨리 녹던 문제를 고쳐, 장 보스가 다시 그 장의 벽이 돼요.']],['1.6',[
   '류성룡 <b>불굴</b>: 장마다 1번 → <b>60초마다</b> 다시 쓸 수 있어요(협공은 그대로 한 판에 1번). 쓸 수 있을 땐 류성룡 체력바에 <b>금빛 테두리</b>가 생기고, 왼쪽에 남은 시간이 보여요.']],['1.5',[
   '<b>난이도 곡선 완화</b>: 6장과 9장(9-1~9-4)이 덜 막히게 조정했어요. 끝까지 가는 시간이 줄고 장마다 고르게 조금씩 어려워져요. 류성룡 8·9장도 쉬워지고 강화석이 더 잘 나와요.',
@@ -3699,7 +3705,7 @@ function decRy(o){const f=rFresh();if(!o||typeof o!=='object')return f;const n=(
   const num=obj=>Object.fromEntries(Object.entries(obj||{}).filter(([k])=>+k>=0&&+k<9).map(([k,v])=>[k,Math.max(0,Math.floor(+v||0))]));
   const mx=n(o.mx,0,8);
   return Object.assign(f,{on:o.on?1:0,go:o.go===0?0:1,gt:Math.min(BAL.rGutCd,Math.max(0,+o.gt||0)),lv:n(o.lv,1,1e6),xp:Math.max(0,+o.xp||0),hp:Math.max(0,+o.hp||0),ch:Math.min(mx,n(o.ch,0,8)),mx,top:Math.max(mx,n(o.top,0,8)),cb:n(o.cb,0,511),tg:Number.isInteger(o.tg)&&o.tg>=-1&&o.tg<9?o.tg:-1,w:n(o.w,0,10),wk:n(o.wk,0,2),g,inv:Array.isArray(o.inv)?o.inv.filter(okR).slice(0,80):[],st:num(o.st),es:num(o.es),rp:n(o.rp,0,1e15),dth:n(o.dth,0,1e9),kills:n(o.kills,0,1e15),best:n(o.best,1,1e6),got:num(o.got),ad:o.ad===true,ae:o.ae!==false,adr:[1,2,3].includes(o.adr)?o.adr:1,adm:o.adm==null?31:n(o.adm,0,31),aem:o.aem==null?31:n(o.aem,0,31),nj:decNj(o.nj),rl:num(o.rl),re:Number.isInteger(o.re)&&o.re>=-1&&o.re<9?o.re:-1,clr:n(o.clr,0,1e12),up:Object.fromEntries(RUP.map(([k,,,mx])=>[k,n(o.up&&o.up[k],0,mx)]))})}
-function rCalc(g){const R=S.ry;g=g||R.g;const p={a:(10+4*(R.lv-1))*RAM,h:(100+25*(R.lv-1))*1.6,spd:1,cri:0,cd:1.5,reg:0,arm:0,aoe:.15,regp:.01+rUE('reg')*rul('reg')};
+function rCalc(g){const R=S.ry;g=g||R.g;const lvE=Math.min(R.lv,BAL.rLvCap);const p={a:(10+4*(lvE-1))*RAM,h:(100+25*(lvE-1))*1.6,spd:1,cri:0,cd:1.5,reg:0,arm:0,aoe:.15,regp:.01+rUE('reg')*rul('reg')};
   for(const k of RGK){const it=g[k];if(!it)continue;const V=ev(it),f=es(it);if(RSL[it.sl][1]==='atk')p.a+=V;else p.h+=V;
     for(const[s2,v0]of it.x||[]){const v=v0*f;if(s2==='atk')p.a+=v;else if(s2==='hp')p.h+=v;else if(s2==='spd')p.spd+=v;else if(s2==='cri')p.cri+=v/100;else if(s2==='cd')p.cd+=v/100;else if(s2==='reg')p.reg+=v;else if(s2==='arm')p.arm+=v;else if(s2==='aoe')p.aoe+=v/100}}
   const E=k=>rUE(k)*rul(k);p.a*=1+E('atk');p.h*=1+E('hp');{const K=rEngK(),re=rEqR(),f=rRF();p.dtk=1-E('def');p.procm=1;p.healm=1+E('heal');p.xpm=1;p.dropm=1;p.rpm=1+E('rpg');p.stm=1;p.esm=1+E('esg');p.com=1+E('co');p.spd+=E('spd');p.cri+=E('cri');p.aoe+=E('aoe');p.bdm=1+E('boss');p.cd+=E('crd');
@@ -3770,7 +3776,7 @@ const rRelIc=(c,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" styl
 const RRL=[['측우기',L=>`${BAL.rRlFx[0][0]}초마다 공격력 ${Math.round(BAL.rRlFx[0][1]*100*(1+.1*L))}%만큼 체력 회복 (치명타 가능, 넘친 회복은 5초 보호막)`,'받는 회복량 +10%'],
  ['혼천의',L=>`치명타 확률 +${(BAL.rRlFx[1][0]*100*(1+.1*L)).toFixed(1)}%p · 치명 피해 +${Math.round(BAL.rRlFx[1][1]*100*(1+.1*L))}%p (상한도 그만큼 늘어남)`,'치명 피해 +20%p'],
  ['앙부일구',L=>`15초마다 교대 · 낮: 공격력 +${Math.round(BAL.rRlFx[2][0]*100*(1+.1*L))}% · 밤: 받는 피해 -${Math.round(BAL.rRlFx[2][1]*100*(1+.1*L))}%`,'공격력 +5% · 받는 피해 -5%'],
- ['자격루',L=>`장비 스킬 발동 확률 +${Math.round(BAL.rRlFx[3][0]*100*(1+.1*L))}% (상대)`,'스킬 발동 확률 +5%'],
+ ['자격루',L=>{const m=1+BAL.rRlFx[3][0]*(1+.1*L);return `장비 스킬 발동 확률 ×${+m.toFixed(3)} (예: 20% → ${+(20*m).toFixed(1)}%)`},'장비 스킬 발동 확률 ×1.05'],
  ['화차',L=>`${BAL.hwCd}초마다 신기전 ${BAL.hwN}연발: 한 발마다 모든 적에게 공격력 ${Math.round(BAL.hwX*100*(1+.1*L))}% (치명타 가능) · 웨이브를 쓸면 다음 웨이브로 이어 쏨`,'범위 피해 +10%p'],
  ['훈련도감 인장',L=>`경험치 +${Math.round(BAL.rRlFx[5][0]*100*(1+.1*L))}%`,'복직 포인트 +10%'],
  ['마패',L=>`장비 드롭률 +${Math.round(BAL.rRlFx[6][0]*100*(1+.1*L))}%`,'분해석 획득 +20%'],
@@ -3860,7 +3866,7 @@ function rHwFx(hs,k=0){  // 화차(2026-12-12 사용자: 픽셀아트·포물선
   setTimeout(()=>{if(!rL)return;SND.play('boom');const f=$('fig');if(f&&FXC.sh){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');setTimeout(()=>f.classList.remove('shake'),300)}},T)}
 // 내정 근무 중 표시(류성룡 화면 가운데)
 function njLive(){let el=$('rNjB');const on=who==='r'&&njW()&&!(HB&&HB.co);if(!on){if(el)el.remove();return}if(!el){const sc=$('scene');if(!sc)return;el=document.createElement('div');el.id='rNjB';el.className='rNjB';sc.parentNode.appendChild(el)}
-  const R=S.ry,n=njN(),need=rNeed(R.lv),tl=BAL.njLvS*(1+R.lv/BAL.njLvK);el.innerHTML=`<b>📜 내정 근무 중</b><small>전투 멈춤 · ${NJN[n.a][0]} 운영</small><span>Lv.${R.lv} · 다음 레벨까지 ${Math.max(0,Math.ceil((need-R.xp)/need*tl))}초</span><i><s style="width:${Math.min(100,R.xp/need*100).toFixed(1)}%"></s></i><small>지금 낙향하면 복직 포인트 +${fmt(Math.floor(R.lv**RPE*RPw.rpm))}</small>`}
+  const R=S.ry,n=njN(),need=rNeed(R.lv);el.innerHTML=`<b>📜 내정 근무 중</b><small>전투 멈춤 · ${NJN[n.a][0]} 운영</small><span>Lv.${R.lv} · 다음 레벨까지 ${njEta()}</span><i><s style="width:${Math.min(100,R.xp/need*100).toFixed(1)}%"></s></i><small>지금 낙향하면 복직 포인트 +${fmt(Math.floor(R.lv**RPE*RPw.rpm))}</small>`}
 // 유물 재사용 시간 표시(2026-12-12 사용자: 재사용 시간이 있는 유물을 장착했을 때만 왼쪽에)
 function rGutUI(on){let g=$('rGd');const l=rul('gut');if(!on||l<=0){if(g)g.style.display='none';return}if(!g){const sc=$('scene');if(!sc)return;g=document.createElement('div');g.id='rGd';g.className='rCd rGd';sc.parentNode.appendChild(g)}g.style.display='';const left=S.ry.gt||0,t=left>0?Math.ceil(left)+'초':'준비',pc=Math.round(100*(1-left/BAL.rGutCd)),k=t+'|'+pc;if(g.dataset.k===k)return;g.dataset.k=k;g.classList.toggle('rdy',left<=0);g.innerHTML=`<b>불굴</b><span>${t}</span><i><s style="width:${pc}%"></s></i>`}
 function rCdUI(){if(rEqR()===4&&!PXC.hwcart2)pxP('hwcart2',hwCartSvg(),HWCB,{sprite:1,step:4,px:2});let el=$('rCd');if(!el){const sc=$('scene');if(!sc)return;el=document.createElement('div');el.id='rCd';el.className='rCd';sc.parentNode.appendChild(el)}
@@ -4171,21 +4177,22 @@ function rEnhUI(it,bi){const R=S.ry,e=it.e||0;if(e>=10)return `<div class="enh">
 const NJK=['ys','ry','ms','gh'],NJN={ys:['이순신 둔전','이순신 9장 강화석','屯'],ry:['류성룡 둔전','류성룡 9장 강화석','田'],ms:['군기시','월광석','器'],gh:['비변사','공훈','備']},
   njN=()=>{const R=S.ry;if(!R.nj||typeof R.nj!=='object')R.nj={a:'ys',t:0,s:{},l:{}};return R.nj},
   njOpen=()=>!!(S.ry&&S.ry.on)&&[...Array(9)].every((_,c)=>rrl(c)>=10),njDone=()=>[...Array(9)].filter((_,c)=>rrl(c)>=10).length,
-  njRate=k=>BAL.njR[NJK.indexOf(k)]*(1+BAL.njLv*(njN().l[k]||0))*(1+BAL.njKw*rKw()),njCapA=k=>njRate(k)*BAL.njCap,
+  njRate=k=>BAL.njR[NJK.indexOf(k)]*(1+BAL.njLv[NJK.indexOf(k)]*(njN().l[k]||0))*(1+BAL.njKw*rKw()),njCapA=k=>njRate(k)*BAL.njCap,
   njCost=k=>Math.floor(BAL.njC*BAL.njCg**(njN().l[k]||0));
 const njW=()=>!!(S.ry&&S.ry.nj&&S.ry.nj.w&&njOpen());
-// 근무 중 경험치: 레벨 L에서 한 레벨에 njLvS×(1+L/njLvK)초
-function njXp(sec){const R=S.ry;let up=0;while(sec>1e-6&&up<5000){const need=rNeed(R.lv),tl=BAL.njLvS*(1+R.lv/BAL.njLvK),rate=need/tl,rem=Math.max(0,(need-R.xp)/rate);if(rem>sec){R.xp+=rate*sec;sec=0}else{sec-=rem;R.xp=0;R.lv++;up++}}if(up){R.best=Math.max(R.best,R.lv);rRe();R.hp=rMax();D.r_rb=1}return up}
+// 근무 중 경험치: 9장 일반 몹 njXpK마리분/시간(류성룡 경험치 보너스 그대로) — 레벨이 오를수록 필요 경험치가 늘어 점점 느려짐
+const njEta=()=>{const R=S.ry,t=(rNeed(R.lv)-R.xp)/Math.max(1e-9,njXpH())*3600;return t<60?Math.max(1,Math.ceil(t))+'초':t<3600?Math.ceil(t/60)+'분':(t/3600).toFixed(1)+'시간'},njXpH=()=>rFoe(8,4).xp*RXM*(1+rUE('xp')*rul('xp'))*RPw.xpm*BAL.njXpK;
+function njXp(sec){const R=S.ry;R.xp+=njXpH()*sec/3600;let up=0;while(R.xp>=rNeed(R.lv)&&up<1e5){R.xp-=rNeed(R.lv);R.lv++;up++}if(up){R.best=Math.max(R.best,R.lv);rRe();R.hp=rMax();D.r_rb=1}return up}
 function njUpd(){if(!S.ry)return;const n=njN(),now=Date.now();if(!njW()){n.t=now;return}const h=Math.max(0,Math.min(BAL.njCap,(now-(n.t||now))/3.6e6));n.t=now;const k=n.a;if(k)n.s[k]=Math.min(njCapA(k),(n.s[k]||0)+njRate(k)*h);if(h>0)njXp(h*3600)}
 function njHarvest(){njUpd();const R=S.ry,n=njN(),got=[];for(const k of NJK){const v=Math.floor(n.s[k]||0);if(v<=0)continue;n.s[k]-=v;if(k==='ys')S.es[8]=(S.es[8]||0)+v;else if(k==='ry')R.es[8]=(R.es[8]||0)+v;else if(k==='ms')S.ms=(S.ms||0)+v;else S.gh=(S.gh||0)+v;got.push(NJN[k][1]+' +'+fmt(v))}return got}
 function njUI(){const R=S.ry;if(!njOpen()){const d=njDone();return `<h2>내정</h2><p class="sub">전쟁이 끝나 가니 나라 살림을 돌볼 때예요. <b>유물 9개를 모두 각인(+10)</b>하면 내정이 열려요.</p><div class="card"><h3>🔒 내정 잠김</h3><p class="mstat">각인 완성 <b>${d} / 9</b></p><div class="bar" style="height:10px;background:#e8dcc4;border:2px solid #2a1a10"><div style="height:100%;width:${d/9*100}%;background:#4ac08a"></div></div></div>`}
   njUpd();const n=njN(),pn=x=>x>=10?fmt(Math.round(x)):(Math.round(x*100)/100).toString(),tot=NJK.reduce((a,k)=>a+Math.floor(n.s[k]||0),0);
   return `<h2>내정</h2><p class="sub"><b>내정 근무</b> 중에는 고른 관청 <b>하나</b>의 생산물이 창고에 쌓여요(자리를 비워도 쌓임, 최대 <b>${BAL.njCap}시간분</b>). 언제든 바꿀 수 있고, 다른 관청 창고에 남은 건 그대로예요. 관청 레벨은 <b>복직 포인트</b>로 올리고, 류성룡 관직이 높을수록 생산이 늘어요(지금 +${Math.round(BAL.njKw*rKw()*100)}%).</p>
-  <div class="card" style="margin:8px 0;border:2px solid ${n.w?'#4ac08a':'#c89a4a'}"><h3 style="font-size:17px">${n.w?'📜 내정 근무 중 — 전투 멈춤':'⚔ 전선에서 싸우는 중 — 내정 생산 멈춤'}</h3><p class="mstat">근무하는 동안에만 고른 관청이 생산하고, 류성룡 <b>경험치가 저절로</b> 쌓여요(Lv.${R.lv} · 한 레벨 약 ${Math.round(BAL.njLvS*(1+R.lv/BAL.njLvK))}초). 레벨이 충분히 오르면 <b>낙향</b>해서 복직 포인트를 받으세요. 지금 낙향하면 <b>+${fmt(Math.floor(R.lv**RPE*RPw.rpm))}</b> (오늘 ${fqL('r')}/${BAL.fqN}번 남음).</p><div class="row" style="gap:8px"><button class="btn ${n.w?'':'pri'}" data-r="njW">${n.w?'전선 복귀 (전투 재개)':'내정 근무 시작 (전투 멈춤)'}</button><button class="btn" data-r="nak" ${fqL('r')<=0?'disabled':''}>낙향 (+${fmt(Math.floor(R.lv**RPE*RPw.rpm))})</button></div></div>
+  <div class="card" style="margin:8px 0;border:2px solid ${n.w?'#4ac08a':'#c89a4a'}"><h3 style="font-size:17px">${n.w?'📜 내정 근무 중 — 전투 멈춤':'⚔ 전선에서 싸우는 중 — 내정 생산 멈춤'}</h3><p class="mstat">근무하는 동안에만 고른 관청이 생산하고, 류성룡 <b>경험치가 저절로</b> 쌓여요(Lv.${R.lv} · 시간당 경험치 ${fmt(Math.round(njXpH()))} · 다음 레벨까지 약 ${njEta()}). 레벨이 충분히 오르면 <b>낙향</b>해서 복직 포인트를 받으세요. 지금 낙향하면 <b>+${fmt(Math.floor(R.lv**RPE*RPw.rpm))}</b> (오늘 ${fqL('r')}/${BAL.fqN}번 남음).</p><div class="row" style="gap:8px"><button class="btn ${n.w?'':'pri'}" data-r="njW">${n.w?'전선 복귀 (전투 재개)':'내정 근무 시작 (전투 멈춤)'}</button><button class="btn" data-r="nak" ${fqL('r')<=0?'disabled':''}>낙향 (+${fmt(Math.floor(R.lv**RPE*RPw.rpm))})</button></div></div>
   <div class="row" style="gap:8px;margin:8px 0 12px;align-items:center"><button class="btn pri" data-r="njH" ${tot>0?'':'disabled'}>창고 수확${tot>0?'':' (비어 있음)'}</button><small>보유 복직 포인트 <b>${fmt(R.rp)}</b></small></div><div class="grid">`+
   NJK.map(k=>{const on=n.a===k,l=n.l[k]||0,st=n.s[k]||0,cap=njCapA(k),c=njCost(k),full=l>=BAL.njMax;
     return `<div class="card" style="position:relative;${on?'border:2px solid #4ac08a;':''}"><h3 style="font-size:17px"><span style="display:inline-grid;place-items:center;width:26px;height:26px;margin-right:6px;background:#2a1a10;color:#ffd76a;border-radius:4px;font:900 16px serif">${NJN[k][2]}</span>${NJN[k][0]} <span class="chip">Lv.${l} / ${BAL.njMax}</span>${on?' <small style="color:#2a8a5a">· 운영 중</small>':''}</h3>
-      <p class="mstat">생산: <b>${NJN[k][1]}</b> · 시간당 <b>${pn(njRate(k))}</b>${full?'':` <small style="opacity:.7">(다음 레벨 ${pn(njRate(k)/(1+BAL.njLv*l)*(1+BAL.njLv*(l+1)))})</small>`}<br>창고 <b>${pn(Math.floor(st))}</b> / ${pn(cap)}${on&&st>=cap-1e-9?' <b style="color:#c0392b">· 가득 참</b>':''}</p>
+      <p class="mstat">생산: <b>${NJN[k][1]}</b> · 시간당 <b>${pn(njRate(k))}</b>${full?'':` <small style="opacity:.7">(다음 레벨 ${pn(njRate(k)/(1+BAL.njLv[NJK.indexOf(k)]*l)*(1+BAL.njLv[NJK.indexOf(k)]*(l+1)))})</small>`}<br>창고 <b>${pn(Math.floor(st))}</b> / ${pn(cap)}${on&&st>=cap-1e-9?' <b style="color:#c0392b">· 가득 참</b>':''}</p>
       <div style="height:8px;background:#e8dcc4;border:2px solid #2a1a10;margin:4px 0 8px"><div style="height:100%;width:${Math.min(100,st/Math.max(1e-9,cap)*100).toFixed(1)}%;background:${on?'#4ac08a':'#a89878'}"></div></div>
       <div class="row" style="gap:6px;flex-wrap:nowrap">${on?'<button class="btn" disabled style="flex:1">운영 중</button>':`<button class="btn" style="flex:1" data-r="njA" data-v="${k}">이 관청 운영</button>`}<button class="btn pri" style="flex:1" data-r="njL" data-v="${k}" ${full||R.rp<c?'disabled':''}>${full?'최대 레벨':'레벨 업 · '+fmt(c)}</button></div></div>`}).join('')+'</div>'}
 function rAct(a,v){const R=S.ry;
@@ -4326,7 +4333,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797088179;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797089406;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
