@@ -996,7 +996,7 @@ function slotFor(it){
 }
 const better=it=>{const k=slotFor(it);return!S.g[k]||power(calc({...S.g,[k]:it}))>power(P)*1.0001};
 function addInv(it){if(S.inv.length>=invCap())return false;S.inv.push(it);return true}
-function equip(it,auto){if(HB){if(!addInv(it))S.inv.push(it);toast('히데요시전 중에는 장비를 바꿀 수 없어요');return}const k=slotFor(it),c=S.g[k];if(k==='ship'||k==='weap')setTimeout(()=>typeof drawScene==='function'&&drawScene(),0);if(auto&&!S.ng.includes(k))S.ng.push(k);S.g[k]=it;recalc();if(c&&auto&&autoDis(c))dis(c);else if(c&&!addInv(c)){dis(c);note('가방이 가득 차 '+iname(c)+'을(를) 분해했어요')}S.hp=Math.min(S.hp,maxHp());dirty('gear','bag')}
+function equip(it,auto){if(HB){if(!addInv(it))S.inv.push(it);toast('히데요시전 중에는 장비를 바꿀 수 없어요');return}const k=slotFor(it),c=S.g[k];if(k==='ship'||k==='weap')setTimeout(()=>typeof drawScene==='function'&&drawScene(),0);if(auto&&!S.ng.includes(k))S.ng.push(k);S.g[k]=it;recalc();if(c&&auto&&autoDis(c))dis(c);else if(c&&!addInv(c)){if(Number.isInteger(c.u))S.inv.push(c);else{dis(c);note('가방이 가득 차 '+iname(c)+'을(를) 분해했어요')}}S.hp=Math.min(S.hp,maxHp());dirty('gear','bag')}
 const STONE=[1,5,25,125,625,3125],TCOST=100;
 const stones=c=>S.cm[c]||0;
 const ESS=[0,0,1,5,20,60];
@@ -1008,7 +1008,7 @@ function gain(it){
   if(it.sl===9&&!S.shp.includes(it.s*10+it.r)){S.shp.push(it.s*10+it.r);dirty('codex')}
   if(better(it)){const on=(S.aem??1023)>>it.sl&1;if(S.ae&&on){equip(it,1);return 'eq'}if(!S.ae&&addInv(it)){dirty('bag');return 'bag'}}
   if(autoDis(it)){dis(it);dirty('bag');return 'ad'}
-  if(addInv(it)){dirty('bag');return 'bag'}
+  if(addInv(it)||Number.isInteger(it.u)&&S.inv.push(it)){dirty('bag');return 'bag'}  // 충무 세트는 가방이 넘쳐도 가방으로(분해 안 함)
   dis(it);return 'dis';
 }
 const canCraft=ch=>stones(ch)>=TCOST;
@@ -3096,6 +3096,7 @@ let mwT=0,mwL=0;
 for(const [o,ev] of [[document,'visibilitychange'],[window,'pagehide'],[document,'freeze']])o.addEventListener(ev,()=>{if(ev!=='visibilitychange'||document.visibilityState!=='visible'){mwT=0;mwL=0}});  // 미리내: 밤(22~6시) 연속으로 화면을 켜 둔 시간(ms). 화면이 꺼지면 처음부터
 setInterval(()=>{if(!S.ach)S.ach=[];if(document.visibilityState==='visible'&&new Date().getHours()===3)ST().n3=1;{const nw=Date.now(),hr=new Date().getHours();if(document.visibilityState==='visible'&&(hr>=22||hr<6)){if(mwL&&nw-mwL<6e3)mwT+=nw-mwL;else mwT=0}else mwT=0;mwL=nw;if(mwT>=18e5)ST().mw=1}let ch=0;ACH.forEach((a,k)=>{const i=NTC+k;if(!S.ach.includes(i)&&tOpen(i)){S.ach.push(i);if(!S.nt.includes(i))S.nt.push(i);ch=1;toast3('업적 칭호 획득',a[0]+' · '+MBT(a[1]),{g:'業'})}});if(ch){recalc();dirty('stat');updDots();save()}ghCheck();acqCheck()},3000);
 // 가방 보기: 비교 창·장비 칸 밖을 누르면 비교 창 닫기
+document.addEventListener('click',e=>{if(who!=='r'||tab!=='r_bag'||rBm!=='view'||rBsel<0)return;const t=e.target;if(!t.isConnected)return;if(t.closest&&(t.closest('.cmp')||t.closest('[data-rinv]')||t.closest('.enh')||t.closest('.modal')))return;rBsel=-1;rRender()});
 document.addEventListener('click',e=>{if(tab!=='bag'||mode!=='view'||bsel<0||who==='r')return;const t=e.target;if(!t.isConnected)return;if(t.closest&&(t.closest('.cmp')||t.closest('[data-inv]')||t.closest('.modal')))return;bsel=-1;render()});
 $('inm').addEventListener('click',e=>{if(e.target.id==='inm'||e.target.id==='inX'){$('inm').classList.remove('show');return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;if(d.inc){inC=d.inc}else if(d.inrep){S.rc=d.inrep;save();rankSig='';toast('랭킹 대표: '+(d.inrep==='r'?'류성룡':'이순신'))}else if(d.intt!==undefined){const i=+d.intt;S.tt=S.tt===i?-1:i;drawScene();dirty('stat');dirty('gear');save()}else if(d.shop){$('inm').classList.remove('show');shopOpen();return}else shopClick(t);$('inB').innerHTML=infoB()});
 $('shm').addEventListener('click',e=>{if(e.target.id==='shm'||e.target.id==='shX'){$('shm').classList.remove('show');return}const t=e.target.closest('button');if(t)shopClick(t)});
@@ -3361,6 +3362,12 @@ const netErr=e=>!e||e.code==='timeout'||e.code==='unknown'||e.code===''||/fetch|
 const tryW=async f=>{try{return await withTO(f())}catch(e){if(netErr(e)){await new Promise(r=>setTimeout(r,2000+Math.random()*2000));return await withTO(f(),20000)}throw e}};
 let NEWV=0;async function verChk(){if(HB||S.dg||S.ex)return;  // 히데요시·던전·원정 중엔 새로고침하지 않음(도전 횟수·입장권이 날아가지 않게) — 끝난 뒤 다음 확인 때
   if(!GV||NEWV||!/^https?:/.test(location.protocol))return;try{const r=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const GV=(\d+);/);if(m&&+m[1]>GV){NEWV=1;try{localStorage.setItem(KEY,encode())}catch(_){}toast('새 버전이 나왔어요. 새로고침할게요');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]),1500)}}catch(_){}}
+// 운영자 선물(2026-12-12 사용자): 운영자가 SQL Editor로 gifts 테이블에 넣은 선물을, 행을 지우면서 받음(지워진 행만 지급 → 두 기기가 동시에 받아도 한 번). supabase/gifts.sql
+const GIFTF={unq:g=>{const c=g.c|0;if(c<0||c>=UNQ.length)return null;const it=mkUnique(c);S.inv.push(it);return iname(it)}};  // 충무 세트: 가방이 차도 들어감
+async function giftPull(){if(!DB||!UID||!cloudOK||passive)return;let rows;try{rows=await withTO(sbq(DB.from('gifts').delete().eq('uid',UID).select('g,msg')))}catch(_){return}if(!rows||!rows.length)return;
+  const got=[];for(const r of rows){const g=r.g||{},f=GIFTF[g.t];const n=f&&f(g);if(n)got.push(n)}if(!got.length)return;const m=rows.map(r=>r.msg).filter(Boolean)[0];
+  dirty('bag');hud();render();save();cloudSig='';cloudSave().catch(()=>{});toast3('선물 도착',got.join(', ')+' — 가방을 확인하세요'+(m?' · '+m:''),{g:'禮'})}
+setInterval(giftPull,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)giftPull()});
 setInterval(verChk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verChk()});
 async function cloudSave(){
   if(!cloudOK||cloudRO||passive||NEWV)return;if(cloudBusy){cloudAgain=true;return}
@@ -3436,7 +3443,7 @@ async function cloudInit(){
   if(!S.nick){try{const q=await withTO(sbq(DB.from('rank').select('nick').eq('uid',UID).maybeSingle()));if(q&&NICK.test(String(q.nick||'')))S.nick=q.nick}catch(_){}}
   S.uid=UID;cloudSig='';cloudMsg='서버에 연결됐어요. 자동으로 저장돼요.';cnote();
   if(sd.h&&Date.now()-(+sd.t||0)<75000){goPassive();return}
-  await cloudSave();
+  await cloudSave();giftPull();
   
 }
 setInterval(cloudSave,20000);
@@ -3894,14 +3901,22 @@ let rHid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)
 function rSim(sec){const R=S.ry;if(!R||!R.on||R.go===0)return null;const L0=rL;rL=false;const s0={lv:R.lv,k:R.kills,d:R.dth,mx:R.mx,rp:R.rp,clr:R.clr};const dt=.5,n=Math.floor(Math.min(sec,offCap())/dt);for(let i=0;i<n;i++)rStep(dt);rL=L0;rRestart();return{...s0,lv2:R.lv,k2:R.kills,d2:R.dth,mx2:R.mx,rp2:R.rp,clr2:R.clr}}
 function rAwayHTML(sec){const r=rSim(sec);if(!r)return'';const L2=[`<b style="color:#2a8a5a">류성룡</b> 처치 ${fmt(r.k2-r.k)}마리 · 장 클리어 ${fmt(r.clr2-r.clr)}회`,r.mx2>r.mx?`새로 열린 장: ${r.mx2+1}장 ${RCH[r.mx2].n}`:'',r.d2>r.d?`쓰러짐 ${r.d2-r.d}회 · 복직 포인트 +${fmt(r.rp2-r.rp)} · 현재 Lv.${S.ry.lv}`:`Lv.${r.lv} → ${S.ry.lv}`].filter(Boolean);return L2.map(x=>`<li>${x}</li>`).join('')}
 let rSel='hol',rBsel=-1;
+// 류성룡 가방 위 강화석·분해석 접는 표(이순신 resBox처럼, 2026-12-12 사용자)
+let rEsOpen=0;
+function rResBox(){const R=S.ry,rows=RCH.map((_,c)=>[c,R.es[c]||0,R.st[c]||0]).filter(([c,e,t])=>rOwn(c)||e>0||t>0),cv=rows.filter(([c,e])=>c<8&&e>=ESC).length,top=rows.filter(([,e,t])=>e||t).pop();
+  const B='class="btn" style="font-size:12px;padding:3px 8px;min-height:0"';
+  return `<details class="esd rEsd"${rEsOpen?' open':''}><summary><span class="gem"></span><span class="esT"><b>강화석 · 분해석</b><small>${top?`${top[0]+1}장 강화석 ${fmt(top[1])}${top[2]?' · 분해석 '+fmt(top[2]):''}`:'아직 없음'}</small></span>${cv?`<span class="esN">변환 가능 ${cv}</span>`:''}</summary>`+
+  (rows.length?`<table class="est"><thead><tr><th rowspan="2">장</th><th colspan="2" class="eg">강화석 <small>${ESC}개→다음 장 1</small></th><th class="eg">분해석</th></tr><tr><th>보유</th><th>변환</th><th>보유</th></tr></thead><tbody>${rows.map(([c,e,t])=>`<tr><td>${c+1}장</td><td><b>${fmt(e)}</b></td><td class="cvC">${c<8&&e>=ESC?`<button ${B} data-r="cv1" data-v="${c}">1</button><button ${B} data-r="cva" data-v="${c}">전부 ${fmt(Math.floor(e/ESC))}</button>`:'<span style="color:var(--mute)">-</span>'}</td><td><b>${fmt(t)}</b></td></tr>`).join('')}</tbody></table><p class="sub" style="margin:4px 0 0"><b>강화석</b>: 류성룡이 몹을 잡으면 그 장 것이 떨어지고, 같은 장 장비에만 써요 · <b>분해석</b>: 장비를 분해하면 쌓이고 유물 각인에 써요. 최대 드롭 등급보다 높은 등급이 걸리면 장비 대신 그 등급의 분해석 꾸러미를 받아요.</p>`:'<p class="sub">몹을 잡으면 그 장 강화석이 떨어지고, 장비를 분해하면 분해석이 생겨요.</p>')+`</details>`}
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('rEsd'))rEsOpen=e.target.open?1:0},true);
 // 류성룡 가방: 이순신 cmpBox처럼 선택한 장비 · 착용 중 나란히 + 바꿔 끼면 전투력 %(2026-12-12 사용자)
 function rCmpBox(it){const R=S.ry,k=RGK[it.sl],cur=R.g[k],i=R.inv.indexOf(it),d=Math.round((rPow(rCalc({...R.g,[k]:it}))/rPow(RPw)-1)*1000)/10,cb=x=>`<div class="cb" style="--rc:${RC[x.r]}">${icon(RIC[x.sl],RC[x.r])}</div>`;
   return `<div class="cmp"><div class="cc"><small>선택한 장비</small>${cb(it)}${rItemInfo(it)}</div>
   <div class="cc"><small>착용 중 (${RSL[it.sl][0]})</small>${cur?cb(cur)+rItemInfo(cur):'<div class="cb">-</div><b>비어 있음</b>'}</div>
-  <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap;gap:6px;margin-left:auto"><button class="btn" style="white-space:nowrap" data-r="lk" data-v="${i}">${it.lk?'잠금 해제':'잠금'}</button><button class="btn" style="white-space:nowrap" data-r="dis" data-v="${i}" ${it.lk?'disabled':''}>분해 +${STONE[it.r]*(1+(it.e||0))}</button><button class="btn pri" style="white-space:nowrap" data-r="eq" data-v="${i}">장착</button></span></div></div>`}
+  <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap;gap:6px;margin-left:auto"><button class="btn" style="white-space:nowrap" data-r="lk" data-v="${i}">${it.lk?'잠금 해제':'잠금'}</button><button class="btn" style="white-space:nowrap" data-r="dis" data-v="${i}" ${it.lk?'disabled':''}>분해 +${STONE[it.r]*(1+(it.e||0))}</button><button class="btn pri" style="white-space:nowrap" data-r="eq" data-v="${i}">장착</button></span></div></div>${rEnhUI(it,i)}`}
 function rItemInfo(it){const[a,b]=rRng(it),f=es(it);return `<b style="color:${RC[it.r]}">${esc(rName(it))}</b> · ${RN[it.r]} ${RSL[it.sl][0]}<br>${RSL[it.sl][1]==='atk'?'공격':'체력'} +${fmt(ev(it))} <small style="color:var(--mute)">(범위 ${fmt(a)}~${fmt(b)}, 품질 ${rIq(it)}%)</small>${(it.x||[]).map(([k,v])=>`<br>${rSTN(k)} ${rFmtS(k,v*f)}`).join('')}${it.e?`<br><b style="color:#e08a00">강화 +${it.e}</b> (기본 +${it.e*10}%, 추가 +${it.e*5}%, 스킬 효과 +${it.e*5}%)`:''}${rskT(it)?`<div class="skl ${rskT(it)>1?'myth':''}"><b>${rskT(it)>1?'신화 ':''}스킬 · ${RSK[it.sl][0]}</b> ${RSK[it.sl][4](rskT(it))}</div>`:''}`}
 const rTile=(it,sel,attr,hm)=>{const q=rIq(it);return `<button class="ib ${it.r>=3?'lg':''}" ${attr} style="--rc:${RC[it.r]};${sel?'outline:3px solid #4ac08a;outline-offset:2px':''}" title="${RN[it.r]} · ${fmt(ev(it))} · 품질 ${q}%">${q>=90?'<i class="qs g">★</i>':q>=70?'<i class="qs">★</i>':''}${icon(RIC[it.sl],RC[it.r])}<span>${it.e?`<b class="enT ${enC(it.e)}">+${it.e}</b>`:''}${fmt(ev(it))}</span>${rBetter(it)?'<i class="up">▲</i>':''}${it.lk?'<i class="lk"></i>':hm?'<i class="hm"></i>':''}${Number.isInteger(it.c)?`<i class="chT">${it.c+1}장</i>`:''}</button>`};  // 이순신 가방 칸과 같은 모양(품질 별·강화 배지·수치·▲·장 표시, 2026-12-11)
-let rBm='view',rDisArm=null,rBulk=0,rDisArm2=0;  // 류성룡 가방: 보기 / 분해(탭하면 바로 분해)
+let rBm='view',rDisArm=null,rBulk=0,rDisArm2=0,rBch=-1,rBfil=-1;
+const rDisMsg=it=>{const e=it.e||0;return ` · 분해석 +${fmt(Math.round(STONE[it.r]*(1+e)*RPw.stm))}`+(e?` · 강화석 ${fmt(Math.floor(.8*EB[it.r]*e*(e+1)/2))}개 반환`:'')};  // 류성룡 가방: 보기 / 분해(탭하면 바로 분해)
 function rRender(){const R=S.ry,PN=$('pane');let h='';
   if(tab==='r_stage'){const tg=rTarget();
     h=`<h2>전선</h2><p class="sub">장마다 <b>웨이브 10개(3마리씩) + 보스</b>를 약 1분 안에 돌파해요. 보스를 쓰러뜨리면 다음 장이 열려요. <b>쓰러지면 레벨 1로 돌아가 쓰러진 장의 2장 앞부터</b> 다시 진격하고, 그 뒤의 장은 다시 잠겨요. 유물은 그대로예요.</p>
@@ -3920,16 +3935,17 @@ function rRender(){const R=S.ry,PN=$('pane');let h='';
       <div class="gtot">${[['공격력',fmt(Math.round(RPw.a)),''],['최대 체력',fmt(rMax()),''],['공격 속도',RPw.spd.toFixed(2)+'회/초',''],['치명타',Math.round(RPw.cri*100)+'%','피해 '+Math.round(RPw.cd*100)+'%'],['방어력',fmt(Math.round(RPw.arm||0)),'회복 '+fmt(Math.round(RPw.reg+rMax()*RPw.regp))+'/초'],['범위 피해',Math.round(RPw.aoe*100)+'%','뒤 2명에게']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}</b><small>${c}</small></div>`).join('')}</div>
       ${sk.length?`<div class="ginfo"><b>발동 중인 스킬</b>${sk.map(x=>`<div class="skl ${rskT(x)>1?'myth':''}"><b>${rskT(x)>1?'신화 ':''}${RSK[x.sl][0]}</b> ${RSK[x.sl][4](rskT(x))}</div>`).join('')}</div>`:''}
       <p class="sub" style="margin-top:10px">칸을 누르면 장비 정보가 나와요. 관직이 오를수록(뒤의 장일수록) 좋은 장비가 나오고, 장비는 <b>같은 장 강화석</b>으로만 강화할 수 있어요. 자동 장착은 가방 탭에서 정해요.</p>`;
-  }else if(tab==='r_bag'){const sel=R.inv[rBsel];const L2=R.inv.map((it,i)=>[it,i]).sort((a,b)=>b[0].c-a[0].c||b[0].r-a[0].r||a[0].sl-b[0].sl);
-    h=`<h2>가방 <small>${R.inv.length}/${RINV}</small></h2>
+  }else if(tab==='r_bag'){const sel=R.inv[rBsel];
+    h=`<h2>가방 ${R.inv.length} / ${RINV}</h2>${rResBox()}
     <div class="row" style="gap:8px;margin:8px 0;flex-wrap:wrap"><div class="seg"><button data-r="bm" data-v="view" aria-pressed="${rBm==='view'}">보기</button><button data-r="bm" data-v="dis" aria-pressed="${rBm==='dis'}">분해</button></div><span class="bulk"><select data-rcs="bulk" aria-label="일괄 분해 등급">${['일반','희귀 이하','영웅 이하','전설 이하'].map((n,r)=>`<option value="${r}" ${rBulk===r?'selected':''}>${n}</option>`).join('')}</select><button class="btn" data-r="disr" data-v="b">일괄 분해</button></span></div>
     <label class="chk" style="margin-bottom:8px"><input type="checkbox" data-rc="ae" style="flex:none" ${R.ae?'checked':''}><span>더 강한 장비 자동 장착</span></label>${R.ae?rSlChk('aem'):''}
+    <label class="chk" style="margin-bottom:8px"><input type="checkbox" data-rdc="1" style="flex:none" ${S.dc?'checked':''}><span>신화 이상 분해 시 한 번 더 확인</span></label>
     <label class="chk" style="margin-bottom:8px"><input type="checkbox" data-rc="ad" style="flex:none" ${R.ad?'checked':''}><span>자동 분해: <select data-rcs="adr" class="selx">${[1,2,3].map(r=>`<option value="${r}" ${(R.adr||1)===r?'selected':''}>${['','희귀 이하','영웅 이하','전설 이하'][r]}</option>`).join('')}</select><br><small style="color:var(--mute);font-size:13px">새 장비가 지금 장비보다 좋으면 장착하고, 아니면 바로 분해해요. 자동 교체로 빠진 장비도 이 등급 이하면 분해돼요. 이미 가방에 있는 장비, 강화한 장비, 잠긴 장비는 그대로 둬요.</small></span></label>${R.ad?rSlChk('adm'):''}
-    <p class="sub">${rBm==='dis'?'탭하면 바로 분해해서 분해석으로 바꿔요. 잠긴 장비(자물쇠 표시)는 분해되지 않아요.':'탭하면 지금 장착한 장비와 비교해서 보여 주고, 거기서 장착·잠금·분해할 수 있어요.'} <span style="color:#2e9b55">▲</span> 는 지금 장비보다 좋은 템이에요.</p>
-    ${sel&&rBm==='view'?rCmpBox(sel):''}
-    <div class="bag" style="margin:10px 0">${L2.map(([it,i])=>rTile(it,rBm==='view'&&i===rBsel,`data-r="bs" data-v="${i}"`,rBm==='dis')).join('')||'<p class="sub">비어 있어요</p>'}</div>
-    <h3>장별 분해석 · 강화석</h3><p class="sub"><b>강화석</b>은 몹을 잡으면 그 장 것이 떨어지고, 같은 장 장비에만 쓸 수 있어요. 앞 장 강화석 <b>${ESC}개</b>로 다음 장 강화석 <b>1개</b>를 만들 수 있어요. <b>분해석</b>은 장비를 분해하면 쌓이고 유물 각인에 써요. 최대 드롭 등급보다 높은 등급이 걸리면 장비 대신 그 등급의 분해석 꾸러미를 받아요.</p>
-    <div class="grid">${RCH.map((s,c)=>rOwn(c)?`<div class="card"><b>${c+1}장 ${s.n}</b><br>분해석 ${fmt(R.st[c]||0)} · 강화석 ${fmt(R.es[c]||0)}<div class="row" style="gap:6px;margin-top:6px">${c<8?`<button class="btn" data-r="cv1" data-v="${c}" ${(R.es[c]||0)>=ESC?'':'disabled'}>${c+2}장 강화석 1개 만들기</button><button class="btn" data-r="cva" data-v="${c}" ${(R.es[c]||0)>=ESC?'':'disabled'}>전부</button>`:''}</div></div>`:'').join('')}</div>`;
+    <p class="sub">${rBm==='dis'?`탭하면 바로 분해해서 그 장 분해석(유물 각인용)으로 바꿔요. 강화한 장비는 강화에 든 강화석의 80%를 돌려받아요. 잠긴 장비(자물쇠 표시)는 분해되지 않아요.`:'탭하면 지금 장착한 장비와 비교해서 보여 주고, 거기서 장착·강화·잠금·분해할 수 있어요.'} <span style="color:#2e9b55">▲</span> 는 지금 장비보다 좋은 템이에요.</p>`+
+    `<div class="seg bf" style="margin-bottom:6px;flex-wrap:wrap">${[[-1,'전체'],...RCH.map((_,c)=>[c,(c+1)+'장'])].filter(([c])=>c<0||rBch===c||R.inv.some(it=>it.c===c)).map(([c,n])=>`<button data-r="bc" data-v="${c}" aria-pressed="${rBch===c}">${n} ${c<0?R.inv.length:R.inv.filter(it=>it.c===c).length}</button>`).join('')}</div>`+
+    `<div class="seg bf" style="margin-bottom:10px;flex-wrap:wrap">${[[-1,'전체'],...RSL.map((x,i)=>[i,x[0]])].map(([i,n])=>{const I0=R.inv.filter(it=>rBch<0||it.c===rBch),c=i<0?I0.length:I0.filter(it=>it.sl===i).length;return `<button data-r="bf" data-v="${i}" aria-pressed="${rBfil===i}">${n} ${c}</button>`}).join('')}</div>`+
+    (sel&&rBm==='view'?rCmpBox(sel):'')+
+    (R.inv.length?RSL.map((x,sl)=>{if(rBfil>=0&&rBfil!==sl)return'';const L=R.inv.map((it,i)=>[it,i]).filter(([it])=>it.sl===sl&&(rBch<0||it.c===rBch)).sort((a,b)=>b[0].r-a[0].r||ev(b[0])-ev(a[0]));return L.length?`<h3 class="bh">${icon(RIC[sl],'#8b8f96')}${x[0]} <small>${L.length}</small></h3><div class="bag">${L.map(([it,i])=>rTile(it,rBm==='view'&&i===rBsel,`data-r="bs" data-v="${i}" data-rinv="${i}"`,rBm==='dis')).join('')}</div>`:''}).join(''):'<p class="sub">가방이 비어 있어요. 싸우다 보면 장비가 떨어져요.</p>');
   }else if(tab==='r_cx'){const re=rEqR(),all=RCH.every((_,c)=>rEng(c));
     h=`<h2>유물 도감</h2><p class="sub">장이 열리면 그 장의 유물을 받아요. <b>그 장 분해석</b>으로 강화하면(100% 성공) 효과가 커지고, <b>+10</b>이 되면 장착하지 않아도 켜지는 <b>각인</b>이 생기고 도감이 완성돼요. 유물은 하나만 장착할 수 있어요.${all?' <b style="color:#2a8a5a">· 징비록 완성: 모든 각인 효과 +50%</b>':''}</p><p class="mstat">히데요시 협공 해금: 모든 유물 +5 이상 <b style="color:${rCoopOK()?'#2a8a5a':'inherit'}">${rCoopN()}/9</b>${rCoopOK()?' ✓':''}</p>`+
     RCH.map((s2,c)=>{const own=rOwn(c),L2=rrl(c),done=L2>=10,cost=rlCost(c,L2),st=R.st[c]||0,got=R.got[c]||0,mr=RMAXR[c],co=c>=7;
@@ -3943,8 +3959,8 @@ function rRender(){const R=S.ry,PN=$('pane');let h='';
     <p class="mstat">보유 포인트 <b>${fmt(R.rp)}</b> · 지금 쓰러지면 <b>+${fmt(gp)}</b></p><button class="btn" data-r="nak" style="margin-bottom:12px" ${fqL('r')<=0?'disabled':''}>낙향 (강제 복직) · 오늘 ${fqL('r')}/${BAL.fqN}</button>
     ${[0,1,2].map(t=>`<h3 style="margin:14px 0 6px">${['기초','중급','상급'][t]}</h3><div class="grid">${RUP.filter(u=>u[7]===t).map(rUpCard).join('')}</div>`).join('')}`}
   PN.innerHTML=h;D[tab]=0}
-function rEnhUI(it){const R=S.ry,e=it.e||0;if(e>=10)return `<div class="enh"><b>강화 +10 (최대)</b></div>`;const c=(e+1)*EB[it.r],have=R.es[it.c]||0;
-  return `<div class="enh"><div><b>강화 +${e} → +${e+1}</b><br><small>성공 확률 ${Math.round(ERATE[e]*100)}% · ${it.c+1}장 강화석 ${c}개 (보유 ${fmt(have)}) · 실패하면 강화석만 사라져요</small></div><button class="btn pri" data-r="enh" ${have>=c?'':'disabled'}>강화</button></div>${have<c?`<p class="sub" style="margin:6px 0 0">${it.c+1}장 강화석이 모자라요. 류성룡이 ${it.c+1}장 몹을 잡으면 떨어져요.</p>`:''}`}
+function rEnhUI(it,bi){const R=S.ry,e=it.e||0;if(e>=10)return `<div class="enh"><b>강화 +10 (최대)</b></div>`;const c=(e+1)*EB[it.r],have=R.es[it.c]||0;
+  return `<div class="enh"><div><b>강화 +${e} → +${e+1}</b><br><small>성공 확률 ${Math.round(ERATE[e]*100)}% · ${it.c+1}장 강화석 ${c}개 (보유 ${fmt(have)}) · 실패하면 강화석만 사라져요</small></div><button class="btn pri" data-r="enh" ${bi!=null?`data-v="b${bi}"`:''} ${have>=c?'':'disabled'}>강화</button></div>${have<c?`<p class="sub" style="margin:6px 0 0">${it.c+1}장 강화석이 모자라요. 류성룡이 ${it.c+1}장 몹을 잡으면 떨어져요.</p>`:''}`}
 // ===== 류성룡 내정(2026-12-12 사용자) — 유물 9개 모두 각인(+10)하면 열림. 관청 하나를 골라 그 생산물만 쌓임(창고 njCap시간분, 자리를 비워도 쌓임). 레벨업은 복직 포인트 =====
 const NJK=['ys','ry','ms','gh'],NJN={ys:['이순신 둔전','이순신 9장 강화석','屯'],ry:['류성룡 둔전','류성룡 9장 강화석','田'],ms:['군기시','월광석','器'],gh:['비변사','공훈','備']},
   njN=()=>{const R=S.ry;if(!R.nj||typeof R.nj!=='object')R.nj={a:'ys',t:0,s:{},l:{}};return R.nj},
@@ -3976,13 +3992,14 @@ function rAct(a,v){const R=S.ry;
   else if(a==='gs')rSel=v;
   else if(a==='shop'){shopOpen();return}
   else if(a==='bm'){rBm=v==='dis'?'dis':'view';rBsel=-1}
-  else if(a==='bs'){if(rBm==='dis'){const it=R.inv[+v];if(!it)return;if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc&&!(rDisArm&&rDisArm.it===it&&Date.now()-rDisArm.t<3000)){rDisArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}rDisArm=null;R.inv.splice(+v,1);rDis(it);toast(rName(it)+' 분해')}else rBsel=rBsel===+v?-1:+v}
+  else if(a==='bs'){if(rBm==='dis'){const it=R.inv[+v];if(!it)return;if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc&&!(rDisArm&&rDisArm.it===it&&Date.now()-rDisArm.t<3000)){rDisArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}rDisArm=null;R.inv.splice(+v,1);toast(rName(it)+' 분해'+rDisMsg(it));rDis(it)}else{rBsel=rBsel===+v?-1:+v;if(rBsel>=0){save();hud();rRender();const c=document.querySelector('.cmp');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});return}}}
   else if(a==='eq'){if(HB&&HB.co){toast('협공 중에는 류성룡 장비를 바꿀 수 없어요');return}const it=R.inv[+v];if(it){const k=RGK[it.sl],old=R.g[k];R.inv.splice(+v,1);R.g[k]=it;if(old)R.inv.push(old);rRe();R.hp=Math.min(R.hp,rMax());rBsel=-1;if(who==='r')rDraw();toast('장착: '+rName(it))}}
   else if(a==='lk'||a==='glk'){const it=a==='lk'?R.inv[+v]:R.g[v];if(it){it.lk=!it.lk;if(!it.lk)delete it.lk;toast(it.lk?'잠갔어요. 분해되지 않아요':'잠금을 풀었어요')}}
-  else if(a==='dis'){const it=R.inv[+v];if(it){if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}R.inv.splice(+v,1);rDis(it);rBsel=-1}}
+  else if(a==='dis'){const it=R.inv[+v];if(it){if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc&&!(rDisArm&&rDisArm.it===it&&Date.now()-rDisArm.t<3000)){rDisArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}rDisArm=null;R.inv.splice(+v,1);toast(rName(it)+' 분해'+rDisMsg(it));rDis(it);rBsel=-1}}
+  else if(a==='bc'){rBch=+v;rBsel=-1}else if(a==='bf'){rBfil=+v;rBsel=-1}
   else if(a==='disr'){if(v==='b')v=rBulk;if(v>=2&&!rDisArm2){rDisArm2=1;setTimeout(()=>rDisArm2=0,3000);toast('한 번 더 누르면 분해해요');return}rDisArm2=0;const n0=R.inv.length;R.inv=R.inv.filter(it=>{if(it.r<=+v&&!it.lk){rDis(it);return false}return true});const kept=R.inv.filter(it=>it.r<=+v&&it.lk).length;rBsel=-1;toast((n0-R.inv.length)+'개 분해'+(kept?` · 잠긴 ${kept}개는 남김`:''))}
   else if(a==='cv1'||a==='cva'){const c=+v,n=a==='cva'?Math.floor((R.es[c]||0)/ESC):1;if(c>=0&&c<8&&n>0&&(R.es[c]||0)>=ESC*n){R.es[c]-=ESC*n;R.es[c+1]=(R.es[c+1]||0)+n;toast(`${c+1}장 강화석 ${ESC*n}개 → ${c+2}장 강화석 ${n}개`)}}
-  else if(a==='enh'){const it=R.g[rSel];if(!it||(it.e||0)>=10)return;const e=it.e||0,c=(e+1)*EB[it.r];if((R.es[it.c]||0)<c)return;R.es[it.c]-=c;if(Math.random()<ERATE[e]){const gt=enhRoll(it);rRe();SND.play('enh',1),toast2('강화 성공! '+rName(it)+gt)}else SND.play('enh',0),toast('강화 실패… 강화석만 사라졌어요')}
+  else if(a==='enh'){const it=v&&v[0]==='b'?R.inv[+v.slice(1)]:R.g[rSel];if(!it||(it.e||0)>=10)return;const e=it.e||0,c=(e+1)*EB[it.r];if((R.es[it.c]||0)<c)return;R.es[it.c]-=c;if(Math.random()<ERATE[e]){const gt=enhRoll(it);rRe();SND.play('enh',1),toast2('강화 성공! '+rName(it)+gt)}else SND.play('enh',0),toast('강화 실패… 강화석만 사라졌어요')}
   else if(a==='up5'){const u=RUP.find(x=>x[0]===v);if(u&&rUpOK(u)){const[m,c]=rUpN(v,5);if(m>0&&R.rp>=c){R.rp-=c;R.up[v]=rul(v)+m;rRe();toast(u[1]+' Lv.'+R.up[v])}}}
   else if(a==='up'){const u=RUP.find(x=>x[0]===v),c=rucost(v);if(u&&rUpOK(u)&&R.rp>=c&&rul(v)<u[3]){R.rp-=c;R.up[v]=rul(v)+1;rRe();toast(u[1]+' Lv.'+R.up[v])}}
   else if(a==='rlu'){const c=+v,L2=rrl(c),cost=rlCost(c,L2);if(rOwn(c)&&L2<10&&(R.st[c]||0)>=cost){R.st[c]-=cost;R.rl[c]=L2+1;rRe();toast(`${RRL[c][0]} +${L2+1}${L2+1>=10?' · 각인 완성!':''}`)}}
@@ -3991,7 +4008,7 @@ function rAct(a,v){const R=S.ry;
   save();hud();rRender()}
 setInterval(()=>{if(who==='r'&&tab==='r_nj'&&!document.hidden)rRender()},5000);
 $('pane').addEventListener('click',e=>{if(who!=='r')return;const t=e.target.closest('[data-r]');if(!t)return;rAct(t.dataset.r,t.dataset.v)});
-$('pane').addEventListener('change',e=>{if(who!=='r')return;const x=e.target;if(x.dataset&&x.dataset.rslm){const f=x.dataset.rslm,k=x.dataset.k;let m=S.ry[f]??31;if(k==='all')m=x.checked?31:0;else m=x.checked?m|1<<+k:m&~(1<<+k);S.ry[f]=m;save();rRender();return}if(x.dataset&&x.dataset.rcs==='bulk'){rBulk=+x.value;return}if(x.dataset&&x.dataset.rcs){S.ry[x.dataset.rcs]=+x.value;save();rRender();return}const t=x.closest('[data-rc]');if(!t)return;S.ry[t.dataset.rc]=t.checked;save();rRender()});
+$('pane').addEventListener('change',e=>{if(who!=='r')return;const x=e.target;if(x.dataset&&x.dataset.rslm){const f=x.dataset.rslm,k=x.dataset.k;let m=S.ry[f]??31;if(k==='all')m=x.checked?31:0;else m=x.checked?m|1<<+k:m&~(1<<+k);S.ry[f]=m;save();rRender();return}if(x.dataset&&x.dataset.rdc){S.dc=x.checked;save();return}if(x.dataset&&x.dataset.rcs==='bulk'){rBulk=+x.value;return}if(x.dataset&&x.dataset.rcs){S.ry[x.dataset.rcs]=+x.value;save();rRender();return}const t=x.closest('[data-rc]');if(!t)return;S.ry[t.dataset.rc]=t.checked;save();rRender()});
 $('whoT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.who==='r'&&!S.ry.on){const m=MON[BOSS[6]];toast('7장 보스 '+m.n+'를 '+BAL.stN+'번 연속 쓰러뜨리면 류성룡이 합류해요 (지금 '+stkN(m.id)+'/'+BAL.stN+')');return}rSwitch(b.dataset.who)});
 
 
@@ -4101,7 +4118,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797033275;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797033986;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
