@@ -3651,8 +3651,12 @@ async function wedAct(t){const a=t.dataset.wed,mk=wedMock(),my=wedMine();
     WED.ed=0;WED.draft='';toast('축사를 지웠어요');wedLoad(1)}}
 $('pane').addEventListener('click',e=>{const t=e.target.closest('[data-wed]');if(t)wedAct(t)});
 document.addEventListener('input',e=>{if(e.target.id!=='wedT')return;WED.draft=e.target.value;const n=$('wedN');if(n)n.textContent=WED.draft.length});
-if(wedOn()){$('tabs').insertAdjacentHTML('afterbegin','<button role="tab" data-t="wed" aria-selected="false" style="color:#d8284a;font-weight:700">♥ 축사</button>');try{wedImg().catch(()=>{})}catch(_){}}
 let who='y',rL=false,rPT=0,rSp=.5,rDead=0,RPw=null;const TABS_Y=$('tabs').innerHTML;
+// 축사 탭: 날짜가 바뀌면 새로고침 없이 생기고 사라짐(2026-12-13 사용자: 새로고침해야 생겼음)
+function wedTabSync(){try{if(who!=='y')return;const t=$('tabs'),w=t.querySelector('[data-t="wed"]'),on=wedOn();
+  if(on&&!w){t.insertAdjacentHTML('afterbegin','<button role="tab" data-t="wed" aria-selected="false" style="color:#d8284a;font-weight:700">♥ 축사</button>');try{wedImg().catch(()=>{})}catch(_){}}
+  else if(!on&&w){if(tab==='wed'){const b=t.querySelector('[data-t="stage"]');if(b)b.click()}w.remove()}}catch(_){}}
+wedTabSync();setInterval(wedTabSync,30000);
 const RCH=[{n:'한양 도성',bg:'castle'},{n:'개성 피난길',bg:'forest'},{n:'평양 행재소',bg:'mountain'},{n:'의주 몽진',bg:'mountain'},{n:'안주 명군 접반',bg:'coast'},{n:'평양성 탈환',bg:'castle'},{n:'벽제관',bg:'forest'},{n:'한양 수복',bg:'castle'},{n:'울산성 공방',bg:'beach'}];
 const RKN=['정자','수찬','좌랑','부제학','대사헌','판서','우의정','좌의정','영의정'],RMAXR=BAL.rRMAXR,RDP=BAL.rRDP;
 const RSL=[['모자','hp',20],['옷','hp',40],['신발','hp',15],['홀','atk',8],['허리띠','atk',4]],RGK=['hat','robe','shoe','hol','belt'],RIC=[0,1,5,10,4];
@@ -4086,7 +4090,7 @@ function rHud(){const R=S.ry,mh=rMax();rChip();const g=$('gspd');if(g)g.style.di
   const t=$('pname');if(t)t.textContent='류성룡 Lv.'+R.lv;rBars()}
 let rLkN=-1;function rUI(){const R=S.ry,w=$('whoT');if(w)w.hidden=false;if(w)for(const b of w.children){b.classList.toggle('on',b.dataset.who===who);if(b.dataset.who==='r'){const n=stkN(BOSS[6]),t=R.on?(R.go===0?'류성룡<small>✦ 출사 대기</small>':'류성룡'):`류성룡<small>🔒 7장 보스 연속 ${n}/${BAL.stN}</small>`;b.classList.toggle('lk',!R.on);if(b._t!==t){b._t=t;b.innerHTML=t}}}}
 function rSwitch(x){if(x===who||(x==='r'&&!S.ry.on))return;who=x;try{rCdUI();njLive()}catch(_){}$('deadv').classList.remove('show');if(x!=='r'&&$('dthm').dataset.w==='r'&&$('dthm').classList.contains('show')){$('dthm').classList.remove('show');rDead=Math.min(rDead,3)}
-  $('tabs').innerHTML=x==='r'?[['r_stage','전선'],['r_gear','장비'],['r_bag','가방 <span id="rBagN">0</span>'],['r_cx','유물 도감'],['r_nj','내정'],['r_rb','복직'],['rank','랭킹'],['save','저장']].map(([k,n],i)=>`<button role="tab" data-t="${k}" aria-selected="${i===0}">${n}</button>`).join(''):TABS_Y;
+  $('tabs').innerHTML=x==='r'?[['r_stage','전선'],['r_gear','장비'],['r_bag','가방 <span id="rBagN">0</span>'],['r_cx','유물 도감'],['r_nj','내정'],['r_rb','복직'],['rank','랭킹'],['save','저장']].map(([k,n],i)=>`<button role="tab" data-t="${k}" aria-selected="${i===0}">${n}</button>`).join(''):TABS_Y;if(x!=='r')wedTabSync();
   tab=x==='r'?'r_stage':'stage';document.body.classList.toggle('ryu',x==='r');rUI();
   rIntro(x==='r'&&S.ry.go===0);
   if(x==='r'){rDraw();if(rDead>0)$('deadv').classList.add('show')}else{const g=$('gspd');if(g)g.style.display='';drawScene()}
@@ -4153,7 +4157,7 @@ function rRender(){const R=S.ry,PN=$('pane');let h='';
     RCH.map((s2,c)=>{const own=rOwn(c),L2=rrl(c),done=L2>=10,cost=rlCost(c,L2),st=R.st[c]||0,got=R.got[c]||0,mr=RMAXR[c],co=c>=7;
       const grid=RSL.map((sl,i)=>`<div class="row" style="gap:4px;align-items:center;flex-wrap:nowrap"><small style="width:44px">${sl[0]}</small>${Array.from({length:mr+1},(_,r)=>{const g=got&(1<<(i*5+r)),nm=RKN[c]+'의 '+RPC[i](c);return g?`<span title="${esc(nm)}" style="flex:1;min-width:0;font-size:11px;padding:3px 4px;border-radius:6px;border:2px solid ${RC[r]};color:${RC[r]};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${RN[r]} ${esc(RPC[i](c))}</span>`:done?`<span style="flex:1;min-width:0;font-size:11px;padding:3px 4px;border-radius:6px;border:2px dashed #888;color:#888;filter:grayscale(1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${RN[r]} ${esc(RPC[i](c))}</span>`:`<span style="flex:1;font-size:11px;padding:3px 4px;border-radius:6px;border:2px dashed var(--line);color:var(--mute);text-align:center">???</span>`}).join('')}</div>`).join('');
       return `<div class="card" style="position:relative;margin-bottom:10px;${done?'border:2px solid #e0b040':''}${own?'':';opacity:.5'}">${ghBd(['r5'+c,'rA'+c])}<h3 style="font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">${rRelIc(c,44)}<span>${c+1}장 ${s2.n} · <span style="color:#2a8a5a">${RRL[c][0]}</span> ${own?`<b>+${L2}</b>`:'🔒'}${re===c?' <small style="color:#2a8a5a">· 장착 중</small>':''}${co?' <small>(협동)</small>':''}</span></h3>
-        ${own?`<p class="mstat" style="margin:4px 0">${RRL[c][1](L2)}${L2<10?` <small style="color:var(--mute)">→ +${L2+1}: ${RRL[c][1](L2+1)}</small>`:''}<br><b style="color:${done?'#b8862a':'var(--mute)'}">각인${done?'':' (+10에 해금)'}:</b> ${RRL[c][2]}</p>
+        ${own?`<p class="mstat" style="margin:4px 0"><b style="color:#2a8a5a">장착 효과:</b> ${RRL[c][1](L2)}${L2<10?` <small style="color:var(--mute)">→ +${L2+1}: ${RRL[c][1](L2+1)}</small>`:''}<br><b style="color:${done?'#b8862a':'var(--mute)'}">각인${done?'':' (+10에 해금)'}:</b> ${RRL[c][2]}</p>
         <div class="row" style="gap:6px;margin:6px 0 8px;flex-wrap:wrap">${L2<10?`<button class="btn pri" data-r="rlu" data-v="${c}" ${st>=cost?'':'disabled'}>강화 (분해석 ${fmt(cost)} · 보유 ${fmt(st)})</button>`:'<b style="color:#b8862a">각인 완성 ✓</b>'}${co?'':`<button class="btn" data-r="rle" data-v="${c}">${re===c?'장착 해제':'장착'}</button>`}</div>`:'<p class="sub" style="margin:4px 0 8px">이전 장 보스를 쓰러뜨리면 열려요</p>'}
         <details><summary class="sub">드롭 장비 ${[...Array((mr+1)*5).keys()].filter(b=>got&(1<<((b/(mr+1)|0)*5+b%(mr+1)))).length}/${(mr+1)*5}</summary><div style="display:grid;gap:4px;margin-top:6px">${grid}</div></details></div>`}).join('');
   }else if(tab==='r_nj'){h=njUI()}else if(tab==='r_rb'){const gp=Math.floor(R.lv**RPE*RPw.rpm);
@@ -4322,7 +4326,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797086950;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797087951;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
