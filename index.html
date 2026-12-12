@@ -1849,7 +1849,7 @@ const taishiV=(w=0)=>{const RB='#6e2238',RBD='#4a1426',RBL='#8e3450',SC='#5a5e6e
  o+=`<rect x="-3.5" y="-135" width="7" height="8" fill="${OL}"/><rect x="-2.5" y="-134" width="5" height="7" fill="${SV}"/><rect x="-2.5" y="-134" width="1.5" height="7" fill="${SVL}"/><rect x="-3.5" y="-130" width="7" height="2" fill="${SVD}"/><rect x="-1.5" y="-138" width="3" height="3" fill="${SVL}"/>`;
  return o};
 // 스킨(외형만). [id, 이름, 소개, 가격(공훈), 최상급]. SKF: [그림, 캐시 글자, 박스]
-const SKS=[['red','붉은 전포','붉은 갑주의 결의',200,0],['baek','백의종군','계급 없이 다시 싸운다',400,0],['tiger','착호갑사','호랑이를 잡는 부대',800,0],['mech','발자국 없는 범','강철 팔의 검객',1500,0],['taishi','태사자','활의 명수, 오나라 맹장',2000,0],['moon','통제사','달빛 아래 삼도수군통제사',2500,1],['santa','산타 이순신','메리 크리스마스!',0,0,1],['bride','신부 이순신','고츄부남 님, 결혼 축하해요!',0,0,1],['ham','함진아비 이순신','함 사세요~!',0,0,1]],
+const SKS=[['red','붉은 전포','붉은 갑주의 결의',200,0],['baek','백의종군','계급 없이 다시 싸운다',400,0],['tiger','착호갑사','호랑이를 잡는 부대',800,0],['mech','발자국 없는 범','강철 팔의 검객',1500,0],['taishi','태사자','활의 명수, 오나라 맹장',2000,0],['moon','통제사','달빛 아래 삼도수군통제사',2500,1],['santa','산타 이순신','메리 크리스마스!',0,0,1],['bride','신부 이순신','고츄부남 님, 결혼 축하해요!',0,0,1],['ham','함진아비 이순신','함 사세요~!',0,0,1],['dahi','흑룡 대장군','유다희 님께 바칩니다',0,0,1]],
  RSKS=[['jing','징비록','기록하는 재상',400,0],['chal','도체찰사','전쟁을 총지휘하다',800,0],['samyeong','사명대사','승병을 이끈 고승',1500,0],['zhuge','제갈량','백우선을 든 책사',2000,0],['jo','영의정 조복','백관의 으뜸',2500,1],['groom','신랑 류성룡','사모관대 차려입은 재상',0,0,1]],
  EVSK='santa',WEDD='2026-12-13', // WEDD: 결혼 축하 이벤트 날짜(아래 wedOn). EVSK: 진행 중인 이벤트 지급 스킨(아이디로 로그인한 플레이어에게 지급). 이벤트 끝나면 ''로 — 받은 사람은 계속 보유
   SKID=SKS.map(x=>x[0]),RSKID=RSKS.map(x=>x[0]),skNm=k=>(SKS.find(x=>x[0]===k)||RSKS.find(x=>x[0]===k)||[,'기본'])[1];
@@ -1918,7 +1918,52 @@ const hamV=(w=0)=>{const C='#ece4d0',CD='#cfc4aa',CL='#faf6ec',P='#d6ccb4',ST='#
  o+=`<path d="M-15,-84 L-16,-104 L15,-104 L14,-84 Q0,-80 -15,-84Z" fill="${SQ}"/><path d="M6,-104 L15,-104 L14,-84 Q10,-82 6,-82Z" fill="${SQD}"/><rect x="3" y="-100" width="7" height="6" fill="#fff"/><rect x="6" y="-99" width="4" height="4" fill="${K}"/><rect x="-8" y="-100" width="6" height="5" fill="#fff"/><rect x="-6" y="-99" width="3" height="3" fill="${K}"/><path d="M-2,-89 Q3,-86 8,-89" stroke="${SQS}" stroke-width="1.6" fill="none"/>${[[-12,-92],[-10,-88],[12,-96],[11,-90]].map(([x,y])=>`<rect x="${x}" y="${y}" width="2" height="2" fill="${SQS}"/>`).join('')}`;
  o+=`<path d="M-16,-104 L-6,-140 L0,-146 L6,-140 L15,-104Z" fill="${SQ}"/><path d="M2,-144 L6,-140 L15,-104 L6,-104Z" fill="${SQD}"/><path d="M-12,-132 L-26,-140 L-24,-128 L-11,-122Z" fill="${SQ}"/><path d="M11,-122 L24,-130 L23,-141 L9,-132Z" fill="${SQD}"/>${[[-6,-130],[2,-122],[-4,-114],[5,-136],[8,-112]].map(([x,y])=>`<rect x="${x}" y="${y}" width="2.4" height="2.4" fill="${SQS}"/>`).join('')}<path d="M-14,-106 L14,-106" stroke="${SQD}" stroke-width="2"/>`;
  return o};
-function heroSk(k,w,pre,o){const B1=[-56,-158,132,162],B2=[-60,-158,136,162],F={red:[redSkinV,'R',B1],baek:[baekV,'B',B1],tiger:[tigerV,'T',B1],taishi:[taishiV,'S',B2],mech:[mechV,'X',B2],moon:[skinV,'M',B1],santa:[santaV,'N',B1],bride:[brideV,'W',B1],ham:[hamV,'Q',B1]}[k];
+// 유다희 헌정 스킨 「흑룡 대장군」(2026-12-13 사용자: 메카 컨셉 폐기 → 다른 버전) — 검은 옻칠 갑주·금 용 장식·진홍 망토·붉은 불꽃 기운
+const dahiV=(w=0)=>{const K='#121014',KD='#060508',KL='#2a2630',KH='#3e3846',G='#e8b440',GD='#9a6a1a',GL='#ffe08a',R='#c81e2a',RD='#7a0c14',RL='#ff4a3a',F='#ff8a1e',FY='#ffd04a',SK='#e0a878',SKD='#b47e52';
+ let o='';
+ // 뒤 기운: 검붉은 불꽃
+ o+=`<path d="M-30,-20 C-60,-40 -50,-80 -72,-110 C-56,-96 -50,-104 -54,-132 C-40,-108 -30,-112 -34,-146 C-20,-120 -10,-118 -12,-150 C0,-124 6,-130 10,-150 C12,-120 22,-110 30,-90 L20,-10Z" fill="${RD}" opacity=".45"/>`;
+ o+=`<path d="M-22,-30 C-44,-50 -38,-80 -54,-104 C-40,-92 -36,-98 -38,-122 C-28,-102 -20,-104 -22,-130 C-12,-110 -4,-108 -4,-134 C4,-112 10,-108 16,-92 L12,-20Z" fill="${R}" opacity=".35"/>`;
+ // 망토: 뒤로 크게 휘날림(검정 겉 + 진홍 안감 + 금 단)
+ o+=`<path d="M-14,-90 C-34,-84 -52,-70 -64,-48 L-80,-30 L-68,-30 L-76,-14 L-62,-18 L-64,-2 L-50,-12 L-44,2 L-34,-10 L-16,-6 L-8,-84Z" fill="${RD}"/>`;
+ o+=`<path d="M-14,-90 C-30,-84 -44,-72 -54,-54 L-66,-36 L-58,-34 L-62,-20 L-50,-22 L-50,-8 L-40,-16 L-34,-4 L-26,-12 L-14,-8 L-8,-84Z" fill="${K}"/>`;
+ o+=`<path d="M-54,-54 L-66,-36 L-58,-34 L-62,-20 L-50,-22 L-50,-8 L-40,-16 L-34,-4 L-26,-12" stroke="${G}" stroke-width="2" fill="none"/>`;
+ o+=`<path d="M-20,-80 C-30,-70 -38,-56 -44,-40" stroke="${KH}" stroke-width="2" fill="none" opacity=".7"/><path d="M-14,-74 C-20,-60 -26,-44 -30,-24" stroke="${KL}" stroke-width="2" fill="none"/>`;
+ // 다리: 검은 정강이 + 금 무릎(용 발톱) + 쇠 장화
+ const leg=(x,d)=>`<rect x="${x}" y="-28" width="13" height="22" fill="${d?KD:K}"/><rect x="${x}" y="-28" width="3" height="22" fill="${d?K:KL}"/><path d="M${x-1},-30 L${x+14},-30 L${x+12},-23 L${x+6.5},-20 L${x+1},-23Z" fill="${d?GD:G}"/><path d="M${x+3},-28 L${x+6.5},-24 L${x+10},-28" stroke="${d?G:GL}" stroke-width="1" fill="none"/><path d="M${x-1},-8 L${x+15},-8 L${x+18},0 L${x-1},0Z" fill="${KD}"/><rect x="${x}" y="-8" width="15" height="2" fill="${d?GD:G}"/>`;
+ o+=leg(-16,1)+leg(2,0);
+ // 찰갑 치마: 검은 미늘 + 금 못 + 붉은 술
+ o+=`<path d="M-22,-50 L22,-50 L26,-24 L-26,-24Z" fill="${KD}"/>`;
+ o+=[-44,-38,-32].map((y,r)=>[...Array(8)].map((_,i)=>{const x=-22-r+i*(44+2*r)/8;return `<rect x="${x.toFixed(1)}" y="${y}" width="${((44+2*r)/8-1).toFixed(1)}" height="6" fill="${(i+r)%2?K:KL}"/><rect x="${(x+2).toFixed(1)}" y="${y+1}" width="1.5" height="1.5" fill="${G}"/>`}).join('')).join('');
+ o+=`<rect x="-26" y="-26" width="52" height="2.5" fill="${G}"/><path d="M-4,-24 L-2,-12 L2,-12 L4,-24Z" fill="${R}"/><path d="M-20,-24 L-19,-16 L-16,-16 L-16,-24Z" fill="${R}"/><path d="M16,-24 L16,-16 L19,-16 L20,-24Z" fill="${R}"/>`;
+ // 몸통: 검은 흉갑 + 금 용 문양 + 붉은 띠
+ o+=`<path d="M-18,-90 L18,-90 L21,-50 L-21,-50Z" fill="${K}"/><path d="M5,-90 L18,-90 L21,-50 L8,-50Z" fill="${KD}"/><path d="M-18,-90 L-15,-90 L-18,-50 L-21,-50Z" fill="${KL}"/>`;
+ o+=`<path d="M-15,-88 L15,-88 L13,-82 L-13,-82Z" fill="${G}"/>`;
+ o+=`<circle cx="0" cy="-68" r="9" fill="${KD}"/><circle cx="0" cy="-68" r="9" fill="none" stroke="${G}" stroke-width="2"/><path d="M-5,-63 C-8,-70 -3,-75 2,-73 C6,-71 6,-66 2,-65 C-1,-64 -1,-68 1,-69" stroke="${GL}" stroke-width="1.8" fill="none"/><rect x="4" y="-74" width="2" height="2" fill="${RL}"/>`;
+ o+=`<rect x="-21" y="-54" width="42" height="5" fill="${R}"/><rect x="-21" y="-54" width="42" height="1.5" fill="${RL}"/><path d="M8,-50 L6,-36 L10,-36 L12,-50Z" fill="${RD}"/>`;
+ // 뒤 어깨(화면 왼쪽): 큰 견갑 + 금 뿔
+ o+=`<path d="M-36,-96 L-12,-98 L-10,-76 L-38,-74Z" fill="${KD}"/><path d="M-36,-96 L-12,-98 L-12,-94 L-36,-92Z" fill="${GD}"/><path d="M-30,-97 L-40,-110 L-26,-99Z" fill="${GD}"/>`;
+ // 무기
+ o+=w===0?`<line x1="24" y1="-58" x2="70" y2="-118" stroke="${R}" stroke-width="9" opacity=".3"/><line x1="24" y1="-58" x2="70" y2="-118" stroke="${KD}" stroke-width="5"/><line x1="25" y1="-60" x2="69" y2="-117" stroke="${RL}" stroke-width="1.6"/><path d="M56,-100 C62,-112 58,-118 66,-126 C64,-116 70,-112 66,-104Z" fill="${F}" opacity=".85"/><path d="M44,-86 C48,-94 46,-98 50,-104 C50,-96 54,-94 50,-88Z" fill="${FY}" opacity=".8"/><line x1="12" y1="-42" x2="23" y2="-56" stroke="${RD}" stroke-width="5"/><path d="M15,-64 L31,-53 L29,-49 L13,-60Z" fill="${G}"/><circle cx="22" cy="-57" r="2" fill="${RL}"/>`:(WART[w]||WART[0]);
+ // 앞 어깨: 용머리 견갑(금 이빨·붉은 눈) — 얼굴을 가리지 않게 아래로
+ o+=`<g transform="translate(3 9)"><path d="M8,-96 L30,-94 L38,-84 L36,-72 L12,-72Z" fill="${K}"/><path d="M8,-96 L30,-94 L38,-84 L34,-84 L28,-90 L8,-91Z" fill="${G}"/><path d="M36,-72 L38,-84 L34,-84 L32,-72Z" fill="${KD}"/>${[18,23,28,33].map(x=>`<path d="M${x},-72 L${x+2},-68 L${x+4},-72Z" fill="${GL}"/>`).join('')}<rect x="27" y="-86" width="3" height="2.5" fill="${RL}"/><path d="M22,-95 L28,-106 L30,-94Z" fill="${GD}"/></g>`;
+ // 앞팔: 검은 팔 + 금 손목
+ o+=`<path d="M14,-72 L26,-70 L27,-60 L14,-60Z" fill="${KD}"/><rect x="14" y="-62" width="14" height="9" fill="${K}"/><rect x="14" y="-62" width="14" height="2.5" fill="${G}"/>`;
+ // 얼굴: 그늘진 얼굴 + 붉게 빛나는 눈 + 검은 수염
+ o+=`<rect x="-11" y="-104" width="22" height="16" fill="${SK}"/><rect x="5" y="-104" width="6" height="16" fill="${SKD}"/><rect x="-11" y="-104" width="22" height="6" fill="#000" opacity=".5"/>`;
+ o+=`<rect x="3" y="-100" width="6" height="2.5" fill="${RL}"/><rect x="5" y="-100" width="2" height="2.5" fill="#fff4d0"/><path d="M2,-99 L14,-100" stroke="${R}" stroke-width="3" opacity=".35"/>`;
+ o+=`<path d="M-7,-92 L12,-92 L11,-84 L3,-76 L-5,-84Z" fill="${KD}"/><path d="M-11,-96 L-7,-92 L-5,-84 L-9,-88Z" fill="${KD}"/>`;
+ // 투구: 검은 바탕 + 금 테 + 뒤로 휜 금 용뿔 + 붉은 상모
+ o+=`<path d="M-2,-118 C-18,-128 -38,-124 -56,-106 C-42,-112 -32,-110 -24,-106 C-38,-102 -48,-94 -56,-86 C-38,-96 -22,-102 -10,-108Z" fill="${R}"/><path d="M-6,-118 C-22,-124 -38,-118 -50,-108" stroke="${RL}" stroke-width="1.5" fill="none"/>`;
+ o+=`<path d="M-14,-102 Q-14,-122 0,-124 Q14,-122 14,-102Z" fill="${K}"/><path d="M4,-123 Q14,-120 14,-102 L7,-102Z" fill="${KD}"/><path d="M-10,-116 Q-4,-121 2,-121" stroke="${KH}" stroke-width="1.5" fill="none"/>`;
+ o+=`<path d="M-16,-104 L16,-104 L18,-100 L-16,-100Z" fill="${G}"/><path d="M-3,-104 L0,-112 L3,-104Z" fill="${G}"/><rect x="-1" y="-110" width="2" height="2" fill="${RL}"/>`;
+ o+=`<path d="M6,-118 C14,-130 8,-142 -6,-150 C2,-140 4,-132 -2,-124Z" fill="${G}"/><path d="M6,-118 C12,-128 8,-138 0,-145" stroke="${GL}" stroke-width="1" fill="none"/>`;
+ o+=`<path d="M-6,-120 C-6,-134 -18,-144 -32,-148 C-24,-140 -20,-132 -14,-122Z" fill="${GD}"/>`;
+ o+=`<path d="M-1,-124 L-2,-132 L2,-132 L1,-124Z" fill="${G}"/><path d="M0,-132 C-6,-140 -2,-146 0,-150 C2,-144 6,-140 0,-132Z" fill="${R}"/>`;
+ // 불씨
+ o+=[[-60,-120,F],[-44,-140,FY],[-70,-70,F],[30,-130,FY],[-24,-156,F],[46,-60,F],[-80,-50,FY]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="2.5" height="2.5" fill="${c}"/>`).join('');
+ return o};
+function heroSk(k,w,pre,o){const B1=[-56,-158,132,162],B2=[-60,-158,136,162],F={red:[redSkinV,'R',B1],baek:[baekV,'B',B1],tiger:[tigerV,'T',B1],taishi:[taishiV,'S',B2],mech:[mechV,'X',B2],moon:[skinV,'M',B1],santa:[santaV,'N',B1],bride:[brideV,'W',B1],ham:[hamV,'Q',B1],dahi:[dahiV,'D',[-84,-160,160,164]]}[k];
   if(!F)return pxImg((pre==='rk'?'rkH':'hero')+w,heroV(w),[-48,-146,124,150],o);return (k==='moon'?auraV()+groundGlowV('#f4e6b0'):'')+pxImg(pre+F[1]+w,F[0](w),F[2],o)}
 function shopUp(){dirty('gear');if(tab==='gear')render();if($('inm').classList.contains('show'))$('inB').innerHTML=infoB();if($('shm').classList.contains('show'))$('shB').innerHTML=shopB()}
 let pvSk=null,pvTm=0;
@@ -1954,7 +1999,7 @@ function shopB(){const o=pxW;pxW=1;try{return shopB0()}finally{pxW=o}}
 function shopB0(){const g=S.gh||0,card=(x,ry)=>{const[k,nm,ds,pr,top,ev]=x,own=(ry?S.rskins:S.skins).includes(k),on=(ry?S.rskin:S.skin)===k,a=ry?'r':'';
     const btn=on?`<button class="btn" disabled style="border-color:#c9a227;background:#c9a227;color:#2a1a10;opacity:1">착용 중</button>`:own?`<button class="btn" data-${a}skin="${k}">착용</button>`:ev?`<button class="btn" disabled style="opacity:.75;font-size:11px">로그인하면 지급</button>`:g>=pr?`<button class="btn pri" data-${a}buy="${k}">구매 · ${fmt(pr)}</button>`:`<button class="btn" disabled style="opacity:.75">${GHI(13)} ${fmt(pr)}</button>`;
     const pvb=!own&&(!ry||(S.ry&&S.ry.on))?`<button class="btn shpv" data-pv="${k}" data-pvr="${ry?1:0}">미리보기</button>`:'';
-    if(ev&&!own&&k!==EVSK&&!(wedOn()&&(k==='bride'||ry&&k==='groom')))return '';return `<div class="shc${top?' tp':''}${on?' on':''}">${ev?'<i class="shev">이벤트</i>':''}<svg viewBox="${ry?'-52 -162 128 166':'-62 -165 140 172'}" aria-hidden="true">${ry?rSkImg(k):heroSk(k,heroW(),'skin',{sprite:1,step:12})}</svg><b>${nm}</b>${btn}${pvb}</div>`};
+    if(ev&&!own&&k!==EVSK&&!(wedOn()&&(k==='bride'||ry&&k==='groom')))return '';return `<div class="shc${top?' tp':''}${on?' on':''}">${ev?'<i class="shev">'+(k==='dahi'?'헌정':'이벤트')+'</i>':''}<svg viewBox="${ry?'-52 -162 128 166':k==='dahi'?'-86 -165 164 172':'-62 -165 140 172'}" aria-hidden="true">${ry?rSkImg(k):heroSk(k,heroW(),'skin',{sprite:1,step:12})}</svg><b>${nm}</b>${btn}${pvb}</div>`};
   return `<div class="shop"><div style="text-align:center">보유 공훈 ${GHI(22)} <b style="color:#c9a227;font-size:18px">${fmt(g)}</b>${(()=>{let t=0;for(const x of Object.values(ghPend()))t+=x[1];return t?`<br><small style="color:#b8322a">받을 공훈 ${fmt(t)} — 얻은 곳(스테이지·도감·칭호/통계 탭 등)의 메달을 눌러요</small>`:''})()}</div><small style="opacity:.75">외형만 바뀌고 능력치는 같아요. 공훈은 첫 클리어·도감·칭호·업적에서 얻어요.</small>
     <div class="shsec"><b>이순신</b><button class="btn" data-skin="" ${!S.skin?'disabled':''}>기본 외형</button></div><div class="shg">${SKS.map(x=>card(x,0)).join('')}</div>
     <div class="shsec"><b>류성룡</b>${S.ry&&S.ry.on?`<button class="btn" data-rskin="" ${!S.rskin?'disabled':''}>기본 외형</button>`:''}</div>${S.ry&&S.ry.on?`<div class="shg">${RSKS.map(x=>card(x,1)).join('')}</div><small style="opacity:.7">스킨을 입으면 관직에 따른 관복 변화는 보이지 않아요.</small>`:'<div class="shlock">🔒 류성룡이 합류하면(8장) 열려요</div>'}</div>`}
@@ -3474,7 +3519,9 @@ let NEWV=0;async function verChk(){if(HB||S.dg||S.ex)return;  // 히데요시·�
 // 운영자 선물(2026-12-12 사용자): 운영자가 SQL Editor로 gifts 테이블에 넣은 선물을, 행을 지우면서 받음(지워진 행만 지급 → 두 기기가 동시에 받아도 한 번). supabase/gifts.sql
 const GIFTF={unq:g=>{const c=g.c|0;if(c<0||c>=UNQ.length)return null;const it=mkUnique(c);S.inv.push(it);return iname(it)},
   // 초보자 팩(2026-12-12 사용자, 운영자가 SQL로 지급): 1장 희귀 +2 풀세트 — 무기(검)·방어구 6·목걸이·반지 2. 더 좋으면 바로 착용, 아니면 가방(가득 차도 분해 안 함)
-  starter:g=>{const c=Math.max(0,Math.min(STG.length-1,g.c|0)),r=Math.max(0,Math.min(4,g.r??1)),n=Math.max(0,Math.min(10,g.e??2));for(const sl of [0,1,2,3,4,5,6,7,7,8]){const it=mkItem(c,sl,r,CMON(c)[0].id);if(sl===8)it.w=g.w|0;for(let k=0;k<n;k++)enhRoll(it);if(better(it)&&S.ae)equip(it,1);else S.inv.push(it)}recalc();dirty('gear','bag');return '초보자 팩('+(c+1)+'장 '+RN[r]+' +'+n+' 10부위)'}};  // 충무 세트: 가방이 차도 들어감
+  starter:g=>{const c=Math.max(0,Math.min(STG.length-1,g.c|0)),r=Math.max(0,Math.min(4,g.r??1)),n=Math.max(0,Math.min(10,g.e??2));for(const sl of [0,1,2,3,4,5,6,7,7,8]){const it=mkItem(c,sl,r,CMON(c)[0].id);if(sl===8)it.w=g.w|0;for(let k=0;k<n;k++)enhRoll(it);if(better(it)&&S.ae)equip(it,1);else S.inv.push(it)}recalc();dirty('gear','bag');return '초보자 팩('+(c+1)+'장 '+RN[r]+' +'+n+' 10부위)'},
+  // 스킨 선물(2026-12-13 사용자, 헌정 스킨 「흑룡 대장군」 등): {"t":"skin","k":"dahi"} — 이순신 스킨(SKS)만
+  skin:g=>{const k=String(g.k||'');if(!k||!SKS.some(x=>x[0]===k))return null;if(!S.skins.includes(k))S.skins.push(k);try{shopUp()}catch(_){}return '스킨 「'+skNm(k)+'」(상점에서 착용)'}};  // 충무 세트: 가방이 차도 들어감
 async function giftPull(){if(!DB||!UID||!cloudOK||passive)return;let rows;try{rows=await withTO(sbq(DB.from('gifts').delete().eq('uid',UID).select('g,msg')))}catch(_){return}if(!rows||!rows.length)return;
   const got=[];for(const r of rows){const g=r.g||{},f=GIFTF[g.t];const n=f&&f(g);if(n)got.push(n)}if(!got.length)return;const m=rows.map(r=>r.msg).filter(Boolean)[0];
   dirty('bag');hud();render();save();cloudSig='';cloudSave().catch(()=>{});toast3('선물 도착',got.join(', ')+' — 가방을 확인하세요'+(m?' · '+m:''),{g:'禮'})}
@@ -4333,7 +4380,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797090586;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797091078;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
