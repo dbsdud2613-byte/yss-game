@@ -302,7 +302,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 @keyframes hwY{0%{transform:translateY(0)}20%{transform:translateY(calc(var(--dy)*.2 - var(--h)*.64))}40%{transform:translateY(calc(var(--dy)*.4 - var(--h)*.96))}60%{transform:translateY(calc(var(--dy)*.6 - var(--h)*.96))}80%{transform:translateY(calc(var(--dy)*.8 - var(--h)*.64))}100%{transform:translateY(var(--dy))}}
 @keyframes hwA{from{transform:rotate(var(--a0))}to{transform:rotate(var(--a1))}}
 .rNjB{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;min-width:230px;padding:10px 16px 14px;text-align:center;background:rgba(20,30,20,.86);border:3px solid #4ac08a;border-radius:10px;color:#e8ffe8;font:700 12px/1.5 Galmuri11,"Noto Sans KR",sans-serif;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.35)}.rNjB b{display:block;font-size:17px;color:#9ef0b8}.rNjB small{display:block;opacity:.85}.rNjB span{display:block;margin-top:4px;font-size:13px;color:#fff}.rNjB i{display:block;height:6px;margin:4px 0;background:#203a28;border:1px solid #4ac08a}.rNjB s{display:block;height:100%;background:#9ef0b8}
-.rCd{position:absolute;left:8px;top:22%;z-index:4;min-width:84px;padding:4px 8px 8px;background:rgba(24,14,6,.78);border:2px solid #c89a4a;border-radius:6px;color:#ffe2a8;font:700 11px/1.35 Galmuri11,"Noto Sans KR",sans-serif;pointer-events:none}.rCd b{display:block;font-size:12px}.rCd span{color:#fff;font-size:13px}.rCd i{position:absolute;left:5px;right:5px;bottom:3px;height:4px;background:#3a2410;display:block}.rCd s{display:block;height:100%;background:#ffb03a}.rCd.rdy{border-color:#ffd76a;box-shadow:0 0 10px #ffb03a}@keyframes hwR{0%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.gutF{animation:gutP 1.6s ease-in-out infinite}@keyframes gutP{50%{stroke-opacity:.4}}@media (prefers-reduced-motion:reduce){.gutF{animation:none}}.rCd.rGd{top:calc(22% + 54px)}.rCd.rGd.solo{top:22%}.rCd{position:absolute;left:8px;top:22%;z-index:4;min-width:84px;padding:4px 8px 8px;background:rgba(24,14,6,.78);border:2px solid #c89a4a;border-radius:6px;color:#ffe2a8;font:700 11px/1.35 Galmuri11,"Noto Sans KR",sans-serif;pointer-events:none}.rCd b{display:block;font-size:12px}.rCd span{color:#fff;font-size:13px}.rCd i{position:absolute;left:5px;right:5px;bottom:3px;height:4px;background:#3a2410;display:block}.rCd s{display:block;height:100%;background:#ffb03a}.rCd.rdy{border-color:#ffd76a;box-shadow:0 0 10px #ffb03a}@keyframes hwR{0%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 .hwB{opacity:0;animation:hwB .35s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes hwB{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
 .hwB2{opacity:0;animation:hwB2 .5s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes hwB2{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
 .hwS{opacity:0;animation:hwS .55s ease-out both}@keyframes hwS{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}@keyframes rproj{to{transform:translate(var(--dx),var(--dy))}}.rspin{transform-box:fill-box;transform-origin:center;animation:rspin .24s linear forwards}@keyframes rspin{to{transform:rotate(360deg)}}.rring{animation:rring .45s ease-out .24s both;transform-box:fill-box;transform-origin:center}@keyframes rring{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}.rdrop{animation:rdrop .5s ease-out .24s both}@keyframes rdrop{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}.rchar{animation:rchar .55s ease-out .22s both;transform-box:fill-box;transform-origin:center}@keyframes rchar{0%{transform:scale(1.8);opacity:0}25%{transform:scale(1);opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}</style>
@@ -656,6 +656,7 @@ const BAL={
  rU_aoe:[.01,40,2e4,1.15,20],    // 중급(공속 Lv): 범위 피해 +
  rU_sl:[2,10,5e4,1.5,20],       // 중급(회복 Lv): 시작 레벨 +
  rU_gut:[.01,10,6e6,1.5,45],   // 상급(받는 피해 Lv): 불굴 체력(기본 14%) +
+ rGutCd:60,     // 불굴 재사용 시간(초, 게임 시간) — 2026-12-12 사용자: 장마다 1회 → 쿨타임(화면을 가렸다 오면 다시 차던 문제). 남은 시간은 S.ry.gt로 저장
  rU_co:[.03,50,6e6,1.1,45],    // 상급(보스 피해 Lv): 협공 중 두 장수 피해 +%
  rU_esg:[.02,50,6e6,1.1,9],    // 상급(시작 레벨 Lv): 강화석 획득 +%
  rU_rpg:[.02,50,6e6,1.1,45],   // 상급(회복·보호막 Lv): 복직 포인트 +%
@@ -875,7 +876,7 @@ const istat=it=>'+'+fmt(ev(it))+' '+({atk:'공격',hp:'체력',ship:'함포'}[SL
 function fmt(x){x=Math.floor(x);if(x<1e4)return x.toLocaleString('ko-KR');const u=['','만','억','조'],k=Math.min(3,Math.floor(Math.log10(x)/4)),v=x/10**(4*k);return(v<100?v.toFixed(1):Math.floor(v))+u[k]}
 
 /* ---------- state ---------- */
-const KEY='yss-idle-v1',INV=80,PNV='1.5';
+const KEY='yss-idle-v1',INV=80,PNV='1.6';
 const fresh=()=>({skins:[],skin:'',rskins:[],rskin:'',rc:'y',gh:0,cms:0,ms:0,gk:{},gf:'',hbest:0,ad:false,ae:true,dc:true,v:4,shp:[],pv:2,pn:PNV,rf:0,uq:[],ack:{},cm:{},es:{},ct:{},dg:null,ng:[],nc:[],nt:[],ep:Date.now(),tt:-1,uid:'',nick:'',rp:0,up:{},lv:1,xp:0,hp:100,st:0,g:{},inv:[],cx:{},ls:Date.now(),ret:true,dth:0,kills:0,best:1});
 let bulkR=0,bsel=-1,bfil=-1,bch=-1,gsel='weap',S=fresh(),L=true,tab='stage',mode='view',mob=null,spawnT=0,pT=0,deadT=0,sum=null;
 
@@ -3293,7 +3294,8 @@ function away(sec){
 }
 function refund(){if((S.pv||0)>=1)return 0;let t=0;for(const k in OLDUP){const[c0,g]=OLDUP[k];for(let i=0;i<(S.up[k]||0);i++)t+=Math.round(c0*g**i)}S.up={};S.rp=(S.rp||0)+t;S.pv=1;S.rf=t;return t}
 // 패치노트: 새 패치는 PNS 맨 앞에 [버전, 항목들]을 넣고 PNV를 올린다. 아직 못 본 버전만 보여 줌
-const PNS=[['1.5',[
+const PNS=[['1.6',[
+  '류성룡 <b>불굴</b>: 장마다 1번 → <b>60초마다</b> 다시 쓸 수 있어요(협공은 그대로 한 판에 1번). 쓸 수 있을 땐 류성룡 체력바에 <b>금빛 테두리</b>가 생기고, 왼쪽에 남은 시간이 보여요.']],['1.5',[
   '<b>난이도 곡선 완화</b>: 6장과 9장(9-1~9-4)이 덜 막히게 조정했어요. 끝까지 가는 시간이 줄고 장마다 고르게 조금씩 어려워져요. 류성룡 8·9장도 쉬워지고 강화석이 더 잘 나와요.',
   '<b>1-1 들개</b>가 약해져서 처음 시작이 빨라졌어요.',
   '류성룡 <b>화차</b> 신기전 한 발 피해가 공격력 ×5 → <b>×4</b>로 조금 줄었어요.']],['1.4',[
@@ -3664,7 +3666,7 @@ const RUP=[rUr('atk','공격력',l=>'+'+rUpc(l*rUE('atk'))+'%',0,0),rUr('hp','�
  rUr('heal','회복·보호막 효과',l=>'+'+rUpc(l*rUE('heal'))+'%','hp',1),
  rUr('aoe','범위 피해',l=>'+'+rUpc(l*rUE('aoe'))+'%p','spd',1),
  rUr('sl','시작 레벨',l=>'+'+l*rUE('sl'),'reg',1),
- rUr('gut','불굴',l=>'쓰러질 때 체력 '+rUpc(.14+l*rUE('gut'))+'%로 버팀 (장마다 1회)','def',2),
+ rUr('gut','불굴',l=>'쓰러질 때 체력 '+rUpc(.14+l*rUE('gut'))+'%로 버팀 (재사용 '+BAL.rGutCd+'초)','def',2),
  rUr('co','협공 피해',l=>'+'+rUpc(l*rUE('co'))+'%','boss',2),
  rUr('esg','강화석 획득',l=>'+'+rUpc(l*rUE('esg'))+'%','sl',2),
  rUr('rpg','복직 포인트 획득',l=>'+'+rUpc(l*rUE('rpg'))+'%','heal',2)];
@@ -3686,7 +3688,7 @@ function decRy(o){const f=rFresh();if(!o||typeof o!=='object')return f;const n=(
   const g={};RGK.forEach((k,i)=>{if(o.g&&okR(o.g[k])&&o.g[k].sl===i)g[k]=o.g[k]});
   const num=obj=>Object.fromEntries(Object.entries(obj||{}).filter(([k])=>+k>=0&&+k<9).map(([k,v])=>[k,Math.max(0,Math.floor(+v||0))]));
   const mx=n(o.mx,0,8);
-  return Object.assign(f,{on:o.on?1:0,go:o.go===0?0:1,lv:n(o.lv,1,1e6),xp:Math.max(0,+o.xp||0),hp:Math.max(0,+o.hp||0),ch:Math.min(mx,n(o.ch,0,8)),mx,top:Math.max(mx,n(o.top,0,8)),cb:n(o.cb,0,511),tg:Number.isInteger(o.tg)&&o.tg>=-1&&o.tg<9?o.tg:-1,w:n(o.w,0,10),wk:n(o.wk,0,2),g,inv:Array.isArray(o.inv)?o.inv.filter(okR).slice(0,80):[],st:num(o.st),es:num(o.es),rp:n(o.rp,0,1e15),dth:n(o.dth,0,1e9),kills:n(o.kills,0,1e15),best:n(o.best,1,1e6),got:num(o.got),ad:o.ad===true,ae:o.ae!==false,adr:[1,2,3].includes(o.adr)?o.adr:1,adm:o.adm==null?31:n(o.adm,0,31),aem:o.aem==null?31:n(o.aem,0,31),nj:decNj(o.nj),rl:num(o.rl),re:Number.isInteger(o.re)&&o.re>=-1&&o.re<9?o.re:-1,clr:n(o.clr,0,1e12),up:Object.fromEntries(RUP.map(([k,,,mx])=>[k,n(o.up&&o.up[k],0,mx)]))})}
+  return Object.assign(f,{on:o.on?1:0,go:o.go===0?0:1,gt:Math.min(BAL.rGutCd,Math.max(0,+o.gt||0)),lv:n(o.lv,1,1e6),xp:Math.max(0,+o.xp||0),hp:Math.max(0,+o.hp||0),ch:Math.min(mx,n(o.ch,0,8)),mx,top:Math.max(mx,n(o.top,0,8)),cb:n(o.cb,0,511),tg:Number.isInteger(o.tg)&&o.tg>=-1&&o.tg<9?o.tg:-1,w:n(o.w,0,10),wk:n(o.wk,0,2),g,inv:Array.isArray(o.inv)?o.inv.filter(okR).slice(0,80):[],st:num(o.st),es:num(o.es),rp:n(o.rp,0,1e15),dth:n(o.dth,0,1e9),kills:n(o.kills,0,1e15),best:n(o.best,1,1e6),got:num(o.got),ad:o.ad===true,ae:o.ae!==false,adr:[1,2,3].includes(o.adr)?o.adr:1,adm:o.adm==null?31:n(o.adm,0,31),aem:o.aem==null?31:n(o.aem,0,31),nj:decNj(o.nj),rl:num(o.rl),re:Number.isInteger(o.re)&&o.re>=-1&&o.re<9?o.re:-1,clr:n(o.clr,0,1e12),up:Object.fromEntries(RUP.map(([k,,,mx])=>[k,n(o.up&&o.up[k],0,mx)]))})}
 function rCalc(g){const R=S.ry;g=g||R.g;const p={a:(10+4*(R.lv-1))*RAM,h:(100+25*(R.lv-1))*1.6,spd:1,cri:0,cd:1.5,reg:0,arm:0,aoe:.15,regp:.01+rUE('reg')*rul('reg')};
   for(const k of RGK){const it=g[k];if(!it)continue;const V=ev(it),f=es(it);if(RSL[it.sl][1]==='atk')p.a+=V;else p.h+=V;
     for(const[s2,v0]of it.x||[]){const v=v0*f;if(s2==='atk')p.a+=v;else if(s2==='hp')p.h+=v;else if(s2==='spd')p.spd+=v;else if(s2==='cri')p.cri+=v/100;else if(s2==='cd')p.cd+=v/100;else if(s2==='reg')p.reg+=v;else if(s2==='arm')p.arm+=v;else if(s2==='aoe')p.aoe+=v/100}}
@@ -3775,10 +3777,12 @@ function rProc(it,tg,k){const t=rskT(it);if(!t)return;const sk=RSK[it.sl],P0=sk[
   else if(it.sl===3){tg.vul=[4,mag];if(rL)rSkFx('탄핵!','#ffb070')}
   else if(it.sl===4){tg.stn=mag;if(rL)rSkFx('호령!','#ffe27a')}}
 let rSkN=0,rSkT=0;function rSkFx(t,c){SND.play('rsk');const n=performance.now();if(n-rSkT>400)rSkN=0;rSkT=n;floatT(fxP.x,fxP.y-120-22*(rSkN++%3),t,c,'dmg')}
-const rVul=m=>(m.vul&&m.vul[0]>0?1+m.vul[1]:1)*(m.boss?RPw.bdm:1);let rGut=0;
-function rKO(){const R=S.ry,l=rul('gut');if(l>0&&!rGut){rGut=1;R.hp=Math.round(rMax()*(.14+rUE('gut')*l));if(rL){rSkFx('불굴!','#ffd36a');note('[류성룡] 불굴 발동')}return false}rDie();return true}
+const rVul=m=>(m.vul&&m.vul[0]>0?1+m.vul[1]:1)*(m.boss?RPw.bdm:1);
+const rGutOn=()=>rul('gut')>0&&!(S.ry.gt>0);  // 불굴 준비됨 → 류성룡 체력바 금빛 테두리(2026-12-12 사용자)
+function rKO(){const R=S.ry,l=rul('gut');if(l>0&&!(R.gt>0)){R.gt=BAL.rGutCd;if(rL)setTimeout(rBars);R.hp=Math.round(rMax()*(.14+rUE('gut')*l));if(rL){rSkFx('불굴!','#ffd36a');note('[류성룡] 불굴 발동')}return false}rDie();return true}
 function rHurt(d){const R=S.ry;d*=RPw.dtk;if(rSh>0){const a=Math.min(rSh,d);rSh-=a;d-=a}R.hp-=d;return d}
 let njT=0;function rStep(dt){const R=S.ry;if(!R||!R.on||R.go===0||(HB&&HB.co))return;
+  if(R.gt>0){R.gt=Math.max(0,R.gt-dt);if(R.gt<=0&&rL)rBars()}  // 불굴 재사용 시간(전투·장 넘어감·쓰러짐·근무 중 모두 흐름)
   if(njW()){if(rMobs.length){rMobs=[];if(rL)rDraw()}R.hp=rMax();njT+=dt;if(njT>=1){njT=0;njUpd();if(rL){rBars();njLive()}}return}  // 내정 근무 중: 전투 멈춤  // go 0: 합류했지만 아직 류성룡 탭을 열지 않음(시작 장면 전)
   if(rHold>0){rHold-=dt;if(rEqR()===4&&rHwQ<=0)rCkH=Math.min(BAL.hwCd,rCkH+dt);if(rHold<=0&&rL)rBars();return}  // 화차 재사용 시간은 장 넘어가는 동안에도 흐름(2026-12-12 사용자)
   if(rDead>0){rDead-=dt;if(rDead<=0){if($('dthm').dataset.w==='r')$('dthm').classList.remove('show');if(rL){$('deadv').classList.remove('show');rDraw()}}return}
@@ -3848,9 +3852,10 @@ function rHwFx(hs,k=0){  // 화차(2026-12-12 사용자: 픽셀아트·포물선
 function njLive(){let el=$('rNjB');const on=who==='r'&&njW()&&!(HB&&HB.co);if(!on){if(el)el.remove();return}if(!el){const sc=$('scene');if(!sc)return;el=document.createElement('div');el.id='rNjB';el.className='rNjB';sc.parentNode.appendChild(el)}
   const R=S.ry,n=njN(),need=rNeed(R.lv),tl=BAL.njLvS*(1+R.lv/BAL.njLvK);el.innerHTML=`<b>📜 내정 근무 중</b><small>전투 멈춤 · ${NJN[n.a][0]} 운영</small><span>Lv.${R.lv} · 다음 레벨까지 ${Math.max(0,Math.ceil((need-R.xp)/need*tl))}초</span><i><s style="width:${Math.min(100,R.xp/need*100).toFixed(1)}%"></s></i><small>지금 낙향하면 복직 포인트 +${fmt(Math.floor(R.lv**RPE*RPw.rpm))}</small>`}
 // 유물 재사용 시간 표시(2026-12-12 사용자: 재사용 시간이 있는 유물을 장착했을 때만 왼쪽에)
+function rGutUI(on){let g=$('rGd');const l=rul('gut');if(!on||l<=0){if(g)g.style.display='none';return}if(!g){const sc=$('scene');if(!sc)return;g=document.createElement('div');g.id='rGd';g.className='rCd rGd';sc.parentNode.appendChild(g)}g.style.display='';const left=S.ry.gt||0,t=left>0?Math.ceil(left)+'초':'준비',pc=Math.round(100*(1-left/BAL.rGutCd)),k=t+'|'+pc;if(g.dataset.k===k)return;g.dataset.k=k;g.classList.toggle('rdy',left<=0);g.innerHTML=`<b>불굴</b><span>${t}</span><i><s style="width:${pc}%"></s></i>`}
 function rCdUI(){if(rEqR()===4&&!PXC.hwcart2)pxP('hwcart2',hwCartSvg(),HWCB,{sprite:1,step:4,px:2});let el=$('rCd');if(!el){const sc=$('scene');if(!sc)return;el=document.createElement('div');el.id='rCd';el.className='rCd';sc.parentNode.appendChild(el)}
   const e=rEqR(),on=who==='r'&&S.ry&&S.ry.on&&!(HB&&HB.co)&&rDead<=0&&!njW(),cd=on?(e===0?[BAL.rRlFx[0][0],rCkS]:e===4?[BAL.hwCd,rHwQ>0?BAL.hwCd:rCkH]:e===2?[15,rDay%15]:null):null;
-  el.style.display=cd?'':'none';if(!cd)return;const left=Math.max(0,cd[0]-cd[1]),nm=RRL[e][0]+(e===2?(rDayOn()?' ☀ 낮':' ☾ 밤'):''),t=e===4&&rHwQ>0?'발사!':left.toFixed(1)+'초',pc=Math.round(100*Math.min(1,cd[1]/cd[0]));
+  el.style.display=cd?'':'none';rGutUI(on);{const g=$('rGd');if(g)g.classList.toggle('solo',!cd)}if(!cd)return;const left=Math.max(0,cd[0]-cd[1]),nm=RRL[e][0]+(e===2?(rDayOn()?' ☀ 낮':' ☾ 밤'):''),t=e===4&&rHwQ>0?'발사!':left.toFixed(1)+'초',pc=Math.round(100*Math.min(1,cd[1]/cd[0]));
   const k=nm+'|'+t+'|'+pc;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('rdy',left<1||(e===4&&rHwQ>0));el.innerHTML=`<b>${nm}</b><span>${t}</span><i><s style="width:${pc}%"></s></i>`}
 function rKill(m){const R=S.ry,k=rMobs.indexOf(m);if(rL)SND.play('kill',0);R.kills++;R.xp+=Math.round(m.xp*RXM*(1+rUE('xp')*rul('xp'))*RPw.xpm);let up=0;while(R.xp>=rNeed(R.lv)){R.xp-=rNeed(R.lv);R.lv++;up++;rRe();R.hp=Math.min(rMax(),R.hp+rMax()*.5)}
   if(up){R.best=Math.max(R.best,R.lv);D.r_rb=1;if(rL)SND.play('lv'),note('[류성룡] 레벨 업! Lv.'+R.lv)}
@@ -3858,11 +3863,11 @@ function rKill(m){const R=S.ry,k=rMobs.indexOf(m);if(rL)SND.play('kill',0);R.kil
   m.dead=1;m.hp=0;if(rL){clearTimeout(rMdT);rMdT=setTimeout(()=>{if(rL)rMobsDraw()},250)}D.r_stage=1}
 let rMdT=0;
 function rWaveDone(){const R=S.ry;rSp=.8;if(R.w>=10)rClear();else{R.w++;R.wk=0}if(rL)rBars();D.r_stage=1}
-function rClear(){const R=S.ry,c=R.ch;rGut=0;R.w=0;R.wk=0;R.clr++;R.cb=(R.cb|0)|1<<c;rSp=1.2;
+function rClear(){const R=S.ry,c=R.ch;R.w=0;R.wk=0;R.clr++;R.cb=(R.cb|0)|1<<c;rSp=1.2;
   if(c===R.mx&&R.mx<8){R.mx++;const nw=R.mx>(R.top||0);R.top=Math.max(R.top||0,R.mx);toast2(`[류성룡] ${R.mx+1}장 ${RCH[R.mx].n} ${nw?'해금':'다시 열림'}!`);note('[류성룡] '+(c+1)+'장 클리어')}
   else if(rL)note(`[류성룡] ${c+1}장 ${RCH[c].n} 클리어`);
   const tg=rTarget();if(R.ch<tg){R.ch++;rRedraw=1}D.r_stage=1;if(rL)rDraw()}
-function rDie(){rGut=0;rHwQ=0;const R=S.ry,gp=Math.floor(R.lv**RPE*RPw.rpm),dc=R.ch;rSh=0;rShT=0;R.rp+=gp;const lv0=R.lv;R.dth++;R.lv=1+rUE('sl')*rul('sl');R.xp=0;rRe();R.hp=rMax();R.ch=Math.max(0,dc-RDB);R.top=Math.max(R.top||0,R.mx);R.mx=R.ch;R.w=0;R.wk=0;rMobs=[];rSp=.3;rDead=3;D.r_rb=1;D.r_stage=1;
+function rDie(){rHwQ=0;const R=S.ry,gp=Math.floor(R.lv**RPE*RPw.rpm),dc=R.ch;rSh=0;rShT=0;R.rp+=gp;const lv0=R.lv;R.dth++;R.lv=1+rUE('sl')*rul('sl');R.xp=0;rRe();R.hp=rMax();R.ch=Math.max(0,dc-RDB);R.top=Math.max(R.top||0,R.mx);R.mx=R.ch;R.w=0;R.wk=0;rMobs=[];rSp=.3;rDead=3;D.r_rb=1;D.r_stage=1;
   if(rL){rDead=30;SND.play('die');note('[류성룡] 쓰러짐. 복직 포인트 +'+fmt(gp));
     const go=(t,n)=>`<button class="btn" data-dgo="${t}" style="min-height:30px;padding:2px 10px;font-size:13px">${n} →</button>`;
     $('dthT').textContent='류성룡이 쓰러졌습니다';$('dthOk').textContent='복직하기';$('dthm').dataset.w='r';
@@ -4056,13 +4061,13 @@ function rDraw(){PXU.clear();fitSc();const ofx=$('fx');const R=S.ry,c=R.ch,groun
    `<g transform="translate(530 ${ground})" id="rmobw"></g>`+
    `<g font-family="Galmuri11,Noto Sans KR" font-size="15" font-weight="700">
      <text id="pname" x="216" y="290" fill="#fff" paint-order="stroke" stroke="#000" stroke-width="3">류성룡 Lv.${R.lv}</text>
-     <rect x="212" y="296" width="158" height="16" fill="#1a1410"/><rect x="216" y="300" width="150" height="8" fill="#2a4a3a"/><rect id="rpbar" x="216" y="300" width="150" height="8" fill="#4ac08a"/><rect id="rshbar" x="216" y="296" width="0" height="4" fill="#8fd0ff"/>
+     <rect x="212" y="296" width="158" height="16" fill="#1a1410"/><rect id="rgutF" class="gutF" x="209.5" y="293.5" width="163" height="21" fill="none" stroke="#ffd36a" stroke-width="3" style="display:${rGutOn()?'':'none'}"/><rect x="216" y="300" width="150" height="8" fill="#2a4a3a"/><rect id="rpbar" x="216" y="300" width="150" height="8" fill="#4ac08a"/><rect id="rshbar" x="216" y="296" width="0" height="4" fill="#8fd0ff"/>
      <g id="rmui"><text id="rmname" x="584" y="290" text-anchor="end" fill="#fff" paint-order="stroke" stroke="#000" stroke-width="3"></text>
      <rect x="430" y="296" width="158" height="16" fill="#1a1410"/><rect x="434" y="300" width="150" height="8" fill="#5a4a2a"/><rect id="rmbar" x="434" y="300" width="150" height="8" fill="#d7a43b"/></g>
      <g transform="translate(0 ${Math.round(vbTop(36)+14)})"><rect x="270" y="-14" width="260" height="30" fill="#10241c" stroke="#6ad0a0" stroke-width="2"/><rect x="274" y="10" width="252" height="3" fill="#24443a"/><rect id="rprog" x="274" y="10" width="${Math.round(252*Math.min(1,prog))}" height="3" fill="#6ad0a0"/>
      <text id="rwl" x="400" y="4" text-anchor="middle" font-size="13" fill="#dff8ea">${c+1}장 ${RCH[c].n} · ${R.w>=10?'보스':'웨이브 '+(R.w+1)+'/10'}</text></g>
    </g><g id="fx"></g>`;if(ofx&&ofx.childNodes.length){const nf=$('fx');nf.replaceWith(ofx)}rMobsDraw();rBars()}
-function rBars(){rCdUI();const R=S.ry,p=$('rpbar'),b=$('rmbar');if(p)p.setAttribute('width',Math.max(0,Math.min(150,150*R.hp/rMax())));const m0=rAlive()[0];if(b&&m0)b.setAttribute('width',Math.max(0,Math.min(150,150*m0.hp/m0.max)));rMobs.forEach((m,k)=>{const e=$('rmb'+k);if(e&&!m.dead)e.setAttribute('width',Math.round(58*Math.max(0,m.hp/m.max)))});rMobs.forEach((m,k)=>{const e=$('rms'+k);if(!e||m.dead)return;const t=(m.stn>0?'기절 ':'')+(m.vul&&m.vul[0]>0?'약점 ':'')+(m.bl&&m.bl[0]>0?'혼란':'');if(e.textContent!==t){e.textContent=t;e.setAttribute('fill',m.stn>0?'#ffe27a':m.vul&&m.vul[0]>0?'#ffb070':'#d0a8ff')}});{const sb=$('rshbar');if(sb)sb.setAttribute('width',Math.round(150*Math.min(1,rSh/rMax())))}
+function rBars(){rCdUI();{const g=$('rgutF');if(g){const v=rGutOn()?'':'none';if(g.style.display!==v)g.style.display=v}}const R=S.ry,p=$('rpbar'),b=$('rmbar');if(p)p.setAttribute('width',Math.max(0,Math.min(150,150*R.hp/rMax())));const m0=rAlive()[0];if(b&&m0)b.setAttribute('width',Math.max(0,Math.min(150,150*m0.hp/m0.max)));rMobs.forEach((m,k)=>{const e=$('rmb'+k);if(e&&!m.dead)e.setAttribute('width',Math.round(58*Math.max(0,m.hp/m.max)))});rMobs.forEach((m,k)=>{const e=$('rms'+k);if(!e||m.dead)return;const t=(m.stn>0?'기절 ':'')+(m.vul&&m.vul[0]>0?'약점 ':'')+(m.bl&&m.bl[0]>0?'혼란':'');if(e.textContent!==t){e.textContent=t;e.setAttribute('fill',m.stn>0?'#ffe27a':m.vul&&m.vul[0]>0?'#ffb070':'#d0a8ff')}});{const sb=$('rshbar');if(sb)sb.setAttribute('width',Math.round(150*Math.min(1,rSh/rMax())))}
   const t=$('rwl');if(t){const s=rHold>0?`${R.ch+1}장 ${RCH[R.ch].n} · 전열 정비 중…`:`${R.ch+1}장 ${RCH[R.ch].n} · ${R.w>=10?'보스':'웨이브 '+(R.w+1)+'/10'}`;if(t.textContent!==s){t.textContent=s;const pg=$('rprog');if(pg)pg.setAttribute('width',Math.round(252*Math.min(1,R.w/10)))}}}
 function rChip(){let c=$('whoChip');const R=S.ry;if(!R||!R.on){if(c)c.style.display='none';return}
   if(!c){c=document.createElement('button');c.id='whoChip';c.type='button';c.onclick=()=>rSwitch(who==='r'?'y':'r');$('stageLabel').after(c)}
@@ -4086,7 +4091,7 @@ function rIntro(on){let o=$('rIntro');if(!on){if(o)o.remove();return}if(o)return
   o=document.createElement('div');o.id='rIntro';o.innerHTML=`<i class="rib t"></i><i class="rib b"></i><div class="ricap"><b></b><p></p><i class="seal" hidden>柳</i><small>눌러서 계속</small><button class="btn pri" hidden>출사!</button></div>`;$('fig').appendChild(o);let i=0;
   const show=()=>{const[w,t]=RIL[i],last=i===RIL.length-1;o.querySelector('b').textContent=w;o.querySelector('b').hidden=!w;o.querySelector('p').textContent=t;o.querySelector('p').classList.toggle('nar',!w);o.querySelector('.seal').hidden=!w;o.querySelector('b').textContent=w?'서애 류성룡의 서신':'';o.querySelector('small').hidden=last;o.querySelector('button').hidden=!last};show();
   o.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){const R=S.ry;R.go=1;rRestart();o.classList.add('out');setTimeout(()=>o.remove(),500);rUI();note('류성룡 출사');save();return}if(i<RIL.length-1){i++;show()}})}
-function rRestart(){const R=S.ry;if(!R||!R.on)return;rGut=0;R.w=0;R.wk=0;rMobs=[];rSp=.3;rHold=1.5;rDead=0;R.hp=rMax();if(who==='r'){$('deadv').classList.remove('show');rDraw()}}
+function rRestart(){const R=S.ry;if(!R||!R.on)return;R.w=0;R.wk=0;rMobs=[];rSp=.3;rHold=1.5;rDead=0;R.hp=rMax();if(who==='r'){$('deadv').classList.remove('show');rDraw()}}
 let rHid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)rHid=Date.now();else{if(rHid&&Date.now()-rHid>5000)rRestart();rHid=0}});
 function rSim(sec){const R=S.ry;if(!R||!R.on||R.go===0)return null;const L0=rL;rL=false;const s0={lv:R.lv,k:R.kills,d:R.dth,mx:R.mx,rp:R.rp,clr:R.clr};const dt=.5,n=Math.floor(Math.min(sec,offCap())/dt);for(let i=0;i<n;i++)rStep(dt);rL=L0;rRestart();return{...s0,lv2:R.lv,k2:R.kills,d2:R.dth,mx2:R.mx,rp2:R.rp,clr2:R.clr}}
 function rAwayHTML(sec){const r=rSim(sec);if(!r)return'';const L2=[`<b style="color:#2a8a5a">류성룡</b> 처치 ${fmt(r.k2-r.k)}마리 · 장 클리어 ${fmt(r.clr2-r.clr)}회`,r.mx2>r.mx?`새로 열린 장: ${r.mx2+1}장 ${RCH[r.mx2].n}`:'',r.d2>r.d?`쓰러짐 ${r.d2-r.d}회 · 복직 포인트 +${fmt(r.rp2-r.rp)} · 현재 Lv.${S.ry.lv}`:`Lv.${r.lv} → ${S.ry.lv}`].filter(Boolean);return L2.map(x=>`<li>${x}</li>`).join('')}
@@ -4291,7 +4296,7 @@ const dpV=()=>{let o=`<defs><radialGradient id="dpB" cx="42%" cy="40%" r="62%"><
 function coShield(x,y,k){return `<g class="coDpE"><defs><radialGradient id="coDpG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#cfeaff" stop-opacity="0"/><stop offset=".88" stop-color="#9fd8ff" stop-opacity=".05"/><stop offset="1" stop-color="#e6f6ff" stop-opacity=".22"/></radialGradient></defs><ellipse cx="262" cy="160" rx="140" ry="106" fill="url(#coDpG)" stroke="#dff2ff" stroke-width="1.5" stroke-opacity=".45"/><path d="M150,118 Q186,64 262,56" stroke="#fff" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/></g><g class="coDpE" transform="translate(${x} ${y}) scale(${(k*.82).toFixed(3)} ${k})">${pxImg('dungpae',dpV(),[-56,-74,112,148],{sprite:1,step:12})}</g>`}
 function coDraw(){const sv=$('scene');if(!sv||!HB||!HB.co)return;const x=coRX(),H=HB,yF=H.fr==='y'&&!H.yd||H.rd,TY=yF?[266,299]:[299,266];
   const slot=(y,id,nm,fg,bg)=>`<text id="${id}n" x="216" y="${y}" fill="#fff" paint-order="stroke" stroke="#000" stroke-width="3">${nm}</text><rect x="212" y="${y+5}" width="158" height="14" fill="#1a1410"/><rect x="216" y="${y+8}" width="150" height="8" fill="${bg}"/><rect id="${id}" x="216" y="${y+8}" width="150" height="8" fill="${fg}"/>`;
-  sv.insertAdjacentHTML('beforeend',`<g transform="translate(${x} 250)"${H.rd?' opacity=".35" style="filter:grayscale(1)"':''}><g class="pl" id="coRp">${rHero()}</g></g><g font-family="Galmuri11,Noto Sans KR" font-size="15" font-weight="700">${slot(TY[1],'coRbar','류성룡 Lv.'+S.ry.lv,'#4ac08a','#2a4a3a')}</g>`);
+  sv.insertAdjacentHTML('beforeend',`<g transform="translate(${x} 250)"${H.rd?' opacity=".35" style="filter:grayscale(1)"':''}><g class="pl" id="coRp">${rHero()}</g></g><g font-family="Galmuri11,Noto Sans KR" font-size="15" font-weight="700">${slot(TY[1],'coRbar','류성룡 Lv.'+S.ry.lv,'#4ac08a','#2a4a3a')}<rect id="coRgut" class="gutF" x="209.5" y="${TY[1]+2.5}" width="163" height="19" fill="none" stroke="#ffd36a" stroke-width="3" style="display:${rul('gut')>0&&!H.gut&&!H.rd?'':'none'}"/></g>`);
   coSmDraw(sv);
   sv.insertAdjacentHTML('beforeend',`<g id="coDpFx" style="display:${H.dpOn>0?'block':'none'}">${coShield(352,168,1.15)}</g>`);
   const pn=$('pname'),pb=$('pbar');if(pn&&pb){const y=TY[0];pn.setAttribute('y',y);const bg=pb.previousElementSibling,fr=bg&&bg.previousElementSibling;if(fr)fr.setAttribute('y',y+5);if(fr)fr.setAttribute('height',14);if(bg)bg.setAttribute('y',y+8);pb.setAttribute('y',y+8)}
@@ -4308,10 +4313,10 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   
   {const pn=$('pname'),r0=par.getBoundingClientRect();if(pn){const r=pn.getBoundingClientRect(),cb=$('coRbar'),r2=cb?cb.getBoundingClientRect():r;const cy=(r.top+r2.bottom)/2-r0.top;sw.style.left=Math.max(1,r.left-r0.left-34)+"px";sw.style.top=(cy-15)+"px"}}
   o.querySelector('#coJs').textContent=(f=>`징비록 이순신 +${Math.round(H.jk.y*coJp()*1000)/10}%${f==='y'?` (${H.jh.y%BAL.coJsN}/${BAL.coJsN})`:''} · 류성룡 +${Math.round(H.jk.r*coJp()*1000)/10}%${f==='r'?` (${H.jh.r%BAL.coJsN}/${BAL.coJsN})`:''}`)(coFront())+(H.sms.length?` · 소환 ${H.sms.length}`:'');
-  const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
+  const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797069090;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797073067;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
