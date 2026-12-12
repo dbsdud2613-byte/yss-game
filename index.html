@@ -3413,7 +3413,9 @@ const tryW=async f=>{try{return await withTO(f())}catch(e){if(netErr(e)){await n
 let NEWV=0;async function verChk(){if(HB||S.dg||S.ex)return;  // 히데요시·던전·원정 중엔 새로고침하지 않음(도전 횟수·입장권이 날아가지 않게) — 끝난 뒤 다음 확인 때
   if(!GV||NEWV||!/^https?:/.test(location.protocol))return;try{const r=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const GV=(\d+);/);if(m&&+m[1]>GV){NEWV=1;try{localStorage.setItem(KEY,encode())}catch(_){}toast('새 버전이 나왔어요. 새로고침할게요');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]),1500)}}catch(_){}}
 // 운영자 선물(2026-12-12 사용자): 운영자가 SQL Editor로 gifts 테이블에 넣은 선물을, 행을 지우면서 받음(지워진 행만 지급 → 두 기기가 동시에 받아도 한 번). supabase/gifts.sql
-const GIFTF={unq:g=>{const c=g.c|0;if(c<0||c>=UNQ.length)return null;const it=mkUnique(c);S.inv.push(it);return iname(it)}};  // 충무 세트: 가방이 차도 들어감
+const GIFTF={unq:g=>{const c=g.c|0;if(c<0||c>=UNQ.length)return null;const it=mkUnique(c);S.inv.push(it);return iname(it)},
+  // 초보자 팩(2026-12-12 사용자, 운영자가 SQL로 지급): 1장 희귀 +2 풀세트 — 무기(검)·방어구 6·목걸이·반지 2. 더 좋으면 바로 착용, 아니면 가방(가득 차도 분해 안 함)
+  starter:g=>{const c=Math.max(0,Math.min(STG.length-1,g.c|0)),r=Math.max(0,Math.min(4,g.r??1)),n=Math.max(0,Math.min(10,g.e??2));for(const sl of [0,1,2,3,4,5,6,7,7,8]){const it=mkItem(c,sl,r,CMON(c)[0].id);if(sl===8)it.w=g.w|0;for(let k=0;k<n;k++)enhRoll(it);if(better(it)&&S.ae)equip(it,1);else S.inv.push(it)}recalc();dirty('gear','bag');return '초보자 팩('+(c+1)+'장 '+RN[r]+' +'+n+' 10부위)'}};  // 충무 세트: 가방이 차도 들어감
 async function giftPull(){if(!DB||!UID||!cloudOK||passive)return;let rows;try{rows=await withTO(sbq(DB.from('gifts').delete().eq('uid',UID).select('g,msg')))}catch(_){return}if(!rows||!rows.length)return;
   const got=[];for(const r of rows){const g=r.g||{},f=GIFTF[g.t];const n=f&&f(g);if(n)got.push(n)}if(!got.length)return;const m=rows.map(r=>r.msg).filter(Boolean)[0];
   dirty('bag');hud();render();save();cloudSig='';cloudSave().catch(()=>{});toast3('선물 도착',got.join(', ')+' — 가방을 확인하세요'+(m?' · '+m:''),{g:'禮'})}
@@ -4178,7 +4180,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797041671;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797042140;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
