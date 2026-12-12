@@ -1257,12 +1257,12 @@ const ieGdMk=i=>{const b=EX[3],m={...b,hp:b.hp*BAL.ieGd[0],atk:b.atk*BAL.ieGd[1]
   ieO=()=>mob&&mob.ie?mob:pack.find(o=>o.ie),ieGA=()=>!!(pack.some(o=>o.gd&&o.hp>0)||(mob&&mob.gd&&mob.hp>0)),
   ieIdx=()=>{const g=pack.findIndex(o=>o.gd&&o.hp>0),j=pack.findIndex(o=>o.ie);return Math.max(0,g>=0?g:j>=0?j:0)},
   ieD=(o,d)=>{const e=o.ie;if(ieGA())return 0;if(e.hr>0)d*=1-BAL.ieHR;if(e.ph===2){d*=1-e.stk;e.stk=Math.min(BAL.ieStkMax,e.stk+BAL.ieStk)}return d},
-  iePh=()=>{const o=ieO();if(!o)return'';const e=o.ie;return e.ph===3?(e.hc>0?'대회복 준비!':e.hr>0?'대회복 · 받는 피해 -'+Math.round(BAL.ieHR*100)+'%':'회복'):e.ph===2?'인내 · 방어 '+Math.round(e.stk*100)+'%':ieGA()?'방패진 · 이에야스 무적 — 방패 호위부터':'홀로 버팀'};
+  iePh=()=>{const o=ieO();if(!o)return'';const e=o.ie;return e.ph===3?(e.hc>0?'대회복 준비!':e.hr>0?'대회복 · 받는 피해 -'+Math.round(BAL.ieHR*100)+'%':'회복'):e.ph===2?'인내 · 방어 '+Math.round(e.stk*100)+'%':ieGA()?'방패진':'홀로 버팀'};
 function ieGuard(o){const gs=Array.from({length:BAL.ieGdN},(_,i)=>ieGdMk(i)),rest=pack.filter(x=>x!==o&&x.hp>0);mob=gs[0];pack=[...gs.slice(1),o,...rest];pkW=1+pack.length;pkDead=[];mob.slot=0;pack.forEach((x,i)=>x.slot=i+1);{const L2=pkLay();pkS=[L2.x0,...L2.xs];pkBD=1}
   if(L){drawScene();mfx('방패진!','#9ab8f0');SND.play('boom')}}
 function ieVw(){let w=document.getElementById('ieVw');const o=S.ex&&ieO(),e=o&&o.ie,on=L&&e&&e.ph===3&&e.hc>0&&!(o.stun>0);
   if(!on){if(w)w.remove();return}
-  if(!w){w=document.createElement('div');w.id='ieVw';w.className='hbVw';w.innerHTML=`<div class="hbVv"></div><div class="hbVb"><small>이에야스가 기력을 모으는 중</small><b>⚠ 대회복 준비!</b><i></i><span>${mShip()?'🌙 월하 대포로 막으세요!':'월하 대포가 있으면 막을 수 있어요'}</span></div>`;$('scene').parentNode.appendChild(w)}
+  if(!w){w=document.createElement('div');w.id='ieVw';w.className='hbVw';w.innerHTML=`<div class="hbVv"></div><div class="hbVb"><small>이에야스가 기력을 모으는 중</small><b>⚠ 대회복 준비!</b><i></i></div>`;$('scene').parentNode.appendChild(w)}
   const c=String(Math.ceil(e.hc)),q=w.querySelector('i');if(q.textContent!==c){q.textContent=c;q.classList.remove('pop');void q.offsetWidth;q.classList.add('pop');SND.play('warn')}}
 // 대회복 저지 실패: 초록 빛기둥·+ 입자로 회복 + 강철빛 방패 테두리로 단단해짐(2026-12-12 사용자)
 function ieHealFx(v){const tx=Math.round(fxM.x),ty=Math.round(fxM.y-40);try{SND.play('lv',1)}catch(_){}
@@ -2734,7 +2734,7 @@ const HBPC=['#f0c040','#f08a2a','#e04a3a','#c03ad0','#8a1010'];
 // 일제사격 경고(사용자 2026-12-11: 더 강하게) — 2초 전부터 붉은 테두리 깜빡임 + 큰 경고 + 남은 초 + 경보음. 혼자·협공 같음
 function hbVw(){let o=document.getElementById('hbVw');const H=HB,rem=H?(H.vN||BAL.hbVolT)-H.vT:9,on=L&&H&&!(H.intro>0)&&rem>0&&rem<=2;
   if(!on){if(o)o.remove();return}
-  if(!o){o=document.createElement('div');o.id='hbVw';o.className='hbVw';o.innerHTML=`<div class="hbVv"></div><div class="hbVb"><small>히데요시 조총대 겨누는 중</small><b>⚠ 일제사격 준비!</b><i></i><span>${H.co?'🛡 등패로 막으세요!':'최대 체력만큼 큰 피해!'}</span></div>`;$('scene').parentNode.appendChild(o)}
+  if(!o){o=document.createElement('div');o.id='hbVw';o.className='hbVw';o.innerHTML=`<div class="hbVv"></div><div class="hbVb"><small>히데요시 조총대 겨누는 중</small><b>⚠ 일제사격 준비!</b><i></i></div>`;$('scene').parentNode.appendChild(o)}
   const c=String(Math.ceil(rem)),e=o.querySelector('i');if(e.textContent!==c){e.textContent=c;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');SND.play('warn')}}
 // 체력바 줄(사용자 2026-12-11: 페이즈와 따로 잘게 — 몇 초마다 한 줄씩 깨지게). 페이즈(패턴)는 hbPh 그대로, 줄 경계가 페이즈 경계와 맞음
 function hbSegs(){const T=BAL.hbPh,N=BAL.hbBarN,g=[];for(let p=0;p<4;p++){const a=T[p],b=T[p+1],k=N[p];for(let j=0;j<k;j++)g.push(p===0?[b*j/k,b*(j+1)/k,p]:[a*(b/a)**(j/k),a*(b/a)**((j+1)/k),p])}return g}
@@ -4178,7 +4178,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797040900;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797041671;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
