@@ -1259,7 +1259,7 @@ const ieGdMk=i=>{const b=EX[3],m={...b,hp:b.hp*BAL.ieGd[0],atk:b.atk*BAL.ieGd[1]
   ieD=(o,d)=>{const e=o.ie;if(ieGA())return 0;if(e.hr>0)d*=1-BAL.ieHR;if(e.ph===2){d*=1-e.stk;e.stk=Math.min(BAL.ieStkMax,e.stk+BAL.ieStk)}return d},
   iePh=()=>{const o=ieO();if(!o)return'';const e=o.ie;return e.ph===3?(e.hc>0?'대회복 준비!':e.hr>0?'대회복 · 받는 피해 -'+Math.round(BAL.ieHR*100)+'%':'회복'):e.ph===2?'인내 · 방어 '+Math.round(e.stk*100)+'%':ieGA()?'방패진 · 이에야스 무적 — 방패 호위부터':'홀로 버팀'};
 function ieGuard(o){const gs=Array.from({length:BAL.ieGdN},(_,i)=>ieGdMk(i)),rest=pack.filter(x=>x!==o&&x.hp>0);mob=gs[0];pack=[...gs.slice(1),o,...rest];pkW=1+pack.length;pkDead=[];mob.slot=0;pack.forEach((x,i)=>x.slot=i+1);{const L2=pkLay();pkS=[L2.x0,...L2.xs];pkBD=1}
-  if(L){drawScene();mfx('방패진!','#9ab8f0');SND.play('boom');toast2('이에야스: 방패진 — 방패 호위 '+BAL.ieGdN+'명을 쓰러뜨려야 이에야스에게 피해가 들어가요')}}
+  if(L){drawScene();mfx('방패진!','#9ab8f0');SND.play('boom')}}
 function ieVw(){let w=document.getElementById('ieVw');const o=S.ex&&ieO(),e=o&&o.ie,on=L&&e&&e.ph===3&&e.hc>0&&!(o.stun>0);
   if(!on){if(w)w.remove();return}
   if(!w){w=document.createElement('div');w.id='ieVw';w.className='hbVw';w.innerHTML=`<div class="hbVv"></div><div class="hbVb"><small>이에야스가 기력을 모으는 중</small><b>⚠ 대회복 준비!</b><i></i><span>${mShip()?'🌙 월하 대포로 막으세요!':'월하 대포가 있으면 막을 수 있어요'}</span></div>`;$('scene').parentNode.appendChild(w)}
@@ -1272,11 +1272,11 @@ function ieHealFx(v){const tx=Math.round(fxM.x),ty=Math.round(fxM.y-40);try{SND.
   floatT(tx,ty-90,'+'+fmt(v)+' 회복','#7be08a','dmg big');const g=$('mobL');if(g){g.classList.add('ieHard');clearTimeout(ieHealFx.t);ieHealFx.t=setTimeout(()=>{const x=$('mobL');if(x)x.classList.remove('ieHard')},BAL.ieHRT*1000)}}
 function ieTick(dt){if(L)ieVw();const o=ieO();if(!o)return false;const e=o.ie,r=o.hp/o.max;
   if(!e.gs&&r<=BAL.ieGdAt){e.gs=1;ieGuard(o);return true}
-  if(e.ph<2&&r<=BAL.ie70){e.ph=2;e.ct=0;if(L){toast2('이에야스: 인내 — 맞을수록 단단해지고 '+BAL.ieCT+'초마다 반격해요');mfx('인내','#9ab8f0')}}
-  if(e.ph<3&&r<=BAL.ie35){e.ph=3;e.stk=0;if(L){toast2('이에야스: 회복 — 체력이 서서히 차올라요');mfx('회복','#7be08a')}}
+  if(e.ph<2&&r<=BAL.ie70){e.ph=2;e.ct=0;if(L){mfx('인내','#9ab8f0')}}
+  if(e.ph<3&&r<=BAL.ie35){e.ph=3;e.stk=0;if(L){mfx('회복','#7be08a')}}
   if(e.ph===2){e.ct+=dt;if(e.ct>=BAL.ieCT){e.ct=0;let d=o.m.atk*szF(o.m)*BAL.ieCA*(1+e.stk/BAL.ieStkMax)*(1-P.def);d=armD(d);e.stk=0;if(L){floatT(fxP.x-10,fxP.y-90,'반격 -'+fmt(d),'#ff6a4a','dmg big')}if(hurtP(d))return true}}
   else if(e.ph===3){o.hp=Math.min(o.max,o.hp+o.max*BAL.ieReg*dt);if(e.hr>0)e.hr-=dt;
-    if(e.hc>0){e.hc-=dt;if(e.hc<=0){e.hc=0;o.hp=Math.min(o.max,o.hp+o.max*BAL.ieHeal);e.hr=BAL.ieHRT;if(L){toast('대회복! 이에야스가 체력을 회복하고 '+BAL.ieHRT+'초 동안 받는 피해 -'+Math.round(BAL.ieHR*100)+'%');mfx('대회복','#7be08a');ieHealFx(o.max*BAL.ieHeal)}}}
+    if(e.hc>0){e.hc-=dt;if(e.hc<=0){e.hc=0;o.hp=Math.min(o.max,o.hp+o.max*BAL.ieHeal);e.hr=BAL.ieHRT;if(L){mfx('대회복','#7be08a');ieHealFx(o.max*BAL.ieHeal)}}}
     else if(!(o.stun>0)){e.ht=(e.ht||0)+dt;if(e.ht>=BAL.ieHT){e.ht=0;e.hc=BAL.ieHC;if(L){ieVw();hud()}}}}
   return false}
 function ieSwap(){const e=S.ex;if(!e||!mob)return;e.tg=e.tg?0:1;const want=e.tg?pack.find(o=>o.gd&&o.hp>0):pack.find(o=>o.ie);if(want&&(e.tg?!mob.gd:!mob.ie)){const j=pack.indexOf(want),a=mob;mob=want;pack[j]=a;const sl=a.slot;a.slot=mob.slot;mob.slot=sl;if(L)pkRedraw()}if(L){toast(e.tg?'타겟: 방패 호위부터':'타겟: 이에야스');hud()}}
@@ -3316,7 +3316,7 @@ const PNS=[['1.4',[
   '월광석 추가: 월하 무기는 이제 월광석으로만 강화해요. +11부터는 성공 확률이 10%에서 단계마다 0.5%p씩 낮아지지만(최저 3%) 기본 능력치가 13~17%씩 올라요. 월광석은 히데요시 실전 상자(높은 상자일수록 많이)와 월하 장비 분해로 얻어요. 9장 강화석을 월광석으로 바꿀 수도 있어요(가방 탭).',
   '왜장 다섯(고니시·가토·도도·와키자카·구루시마)이 저마다 다른 투구·갑옷·무기를 갖췄어요.',
   '보스 기운을 픽셀 그림으로 새로 그렸어요(장별 불꽃·연기·물보라·번개·소용돌이).',
-  '히데요시 개편: 3분 동안 쌓은 총 피해로 겨뤄요. 피해가 쌓이면 페이즈가 올라가요(2 공격력·공격 속도 상승, 3 소환, 4 대포, 5 광폭화). 혼자는 2페이즈까지, 3페이즈부터는 협공. 실전은 하루 5번, 끝나면 도달 페이즈에 따라 공훈 상자(나무·청동·은·금·옥). 연습은 무제한(기록·보상 없음).',
+  '히데요시 개편: 3분 동안 쌓은 총 피해로 겨뤄요. 피해가 쌓이면 페이즈가 올라가요. 실전은 하루 5번, 끝나면 도달 페이즈에 따라 공훈 상자(나무·청동·은·금·옥). 연습은 무제한(기록·보상 없음).',
   '강화한 장비는 영웅 이하라도 자동 분해되지 않아요(가방으로 가요).',
   '자동 장착으로 빠진 장비가 가방이 가득 차서 사라지던 경우, 이제 분해 보상(분해석·강화석 반환)으로 바꿔 줘요.',
   '분해석도 다음 장으로 바꿀 수 있어요(10개 → 다음 장 1개, 가방의 강화석·분해석 표).',
@@ -4123,7 +4123,7 @@ function coTick(dt){const H=HB,R=S.ry;
   H.lsB=Math.min(maxHp()*BAL.coLsCap,(H.lsB||0)+maxHp()*BAL.coLsCap*dt);
   for(const k of['swT','dpT','dpOn','vul','bl','sti'])if(H[k]>0)H[k]=Math.max(0,H[k]-dt);
   if(H.rshT>0){H.rshT-=dt;if(H.rshT<=0)H.rsh=0}if(H.yshT>0){H.yshT-=dt;if(H.yshT<=0)H.ysh=0}
-  HB.sT=0;HB.sOn=0;H.smT+=dt;if(H.smT>=BAL.coSumT){H.smT=0;if(H.sms.length<BAL.coSumMax){const m=MON[Math.random()<.5?16:12],hp=coSmHp();H.sms.push({m,hp,max:hp,a:0});if(L){floatT(470,100,m.n+' 소환! 히데요시 받는 피해 -50%','#ffb03a','dmg big');if(!H.smB++){const b=$('coTg');if(b){b.classList.remove('tgBl');void b.offsetWidth;b.classList.add('tgBl');setTimeout(()=>b.classList.remove('tgBl'),3000)}}if(H.tg!=='s'&&!H.smTip++)toast2('소환 장수가 살아 있으면 히데요시가 받는 피해가 줄어요 — 🎯 버튼으로 소환 장수를 먼저 처치하세요');coSmDraw()}}}
+  HB.sT=0;HB.sOn=0;H.smT+=dt;if(H.smT>=BAL.coSumT){H.smT=0;if(H.sms.length<BAL.coSumMax){const m=MON[Math.random()<.5?16:12],hp=coSmHp();H.sms.push({m,hp,max:hp,a:0});if(L){floatT(470,100,m.n+' 소환! 히데요시 받는 피해 -50%','#ffb03a','dmg big');if(!H.smB++){const b=$('coTg');if(b){b.classList.remove('tgBl');void b.offsetWidth;b.classList.add('tgBl');setTimeout(()=>b.classList.remove('tgBl'),3000)}}coSmDraw()}}}
   for(const [i,m] of H.sms.entries()){m.a+=dt;while(m.a>=1){m.a-=1;const d=HIDE.atk*hbMul()*BAL.hbSum*(1-P.def);if(L)pulse('coSmS'+i,'atk');if(coHurt(d))return true;if(!HB)return true}}
   if(H.vT<1)H.wx=0;if(!H.wx&&H.vT>=H.vN-1)H.wx=1;
   if(!H.rd&&rEqR()===0){const X=BAL.rRlFx[0];H.ck=(H.ck||0)+dt;if(H.ck>=X[0]){H.ck-=X[0];const cr=Math.random()<RPw.cri,v=RPw.a*X[1]*rRF()*(cr?RPw.cd:1)*RPw.healm/30;H.rhp=Math.min(rMax(),H.rhp+v);if(!H.yd)S.hp=Math.min(maxHp(),S.hp+v);coRF(`측우기 ${cr?'치명! ':''}+${fmt(v)}`,'#7be08a')}}
@@ -4178,7 +4178,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797040824;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797040900;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
