@@ -1847,9 +1847,9 @@ const taishiV=(w=0)=>{const RB='#6e2238',RBD='#4a1426',RBL='#8e3450',SC='#5a5e6e
  o+=`<rect x="-3.5" y="-135" width="7" height="8" fill="${OL}"/><rect x="-2.5" y="-134" width="5" height="7" fill="${SV}"/><rect x="-2.5" y="-134" width="1.5" height="7" fill="${SVL}"/><rect x="-3.5" y="-130" width="7" height="2" fill="${SVD}"/><rect x="-1.5" y="-138" width="3" height="3" fill="${SVL}"/>`;
  return o};
 // 스킨(외형만). [id, 이름, 소개, 가격(공훈), 최상급]. SKF: [그림, 캐시 글자, 박스]
-const SKS=[['red','붉은 전포','붉은 갑주의 결의',200,0],['baek','백의종군','계급 없이 다시 싸운다',400,0],['tiger','착호갑사','호랑이를 잡는 부대',800,0],['mech','발자국 없는 범','강철 팔의 검객',1500,0],['taishi','태사자','활의 명수, 오나라 맹장',2000,0],['moon','통제사','달빛 아래 삼도수군통제사',2500,1],['santa','산타 이순신','메리 크리스마스!',0,0,1]],
- RSKS=[['jing','징비록','기록하는 재상',400,0],['chal','도체찰사','전쟁을 총지휘하다',800,0],['samyeong','사명대사','승병을 이끈 고승',1500,0],['zhuge','제갈량','백우선을 든 책사',2000,0],['jo','영의정 조복','백관의 으뜸',2500,1]],
- EVSK='santa', // 진행 중인 이벤트 지급 스킨(아이디로 로그인한 플레이어에게 지급). 이벤트 끝나면 ''로 — 받은 사람은 계속 보유
+const SKS=[['red','붉은 전포','붉은 갑주의 결의',200,0],['baek','백의종군','계급 없이 다시 싸운다',400,0],['tiger','착호갑사','호랑이를 잡는 부대',800,0],['mech','발자국 없는 범','강철 팔의 검객',1500,0],['taishi','태사자','활의 명수, 오나라 맹장',2000,0],['moon','통제사','달빛 아래 삼도수군통제사',2500,1],['santa','산타 이순신','메리 크리스마스!',0,0,1],['bride','신부 이순신','고츄부남 님, 결혼 축하해요!',0,0,1],['ham','함진아비 이순신','함 사세요~!',0,0,1]],
+ RSKS=[['jing','징비록','기록하는 재상',400,0],['chal','도체찰사','전쟁을 총지휘하다',800,0],['samyeong','사명대사','승병을 이끈 고승',1500,0],['zhuge','제갈량','백우선을 든 책사',2000,0],['jo','영의정 조복','백관의 으뜸',2500,1],['groom','신랑 류성룡','사모관대 차려입은 재상',0,0,1]],
+ EVSK='santa',WEDD='2026-12-13', // WEDD: 결혼 축하 이벤트 날짜(아래 wedOn). EVSK: 진행 중인 이벤트 지급 스킨(아이디로 로그인한 플레이어에게 지급). 이벤트 끝나면 ''로 — 받은 사람은 계속 보유
   SKID=SKS.map(x=>x[0]),RSKID=RSKS.map(x=>x[0]),skNm=k=>(SKS.find(x=>x[0]===k)||RSKS.find(x=>x[0]===k)||[,'기본'])[1];
 // 이벤트 스킨 「산타 이순신」(2026-12-11): 한복 산타 — 붉은 두루마기 + 흰 털 동정·소매, 붉은 남바위(털 테·뒤 드림·붉은 술), 금빛 복주머니, 검은 수염
 const santaV=(w=0)=>{const R='#c02a2e',RD='#82181c',RL='#e04a4c',F='#f6f4ee',FD='#cfcac0',BK='#1e1a1c',G='#e8b840',GD='#a8801f',GL='#fff0a8',GN='#2a8a5a',HB='#2a2220';
@@ -1874,7 +1874,49 @@ const santaV=(w=0)=>{const R='#c02a2e',RD='#82181c',RL='#e04a4c',F='#f6f4ee',FD=
  o+=`<rect x="-3" y="-130" width="7" height="8" fill="${HB}"/><rect x="-1" y="-132" width="3" height="3" fill="#3a3432"/><rect x="-6" y="-126" width="13" height="2" fill="${G}"/>`;
  o+=`<path d="M-24,-94 Q-30,-88 -32,-76" stroke="${R}" stroke-width="2" fill="none"/><path d="M-34,-78 L-30,-60 L-34,-60Z M-32,-78 L-28,-62 L-26,-64Z" fill="${R}"/><rect x="-35" y="-80" width="6" height="4" fill="${G}"/>`;
  return o};
-function heroSk(k,w,pre,o){const B1=[-56,-158,132,162],B2=[-60,-158,136,162],F={red:[redSkinV,'R',B1],baek:[baekV,'B',B1],tiger:[tigerV,'T',B1],taishi:[taishiV,'S',B2],mech:[mechV,'X',B2],moon:[skinV,'M',B1],santa:[santaV,'N',B1]}[k];
+// 결혼 축하 스킨 시안(2026-12-12): 신부(활옷·족두리·연지곤지 + 수염 그대로) · 함진아비(신랑은 류성룡 ryuGroomV)(오징어 가면 + 함 + 청사초롱)
+const qBand=(L0,L1,R0,R1,t0,t1,c)=>{const l=(P,Q,t)=>[(P[0]+(Q[0]-P[0])*t).toFixed(1),(P[1]+(Q[1]-P[1])*t).toFixed(1)];return `<path d="M${l(L0,L1,t0)} L${l(R0,R1,t0)} L${l(R0,R1,t1)} L${l(L0,L1,t1)}Z" fill="${c}"/>`},
+ SAEK=['#e0303a','#f0c030','#2a9a5a','#3a6ad0','#f4f0e8'],
+ saek=(L0,L1,R0,R1,a)=>[0,1,2,3,4,5,6].map(i=>qBand(L0,L1,R0,R1,a+i*(1-a)/7,a+(i+1)*(1-a)/7,SAEK[i%5])).join('');
+const brideV=(w=0)=>{const R='#c8283a',RD='#8a1626',RL='#e8506a',F='#f8f6f0',FD='#d8d2c6',G='#f0c040',GD='#b08420',HB='#1c1820',BL='#2a58b0',PK='#f07a9a';
+ let o='';
+ o+=`<path d="M-15,-98 L-21,-96 L-25,-26 L-19,-22 L-14,-30Z" fill="#7a1020"/>${[-80,-60,-40].map(y=>`<path d="M-21,${y} L-15,${y-1} L-15,${y+2} L-21,${y+3}Z" fill="${G}"/>`).join('')}<path d="M-25,-26 L-22,-18 L-19,-22Z" fill="${G}"/>`;
+ o+=`<path d="M-21,-80 L21,-80 L29,-4 L-31,-4Z" fill="${RD}"/>`;
+ o+=`<path d="M-17,-6 L-1,-6 L-1,0 L-19,0Z" fill="${PK}"/><path d="M1,-6 L17,-6 L20,0 L1,0Z" fill="${PK}"/><rect x="-14" y="-5" width="3" height="2" fill="${F}"/><rect x="6" y="-5" width="3" height="2" fill="${F}"/><path d="M17,-6 Q22,-6 21,-1" stroke="${PK}" stroke-width="2" fill="none"/>`;
+ o+=`<path d="M-18,-80 L18,-80 L26,-8 L-26,-8Z" fill="${R}"/><path d="M4,-80 L18,-80 L26,-8 L7,-8Z" fill="${RD}"/><path d="M-18,-80 L-12,-80 L-22,-8 L-26,-8Z" fill="${RL}"/>`;
+ o+=[[-12,-44],[6,-30],[-6,-20],[14,-50],[-16,-28]].map(([x,y],i)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${i%2?G:PK}"/><rect x="${x-1}" y="${y-1}" width="2" height="2" fill="${i%2?'#fff4b0':'#fff'}"/><rect x="${x+3}" y="${y-1}" width="4" height="2" fill="#2a8a5a"/>`).join('');
+ o+=`<path d="M-26,-14 L26,-14 L27,-8 L-27,-8Z" fill="${G}"/><path d="M-27,-9 L27,-9 L28,-6 L-28,-6Z" fill="${BL}"/>`;
+ o+=`<path d="M-12,-82 L6,-56 L10,-58 L-6,-82Z" fill="${F}"/><path d="M-6,-82 L8,-62 L10,-58 L-4,-82Z" fill="${G}"/><path d="M10,-80 L-2,-60 L2,-58 L14,-78Z" fill="${RD}"/>`;
+ o+=`<path d="M4,-58 L-3,-26 L1,-26 L6,-56Z M6,-58 L7,-22 L10,-22 L8,-57Z" fill="${R}"/><path d="M4,-58 L-3,-26 L-1,-26Z" fill="${RL}"/><rect x="2" y="-61" width="7" height="5" fill="${RD}"/>`;
+ o+=`<path d="M-26,-78 L-15,-78 L-14,-52 L-30,-48Z" fill="${R}"/>${saek([-26,-78],[-30,-48],[-15,-78],[-14,-52],.3)}<path d="M-31,-50 L-13,-53 L-12,-38 L-32,-36Z" fill="${F}"/><path d="M-31,-50 L-28,-50 L-29,-36 L-32,-36Z" fill="${FD}"/>`;
+ o+=`<path d="M-22,-34 L22,-34 L25,-14 L-25,-14Z" fill="#000" opacity=".1"/>`;
+ o+=w===0?`<line x1="24" y1="-58" x2="62" y2="-106" stroke="#7a8288" stroke-width="5"/><line x1="25" y1="-60" x2="61" y2="-105" stroke="#e2e8ec" stroke-width="2"/><line x1="12" y1="-42" x2="23" y2="-56" stroke="#5a3a24" stroke-width="5"/><rect x="19" y="-61" width="9" height="4" fill="${G}"/><path d="M58,-108 l4,-6 l4,4 l-4,4Z" fill="${PK}"/>`:(WART[w]||WART[0]);
+ o+=`<path d="M13,-80 L26,-76 L30,-56 L13,-54Z" fill="${R}"/>${saek([13,-80],[13,-54],[26,-76],[30,-56],.3)}<rect x="12" y="-58" width="19" height="5" fill="${F}"/><rect x="16" y="-62" width="11" height="9" fill="${SK}"/><rect x="22" y="-62" width="5" height="9" fill="${SKD}"/>`;
+ o+=`<rect x="-12" y="-104" width="24" height="22" fill="${SK}"/><rect x="5" y="-104" width="7" height="22" fill="${SKD}"/><rect x="5" y="-98" width="3" height="3" fill="${K}"/><rect x="3" y="-101" width="3" height="1" fill="${K}"/><rect x="6" y="-99" width="1" height="1" fill="${K}"/>`;
+ o+=`<rect x="7" y="-94" width="5" height="5" fill="#e02030"/><rect x="8" y="-93" width="2" height="2" fill="#ff6a70"/><rect x="0" y="-104" width="3" height="3" fill="#e02030"/>`;
+ o+=`<path d="M-8,-90 L12,-90 L11,-80 L2,-72 L-6,-79Z" fill="#3a3634"/><rect x="2" y="-92" width="10" height="2" fill="#3a3634"/><rect x="4" y="-89" width="5" height="2" fill="#e02030"/>`;
+ o+=`<path d="M-16,-102 Q-15,-118 0,-119 Q15,-118 15,-106 L4,-104 L-10,-104 L-11,-90 L-16,-92Z" fill="${HB}"/><path d="M-6,-117 Q4,-118 10,-112" stroke="#4a4458" stroke-width="2" fill="none"/>`;
+ o+=`<circle cx="-18" cy="-96" r="6.5" fill="${HB}"/><line x1="-30" y1="-97" x2="-13" y2="-96" stroke="${G}" stroke-width="2.4"/><rect x="-32" y="-99" width="4" height="4" fill="${GD}"/><rect x="-31" y="-98" width="2" height="2" fill="#fff4b0"/>`;
+ o+=`<path d="M-9,-117 L9,-117 L7,-129 L-7,-129Z" fill="#1e1a24"/><path d="M-7,-129 L7,-129 L5,-133 L-5,-133Z" fill="#2e2838"/><rect x="-9" y="-119" width="18" height="2.5" fill="${G}"/>${[-6,-1,4].map((x,i)=>`<rect x="${x}" y="-126" width="3" height="3" fill="${['#e02030','#3a6ad0','#2a9a5a'][i]}"/>`).join('')}<rect x="-1" y="-139" width="3" height="6" fill="${G}"/>${[[-6,-137,'#e02030'],[5,-137,'#3a6ad0'],[0,-142,'#fff']].map(([x,y,c])=>`<rect x="${x-1.5}" y="${y}" width="4" height="4" fill="${c}"/>`).join('')}<path d="M-9,-131 L-14,-136 M9,-131 L14,-136" stroke="${G}" stroke-width="1.4"/>`;
+ return o};
+const hamV=(w=0)=>{const C='#ece4d0',CD='#cfc4aa',CL='#faf6ec',P='#d6ccb4',ST='#c8a860',STD='#9a7c3a',WD='#5a3a22',WDL='#7a5232',BR='#e0b040',SQ='#f0d4a0',SQD='#d8a868',SQS='#c87850',RR='#c8283a',BLU='#2a4fa0';
+ let o='';
+ o+=`<rect x="-42" y="-100" width="28" height="40" fill="${WD}"/><rect x="-42" y="-100" width="28" height="4" fill="${WDL}"/><rect x="-42" y="-100" width="5" height="40" fill="${WDL}"/>${[[-42,-100],[-19,-100],[-42,-65],[-19,-65]].map(([x,y])=>`<rect x="${x}" y="${y}" width="5" height="5" fill="${BR}"/>`).join('')}<rect x="-31" y="-84" width="6" height="6" fill="${BR}"/><rect x="-30" y="-83" width="4" height="2" fill="#fff4b0"/><path d="M-42,-92 L-14,-92 M-42,-70 L-14,-70" stroke="${RR}" stroke-width="3"/><path d="M-28,-100 L-28,-60" stroke="${BLU}" stroke-width="3"/>`;
+ o+=`<path d="M-21,-80 L21,-80 L26,-26 L-28,-26Z" fill="${CD}"/>`;
+ o+=`<path d="M-17,-30 L-1,-30 L-1,-12 L-19,-12Z" fill="${C}"/><path d="M1,-30 L17,-30 L19,-12 L1,-12Z" fill="${P}"/><rect x="-19" y="-14" width="18" height="3" fill="${STD}"/><rect x="1" y="-14" width="18" height="3" fill="${STD}"/><rect x="-17" y="-11" width="14" height="6" fill="${CL}"/><rect x="2" y="-11" width="14" height="6" fill="${CL}"/><path d="M-19,-5 L-1,-5 L-1,0 L-21,0Z" fill="${ST}"/><path d="M1,-5 L19,-5 L21,0 L1,0Z" fill="${ST}"/>${[-16,-10,-4,4,10,16].map(x=>`<rect x="${x}" y="-4" width="2" height="4" fill="${STD}"/>`).join('')}`;
+ o+=`<path d="M-18,-80 L18,-80 L22,-30 L-22,-30Z" fill="${C}"/><path d="M4,-80 L18,-80 L22,-30 L7,-30Z" fill="${P}"/><path d="M-18,-80 L-12,-80 L-18,-30 L-22,-30Z" fill="${CL}"/>`;
+ o+=`<path d="M-12,-82 L6,-56 L10,-58 L-6,-82Z" fill="${CL}"/><path d="M10,-80 L-2,-60 L2,-58 L14,-78Z" fill="${CD}"/><path d="M4,-58 L0,-40 L3,-40 L6,-56Z" fill="#8a6a4a"/>`;
+ o+=`<path d="M-16,-80 L-2,-46 L2,-48 L-12,-82Z" fill="#f4f0e6"/><path d="M-22,-62 L22,-62 L22,-58 L-22,-58Z" fill="#f4f0e6" opacity=".9"/>`;
+ o+=`<path d="M-26,-78 L-15,-78 L-14,-52 L-30,-48Z" fill="${CD}"/><rect x="-29" y="-52" width="14" height="6" fill="${C}"/><rect x="-27" y="-47" width="9" height="7" fill="${SK}"/>`;
+ o+=`<line x1="-23" y1="-44" x2="-23" y2="-36" stroke="${STD}" stroke-width="1.6"/><rect x="-31" y="-37" width="16" height="3" fill="${BR}"/><rect x="-30" y="-34" width="14" height="8" fill="${RR}"/><rect x="-30" y="-26" width="14" height="8" fill="${BLU}"/><rect x="-27" y="-33" width="3" height="13" fill="#fff" opacity=".35"/><rect x="-31" y="-18" width="16" height="3" fill="${BR}"/><path d="M-23,-15 L-23,-9 M-25,-12 L-21,-12" stroke="${RR}" stroke-width="1.6"/>`;
+ o+=`<path d="M-22,-34 L22,-34 L25,-26 L-25,-26Z" fill="#000" opacity=".08"/>`;
+ o+=w===0?`<line x1="24" y1="-58" x2="62" y2="-106" stroke="#7a8288" stroke-width="5"/><line x1="25" y1="-60" x2="61" y2="-105" stroke="#e2e8ec" stroke-width="2"/><line x1="12" y1="-42" x2="23" y2="-56" stroke="#5a3a24" stroke-width="5"/><rect x="19" y="-61" width="9" height="4" fill="${BR}"/>`:(WART[w]||WART[0]);
+ o+=`<path d="M13,-80 L26,-76 L30,-56 L13,-54Z" fill="${C}"/><path d="M21,-78 L26,-76 L30,-56 L23,-56Z" fill="${P}"/><rect x="12" y="-59" width="19" height="5" fill="${CL}"/><rect x="16" y="-62" width="11" height="9" fill="${SK}"/><rect x="22" y="-62" width="5" height="9" fill="${SKD}"/>`;
+ o+=[-9,-4,1,6,11].map((x,i)=>`<path d="M${x},-84 Q${x+(i%2?3:-3)},-76 ${x},-70 Q${x+(i%2?-3:3)},-64 ${x+(i%2?1:-1)},-60" stroke="${i%2?SQD:SQ}" stroke-width="2.6" fill="none"/>`).join('')+`<path d="M-14,-84 Q-22,-74 -16,-64 M15,-84 Q22,-72 14,-62" stroke="${SQD}" stroke-width="2.2" fill="none"/>`;
+ o+=`<path d="M-15,-84 L-16,-104 L15,-104 L14,-84 Q0,-80 -15,-84Z" fill="${SQ}"/><path d="M6,-104 L15,-104 L14,-84 Q10,-82 6,-82Z" fill="${SQD}"/><rect x="3" y="-100" width="7" height="6" fill="#fff"/><rect x="6" y="-99" width="4" height="4" fill="${K}"/><rect x="-8" y="-100" width="6" height="5" fill="#fff"/><rect x="-6" y="-99" width="3" height="3" fill="${K}"/><path d="M-2,-89 Q3,-86 8,-89" stroke="${SQS}" stroke-width="1.6" fill="none"/>${[[-12,-92],[-10,-88],[12,-96],[11,-90]].map(([x,y])=>`<rect x="${x}" y="${y}" width="2" height="2" fill="${SQS}"/>`).join('')}`;
+ o+=`<path d="M-16,-104 L-6,-140 L0,-146 L6,-140 L15,-104Z" fill="${SQ}"/><path d="M2,-144 L6,-140 L15,-104 L6,-104Z" fill="${SQD}"/><path d="M-12,-132 L-26,-140 L-24,-128 L-11,-122Z" fill="${SQ}"/><path d="M11,-122 L24,-130 L23,-141 L9,-132Z" fill="${SQD}"/>${[[-6,-130],[2,-122],[-4,-114],[5,-136],[8,-112]].map(([x,y])=>`<rect x="${x}" y="${y}" width="2.4" height="2.4" fill="${SQS}"/>`).join('')}<path d="M-14,-106 L14,-106" stroke="${SQD}" stroke-width="2"/>`;
+ return o};
+function heroSk(k,w,pre,o){const B1=[-56,-158,132,162],B2=[-60,-158,136,162],F={red:[redSkinV,'R',B1],baek:[baekV,'B',B1],tiger:[tigerV,'T',B1],taishi:[taishiV,'S',B2],mech:[mechV,'X',B2],moon:[skinV,'M',B1],santa:[santaV,'N',B1],bride:[brideV,'W',B1],ham:[hamV,'Q',B1]}[k];
   if(!F)return pxImg((pre==='rk'?'rkH':'hero')+w,heroV(w),[-48,-146,124,150],o);return (k==='moon'?auraV()+groundGlowV('#f4e6b0'):'')+pxImg(pre+F[1]+w,F[0](w),F[2],o)}
 function shopUp(){dirty('gear');if(tab==='gear')render();if($('inm').classList.contains('show'))$('inB').innerHTML=infoB();if($('shm').classList.contains('show'))$('shB').innerHTML=shopB()}
 let pvSk=null,pvTm=0;
@@ -1910,7 +1952,7 @@ function shopB(){const o=pxW;pxW=1;try{return shopB0()}finally{pxW=o}}
 function shopB0(){const g=S.gh||0,card=(x,ry)=>{const[k,nm,ds,pr,top,ev]=x,own=(ry?S.rskins:S.skins).includes(k),on=(ry?S.rskin:S.skin)===k,a=ry?'r':'';
     const btn=on?`<button class="btn" disabled style="border-color:#c9a227;background:#c9a227;color:#2a1a10;opacity:1">착용 중</button>`:own?`<button class="btn" data-${a}skin="${k}">착용</button>`:ev?`<button class="btn" disabled style="opacity:.75;font-size:11px">로그인하면 지급</button>`:g>=pr?`<button class="btn pri" data-${a}buy="${k}">구매 · ${fmt(pr)}</button>`:`<button class="btn" disabled style="opacity:.75">${GHI(13)} ${fmt(pr)}</button>`;
     const pvb=!own&&(!ry||(S.ry&&S.ry.on))?`<button class="btn shpv" data-pv="${k}" data-pvr="${ry?1:0}">미리보기</button>`:'';
-    if(ev&&!own&&k!==EVSK)return '';return `<div class="shc${top?' tp':''}${on?' on':''}">${ev?'<i class="shev">이벤트</i>':''}<svg viewBox="${ry?'-52 -162 128 166':'-62 -165 140 172'}" aria-hidden="true">${ry?rSkImg(k):heroSk(k,heroW(),'skin',{sprite:1,step:12})}</svg><b>${nm}</b>${btn}${pvb}</div>`};
+    if(ev&&!own&&k!==EVSK&&!(wedOn()&&(k==='bride'||ry&&k==='groom')))return '';return `<div class="shc${top?' tp':''}${on?' on':''}">${ev?'<i class="shev">이벤트</i>':''}<svg viewBox="${ry?'-52 -162 128 166':'-62 -165 140 172'}" aria-hidden="true">${ry?rSkImg(k):heroSk(k,heroW(),'skin',{sprite:1,step:12})}</svg><b>${nm}</b>${btn}${pvb}</div>`};
   return `<div class="shop"><div style="text-align:center">보유 공훈 ${GHI(22)} <b style="color:#c9a227;font-size:18px">${fmt(g)}</b>${(()=>{let t=0;for(const x of Object.values(ghPend()))t+=x[1];return t?`<br><small style="color:#b8322a">받을 공훈 ${fmt(t)} — 얻은 곳(스테이지·도감·칭호/통계 탭 등)의 메달을 눌러요</small>`:''})()}</div><small style="opacity:.75">외형만 바뀌고 능력치는 같아요. 공훈은 첫 클리어·도감·칭호·업적에서 얻어요.</small>
     <div class="shsec"><b>이순신</b><button class="btn" data-skin="" ${!S.skin?'disabled':''}>기본 외형</button></div><div class="shg">${SKS.map(x=>card(x,0)).join('')}</div>
     <div class="shsec"><b>류성룡</b>${S.ry&&S.ry.on?`<button class="btn" data-rskin="" ${!S.rskin?'disabled':''}>기본 외형</button>`:''}</div>${S.ry&&S.ry.on?`<div class="shg">${RSKS.map(x=>card(x,1)).join('')}</div><small style="opacity:.7">스킨을 입으면 관직에 따른 관복 변화는 보이지 않아요.</small>`:'<div class="shlock">🔒 류성룡이 합류하면(8장) 열려요</div>'}</div>`}
@@ -3032,6 +3074,7 @@ function monDetail(id){mmId=id;if(S.nc.includes(id)){S.nc=S.nc.filter(x=>x!==id)
 let rbOpen=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='rbSum')rbOpen=e.target.open},true);
 function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   const PN=$('pane');let h='';const op=[...PN.querySelectorAll('details.st')].map(d=>d.open);
+  if(tab==='wed'){h=wedH();wedLoad()}
   if(tab==='stage'){
     const vmax=Math.max(vMax(),S.st);
     h=`<h2>스테이지 선택</h2><p class="sub">스테이지 몹을 <b>${BAL.stN}번 연속</b> 처치하면 다음 스테이지가 열려요(죽거나 다른 스테이지로 옮기면 처음부터). 스테이지마다 한 종류의 적만 나와요. 뒤로 갈수록 경험치와 장비가 좋아져요.</p>
@@ -3241,7 +3284,7 @@ function decode(code){
   return Object.assign(f,{skins:arr(o.skins,x=>SKID.includes(x)),skin:SKID.includes(o.skin)&&Array.isArray(o.skins)&&o.skins.includes(o.skin)?o.skin:'',rc:o.rc==='r'?'r':'y',acct:o.acct===1?1:0,hp3:o.hp3===1?1:0,rsU:{y:o.rsU&&o.rsU.y?1:0,r:o.rsU&&o.rsU.r?1:0},nkp:Math.max(0,Math.min(2,o.nkp|0)),ex:o.ex&&Number.isInteger(o.ex.i)&&o.ex.i>=0&&o.ex.i<EX.length&&Number.isInteger(o.ex.r)&&o.ex.r>=0&&o.ex.r<MON.length?{i:o.ex.i,k:Math.max(0,o.ex.k|0),r:o.ex.r,t:Math.max(0,Math.min(1e4,+o.ex.t||0)),w:o.ex.w?1:0}:null,exb:Math.max(0,Math.min(EX.length,o.exb|0)),iea:{d:o.iea&&typeof o.iea.d==='string'?o.iea.d.slice(0,20):''},hba:{d:o.hba&&typeof o.hba.d==='string'?o.hba.d.slice(0,20):''},hdk:o.hdk&&typeof o.hdk==='object'?{g:o.hdk.g?1:0,n:Math.max(0,Math.min(1e6,o.hdk.n|0))}:{g:0,n:0},exd:o.exd&&typeof o.exd.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.exd.d)?{d:o.exd.d,n:Math.max(0,Math.min(99,o.exd.n|0)),h:Math.max(0,Math.min(99,o.exd.h|0))}:null,hbd:o.hbd&&typeof o.hbd.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.hbd.d)?{d:o.hbd.d,n:Math.max(0,Math.min(99,o.hbd.n|0))}:null,fq:o.fq&&typeof o.fq.d==='string'&&o.fq.d.length<16?{d:o.fq.d,y:Math.max(0,Math.min(99,o.fq.y|0)),r:Math.max(0,Math.min(99,o.fq.r|0))}:null,ach:arr(o.ach,x=>Number.isInteger(x)&&x>=NTC&&x<NTC+ACH.length),sts:(()=>{const t=o.sts&&typeof o.sts==='object'?o.sts:{},q=v=>Math.max(0,+v||0),r={};for(const k of['pt','bk','rb','bj','eo','ef','es','hb'])r[k]=q(t[k]);r.gi=[0,1,2,3,4,5].map(i=>Math.floor(q((t.gi||[])[i])));if(t.n3)r.n3=1;if(t.mw)r.mw=1;return r})(),cms:Math.max(0,Math.floor(+o.cms||0)),ms:Math.max(0,Math.floor(+o.ms||0)),rskins:arr(o.rskins,x=>RSKID.includes(x)),rskin:RSKID.includes(o.rskin)&&Array.isArray(o.rskins)&&o.rskins.includes(o.rskin)?o.rskin:'',gh:Math.max(0,Math.floor(+o.gh||0))+Math.max(0,Math.floor(+o.ghq||0)),gk:o.gk&&typeof o.gk==='object'&&!Array.isArray(o.gk)?Object.fromEntries(Object.keys(o.gk).filter(k=>/^[a-zA-Z0-9_]{2,12}$/.test(k)).slice(0,2000).map(k=>[k,1])):{},gf:typeof o.gf==='string'?o.gf.slice(0,20):'',hbest:Math.max(0,Math.floor(+o.hbest||0)),ad:o.ad===true,adr:[1,2,3].includes(o.adr)?o.adr:2,adm:o.adm==null?1023:(o.adm|0)&1023,ae:o.ae!==false,aem:o.aem==null?1023:(o.aem|0)&1023,dc:o.dc!==false,lv:old?1:o.lv,xp:old?0:(+o.xp||0),hp:old?100:(+o.hp||1),st:old?Math.min(o.st*3,MON.length-1):o.st,g,inv:o.inv.filter(okIt).slice(0,INV+24),tt:Number.isInteger(o.tt)?o.tt:-1,shp:arr([...(Array.isArray(o.shp)?o.shp:[]),...[...Object.values(g),...(o.inv||[]).filter(okIt)].filter(it=>it&&it.sl===9).map(it=>it.s*10+it.r)].filter((x,i,A)=>A.indexOf(x)===i),x=>SHIPV.includes(x)),rf:+o.rf||0,pv:+o.pv||0,pn:typeof o.pn==='string'?o.pn.slice(0,10):'',uq:arr(o.uq,x=>Number.isInteger(x)&&x>=0&&x<9),ack:Object.fromEntries(Object.entries(o.ack||{}).filter(([k,v])=>typeof v==='string').map(([k,v])=>[k,v.slice(0,400)])),es:(()=>{const e={};for(let k=0;k<9;k++){const v=Math.floor(+((o.es||{})[k])||0);if(v>0)e[k]=Math.min(v,1e12)}const x=Math.floor(+o.ess||0);if(x>0){let t=0;for(const id in c)if(c[id].k>0)t=Math.max(t,MON[id].s);e[t]=(e[t]||0)+x}return e})(),...migDg(o),ng:arr(o.ng,x=>GK.some(g=>g[0]===x)),nc:arr(o.nc,x=>Number.isInteger(x)&&x>=0&&x<MON.length),nt:arr(o.nt,x=>Number.isInteger(x)&&x>=0&&x<10),ep:+o.ep||0,uid:typeof o.uid==='string'?o.uid.slice(0,200):'',nick:NICK.test(o.nick||'')?o.nick:'',gv:+o.gv||0,cx:c,lt:(()=>{const r={};if(o.lt&&typeof o.lt==='object')for(const k in o.lt){const v=o.lt[k]|0;if(MX(+k)&&v>0)r[+k]=v&31}return r})(),ls:+o.ls||Date.now(),ret:o.ret!==false,dth:+o.dth||0,kills:+o.kills||0,best:old?1:(+o.best||o.lv),rp:Math.max(0,Math.floor(+o.rp||0)),up:Object.fromEntries([...UP,...((+o.pv||0)<1?[['atk',0,0,500],['hp',0,0,500]]:[])].map(([k,,,mx])=>[k,Math.min(mx,Math.max(0,Math.floor(+(o.up&&o.up[k])||0)))])),ry:decRy(o.ry)});
 }
 function evGrant(){if(EVSK&&ACCT&&S&&Array.isArray(S.skins)&&!S.skins.includes(EVSK)){S.skins.push(EVSK);setTimeout(()=>{toast('🎁 이벤트 스킨 「'+skNm(EVSK)+'」을 받았어요! 상점에서 착용해요');if($('shm').classList.contains('show'))$('shB').innerHTML=shopB()},1500)}}
-function save(){evGrant();try{localStorage.setItem(KEY,encode());const n=$('saveNote');if(n)n.textContent='자동 저장: '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}catch(_){const n=$('saveNote');if(n)n.textContent='이 브라우저는 자동 저장을 막고 있어요. 저장 코드를 꼭 복사해 두세요.'}}
+function save(){evGrant();wedGrant();try{localStorage.setItem(KEY,encode());const n=$('saveNote');if(n)n.textContent='자동 저장: '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}catch(_){const n=$('saveNote');if(n)n.textContent='이 브라우저는 자동 저장을 막고 있어요. 저장 코드를 꼭 복사해 두세요.'}}
 function away(sec){
   if(sec<60){simulate(sec);rSim(sec);return}
   const r=simulate(sec),h=Math.floor(Math.min(sec,offCap())/3600),mi=Math.floor(Math.min(sec,offCap())%3600/60);
@@ -3534,6 +3577,73 @@ async function acctLogin(){const id=($('liId').value||'').trim().toLowerCase(),p
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudSave();else{cloudChk=1;cloudSave()}});
 /* ---------- 류성룡 ---------- */
+/* ---------- 결혼 축하 이벤트(사용자 2026-12-12): WEDD(기기 날짜) 하루 — 아이디 로그인(ACCT) 플레이어에게 「신부 이순신」·「신랑 류성룡」 지급 + 폭죽 팝업(wedPop), 이순신 쪽 '축사' 탭(서버 wedding_msgs — supabase/wedding.sql). 테스트 빌드: window.__wedDay·__wedMock ---------- */
+const wedOn=()=>(window.__wedDay||hbToday())===WEDD,wedAcct=()=>ACCT||(window.__wedDay?'테스트':null),wedMock=()=>Array.isArray(window.__wedMock)?window.__wedMock:null,wedMe=()=>UID||(wedMock()?'me':null);
+const WB1=[-56,-158,132,162],WB2=[-48,-146,124,150],WED={rows:[],at:0,busy:0,err:'',draft:'',ed:0};
+const wedImg=()=>pxP('skinW'+heroW(),brideV(heroW()),WB1,{sprite:1,step:12}).then(a=>pxP('ryuS_groom',ryuGroomV(),WB2,{sprite:1,step:12}).then(b=>[a,b]));
+const wedCouple=(a,b)=>`<div class="wedK"><svg viewBox="${WB2.join(' ')}" aria-label="신랑 류성룡">${pxTag(b,WB2)}</svg><i>♥</i><svg viewBox="${WB1.join(' ')}" style="transform:scaleX(-1)" aria-label="신부 이순신">${pxTag(a,WB1)}</svg></div>`;
+document.head.insertAdjacentHTML('beforeend',`<style>
+#wedP{position:fixed;inset:0;z-index:9000;background:rgba(20,8,16,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#wedP canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wedC{position:relative;background:#fff6f4;color:#4a1626;border:4px solid #2a1018;box-shadow:0 0 0 4px #e8506a,8px 8px 0 #0006;padding:18px 20px 16px;max-width:380px;width:100%;text-align:center;animation:wedIn .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wedIn{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.wedH{font-size:30px;font-weight:900;color:#d8284a;text-shadow:2px 2px 0 #ffd23a;letter-spacing:2px}
+.wedK{display:flex;align-items:flex-end;justify-content:center;gap:2px;margin:4px 0}.wedK svg{width:96px;height:118px;flex:none}.wedK i{font-style:normal;font-size:28px;color:#e8284a;margin-bottom:46px;animation:wedHt 1s infinite}
+@keyframes wedHt{50%{transform:scale(1.3)}}
+.wedC p{margin:6px 0}.wedS{font-size:13px;color:#7a4a56}.wedB{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.wedTop{text-align:center;background:linear-gradient(#ffe8ee,#fff6f4);border:2px solid #e8a0b0;padding:10px;margin-bottom:10px}.wedTop,.wedTop .sub{color:#7a4a56}.wedTop h2{color:#c8284a}.wedTop b{color:#4a1626}.wedTop .wedK svg{width:72px;height:88px}.wedTop .wedK i{margin-bottom:34px;font-size:22px}
+.wedF{border:2px solid var(--line);background:var(--card);padding:10px;margin-bottom:10px}.wedF textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.wedF div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.wedF div>span{flex:none}.wedF .btn{white-space:nowrap}
+.wedM{border:2px solid #e8a0b0;background:#fff8fa;color:#4a1626;padding:8px 10px;margin:6px 0;position:relative}.wedM b{color:#c8284a}.wedM small{margin-left:8px;color:#9a7a84}.wedM p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.wedC,.wedK i{animation:none}}
+</style>`);
+function wedGrant(){if(!wedOn()||!wedAcct()||!S||!Array.isArray(S.skins)||!Array.isArray(S.rskins))return;let n=0;if(!S.skins.includes('bride')){S.skins.push('bride');n++}if(!S.rskins.includes('groom')){S.rskins.push('groom');n++}if(n)setTimeout(wedPop,1200)}
+function wedFw(cv){const g=cv.getContext('2d'),C=['#ff5a7a','#ffd23a','#7ad0ff','#a8ff8a','#ff9a3a','#e08aff','#ffffff'],t0=performance.now();let P=[],nx=0;
+  const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+  const burst=()=>{const x=cv.width*(.12+.76*Math.random()),y=cv.height*(.1+.4*Math.random()),c=C[Math.random()*C.length|0],c2=C[Math.random()*C.length|0],n=46+(Math.random()*30|0);for(let i=0;i<n;i++){const a=i/n*6.283,s=1.6+Math.random()*3.6;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%3?c:c2})}};
+  const step=now=>{if(!cv.isConnected){removeEventListener('resize',fit);return}if(now>nx&&now-t0<10000){burst();if(Math.random()<.4)burst();nx=now+380+Math.random()*420}
+    g.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.vy*=.985;p.l-=.011;g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x|0,p.y|0,4,4)}g.globalAlpha=1;requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
+async function wedPop(){if($('wedP'))return;let k='';try{const[a,b]=await wedImg();k=wedCouple(a,b)}catch(_){}
+  const d=document.createElement('div');d.id='wedP';d.setAttribute('role','dialog');d.setAttribute('aria-label','결혼 축하');
+  d.innerHTML=`<canvas></canvas><div class="wedC"><div class="wedH">축하합니다!</div>${k}<p><b>고츄부남</b> 님의 결혼을 진심으로 축하해요!</p><p class="wedS">기념 스킨 「신부 이순신」·「신랑 류성룡」을 드려요.<br>상점에서 착용해 보세요.<br>오늘 하루 '♥ 축사' 탭에서 한마디 남겨 주세요.</p><div class="wedB"><button type="button" class="btn pri" data-wp="msg">축사 남기기</button><button type="button" class="btn" data-wp="ok">확인</button></div></div>`;
+  document.body.appendChild(d);wedFw(d.querySelector('canvas'));try{SND.play('lv')}catch(_){}
+  d.addEventListener('click',e=>{const t=e.target.closest('[data-wp]');if(!t)return;d.remove();if(t.dataset.wp==='msg'&&$('tabs').querySelector('[data-t="wed"]')){if(who==='r')rSwitch('y');tab='wed';for(const x of $('tabs').children)x.setAttribute('aria-selected',x.dataset.t==='wed');render()}});
+  if($('shm').classList.contains('show'))$('shB').innerHTML=shopB()}
+const wedTm=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})};
+// 축사는 한 사람 1개(사용자 2026-12-12) — 이름은 서버가 랭킹 이름(rank.nick)으로 채움, 새로 쓰려면 수정하거나 지우고 다시
+const wedMine=()=>{const me=wedMe();return me?WED.rows.find(r=>r.uid===me):null};
+const wedList=()=>WED.err&&!WED.rows.length?`<p class="sub">${esc(WED.err)}</p>`:!WED.rows.length?'<p class="sub">아직 축사가 없어요. 첫 번째로 남겨 보세요!</p>':`<p class="sub">축사 ${WED.rows.length}개</p>`+WED.rows.map(r=>`<div class="wedM"><b>${esc(r.nick)}</b><small>${wedTm(r.created_at)}${r.updated_at?' · 수정됨':''}</small><p>${esc(r.msg)}</p></div>`).join('');
+function wedForm(){const me=wedAcct(),nk=S.nick||(wedMock()?'테스트':'');
+  if(!me)return `<p class="card" style="padding:10px">아이디로 로그인하면 축사를 남길 수 있어요(설정 탭 → 다른 기기에서 이어 하기). 읽기는 누구나 할 수 있어요.</p>`;
+  if(!nk)return `<div class="wedF">축사는 랭킹 이름으로 남겨요. 먼저 랭킹 이름을 정해 주세요. <button type="button" class="btn pri" data-wed="nick">랭킹 이름 정하기</button></div>`;
+  const my=wedMine();
+  if(my&&!WED.ed)return `<div class="wedF"><small>내 축사 · ${esc(nk)}</small><p style="margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(my.msg)}</p><div><small>한 사람 1개 · 새로 쓰려면 수정하거나 지우고 다시 써요</small><span style="display:flex;gap:6px"><button type="button" class="btn" data-wed="edit">수정</button><button type="button" class="btn" data-wed="del">지우기</button></span></div></div>`;
+  return `<div class="wedF"><textarea id="wedT" maxlength="100" rows="2" placeholder="축하 한마디 (100자까지)">${esc(WED.draft)}</textarea><div><small><span id="wedN">${WED.draft.length}</span>/100 · ${esc(nk)} 이름으로 · 한 사람 1개</small><span style="display:flex;gap:6px">${my?'<button type="button" class="btn" data-wed="cancel">취소</button>':''}<button type="button" class="btn pri" data-wed="${my?'save':'post'}">${my?'저장':'남기기'}</button></span></div></div>`}
+const wedUp=()=>{const l=$('wedL');if(l)l.innerHTML=wedList();const f=$('wedFw');if(f&&!(document.activeElement&&document.activeElement.id==='wedT'))f.innerHTML=wedForm()};
+async function wedLoad(f){if(WED.busy||(!f&&Date.now()-WED.at<30000))return;const m=wedMock();WED.busy=1;
+  if(m)WED.rows=m.slice();else if(!DB)WED.err='서버에 연결되지 않아 축사를 불러오지 못했어요.';
+  else{try{WED.rows=await withTO(sbq(DB.from('wedding_msgs').select('id,uid,nick,msg,created_at,updated_at').order('created_at',{ascending:false}).limit(500)))||[];WED.err=''}catch(_){WED.err='축사를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'}}
+  WED.at=Date.now();WED.busy=0;setTimeout(wedUp)}
+function wedH(){let k='';const a=PXC['skinW'+heroW()],b=PXC['ryuS_groom'];if(a&&b)k=wedCouple(a,b);else wedImg().then(()=>{if(tab==='wed'&&who==='y'&&!(document.activeElement&&document.activeElement.id==='wedT'))render()}).catch(()=>{});
+  return `<div class="wedTop">${k}<h2 style="margin:4px 0">축사</h2><p class="sub" style="margin:0"><b>고츄부남</b> 님의 결혼을 축하하는 한마디를 남겨 주세요. 오늘 하루만 열려요.</p></div><div id="wedFw">${wedForm()}</div><div id="wedL">${wedList()}</div>`}
+async function wedAct(t){const a=t.dataset.wed,mk=wedMock(),my=wedMine();
+  if(a==='nick'){nickOpen();return}
+  if(a==='edit'){WED.ed=1;WED.draft=my?my.msg:'';wedUp();const ta=$('wedT');if(ta)ta.focus();return}
+  if(a==='cancel'){WED.ed=0;WED.draft='';const f=$('wedFw');if(f)f.innerHTML=wedForm();return}
+  if(a==='post'||a==='save'){const m=String(($('wedT')||{}).value||'').trim().slice(0,100);if(!m){toast('축하 한마디를 적어 주세요');return}if(!wedOn()){toast('축사는 오늘 하루만 남길 수 있어요');return}
+    if(a==='post'&&my){toast('축사는 한 사람 1개예요. 수정하거나 지우고 다시 써 주세요');return}
+    if(mk){if(a==='save'){const r=mk.find(r=>r.uid==='me');if(r){r.msg=m;r.updated_at=new Date().toISOString()}}else mk.unshift({id:Date.now(),uid:'me',nick:S.nick||'테스트',msg:m,created_at:new Date().toISOString()})}
+    else{if(!DB||!ACCT||!UID){toast('아이디로 로그인해야 남길 수 있어요');return}t.disabled=true;
+      try{await withTO(sbq(a==='save'?DB.from('wedding_msgs').update({msg:m}).eq('uid',UID):DB.from('wedding_msgs').insert({msg:m})))}
+      catch(e){t.disabled=false;toast(e&&e.code==='23505'?'축사는 한 사람 1개예요. 수정하거나 지우고 다시 써 주세요':/NO_NICK/.test(e&&e.message||'')?'랭킹 이름을 먼저 정해 주세요':'축사를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요');WED.at=0;wedLoad(1);return}t.disabled=false}
+    WED.draft='';WED.ed=0;const ta=$('wedT');if(ta)ta.blur();toast(a==='save'?'축사를 고쳤어요':'축사를 남겼어요 💐');wedLoad(1);return}
+  if(a==='del'){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='한 번 더 누르면 지워요';return}
+    if(mk){const i=mk.findIndex(r=>r.uid==='me');if(i>=0)mk.splice(i,1)}else{try{await withTO(sbq(DB.from('wedding_msgs').delete().eq('uid',UID)))}catch(_){toast('지우지 못했어요. 잠시 뒤 다시 시도해 주세요');return}}
+    WED.ed=0;WED.draft='';toast('축사를 지웠어요');wedLoad(1)}}
+$('pane').addEventListener('click',e=>{const t=e.target.closest('[data-wed]');if(t)wedAct(t)});
+document.addEventListener('input',e=>{if(e.target.id!=='wedT')return;WED.draft=e.target.value;const n=$('wedN');if(n)n.textContent=WED.draft.length});
+if(wedOn()){$('tabs').insertAdjacentHTML('afterbegin','<button role="tab" data-t="wed" aria-selected="false" style="color:#d8284a;font-weight:700">♥ 축사</button>');try{wedImg().catch(()=>{})}catch(_){}}
 let who='y',rL=false,rPT=0,rSp=.5,rDead=0,RPw=null;const TABS_Y=$('tabs').innerHTML;
 const RCH=[{n:'한양 도성',bg:'castle'},{n:'개성 피난길',bg:'forest'},{n:'평양 행재소',bg:'mountain'},{n:'의주 몽진',bg:'mountain'},{n:'안주 명군 접반',bg:'coast'},{n:'평양성 탈환',bg:'castle'},{n:'벽제관',bg:'forest'},{n:'한양 수복',bg:'castle'},{n:'울산성 공방',bg:'beach'}];
 const RKN=['정자','수찬','좌랑','부제학','대사헌','판서','우의정','좌의정','영의정'],RMAXR=BAL.rRMAXR,RDP=BAL.rRDP;
@@ -3922,7 +4032,23 @@ const ryuSamyeongV=()=>{const K='#1a1410',SK='#e8b884',SKD='#c8925e',J='#56607e'
 <rect x="-10" y="-96" width="4" height="6" fill="${SKD}"/><rect x="-9" y="-95" width="2" height="3" fill="#b07a4a"/><path d="M-2,-104 L4,-105 M-3,-102 L3,-103" stroke="${SKD}" stroke-width=".8"/>
 <rect x="5" y="-95" width="3" height="3" fill="${K}"/><rect x="6" y="-95" width="1" height="1" fill="#fff"/><path d="M1,-99 L11,-98 L12,-94 L10,-95 L2,-97Z" fill="${BW}"/><path d="M10,-98 L13,-93" stroke="${BWD}" stroke-width="1"/>
 <path d="M-7,-90 L12,-90 L13,-82 L10,-70 L6,-60 L3,-64 L0,-70 L-4,-76 L-7,-84Z" fill="${BW}"/><path d="M5,-90 L12,-90 L13,-82 L10,-70 L6,-60 L6,-74Z" fill="${BWD}"/><path d="M-3,-86 L1,-72 M2,-86 L4,-66 M7,-86 L8,-70" stroke="${BWL}" stroke-width="1"/><path d="M1,-91 L12,-91 L12,-88 L1,-88Z" fill="${BWL}"/><rect x="5" y="-89" width="5" height="1.5" fill="#8a5a4a"/>${Array.from({length:19},(_,i)=>{const t=i/18,a=Math.PI*(.05+.9*t),x=1-Math.cos(a)*15,y=-80+Math.sin(a)*27;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="${i%4?'#c89a6a':'#7a4a2a'}" stroke="#4a2a14" stroke-width=".6"/><rect x="${(x-1.2).toFixed(1)}" y="${(y-1.4).toFixed(1)}" width="1" height="1" fill="#f0d0a0"/>`}).join('')}<circle cx="1" cy="-52" r="3.2" fill="#7a4a2a" stroke="#4a2a14" stroke-width=".6"/><path d="M0,-49 L-1,-40 L1,-40 L2,-49Z M2,-49 L3,-41 L4,-41 L3,-49Z" fill="${G}"/>`};
-const RSKF={jing:ryuJingV,chal:ryuChalV,jo:ryuJoV,samyeong:ryuSamyeongV,zhuge:ryuZhugeV},rSkImg=(k,o)=>(k==='jo'?joAuraV():'')+pxImg((o&&o.px?'rkS_':'ryuS_')+k,RSKF[k](),k==='samyeong'?[-48,-158,124,162]:[-48,-146,124,150],Object.assign({sprite:1,step:12},o||{}));
+// 결혼 축하 「신랑 류성룡」(2026-12-12): 사모관대 — 청색 단령·학 흉배·각대·목화·사모 + 붉은 보자기 두른 나무 기러기, 흰 수염
+const ryuGroomV=()=>{const K='#1a1410',SK='#f0c08a',SKD='#d49a66',B='#2a4fa0',BD='#1a3270',BL='#4a72c8',F='#f8f6f0',G='#f0c040',BK='#1c1a20',BKL='#3a3644',WD='#a0703a',WDD='#6e4a24',RR='#c02a2e';
+ return `<path d="M-26,-76 L-16,-80 L-13,-46 L-30,-48Z" fill="${BD}"/><path d="M-26,-76 L-22,-78 L-28,-48 L-30,-48Z" fill="${B}"/>
+<path d="M-15,-12 L-2,-12 L-1,0 L-17,0Z" fill="${BK}"/><path d="M2,-12 L15,-12 L18,0 L1,0Z" fill="${BK}"/><rect x="-17" y="-2" width="16" height="2" fill="${F}"/><rect x="1" y="-2" width="17" height="2" fill="${F}"/>
+<path d="M-18,-80 L18,-80 L26,-10 L-26,-10Z" fill="${B}"/><path d="M5,-80 L18,-80 L26,-10 L8,-10Z" fill="${BD}"/><path d="M-18,-80 L-10,-80 L-21,-10 L-26,-10Z" fill="${BL}"/><rect x="-26" y="-12" width="52" height="2" fill="${BD}"/>
+<path d="M-10,-82 Q0,-71 11,-82 L11,-78 Q0,-67 -10,-78Z" fill="${BD}"/><path d="M-8,-82 Q0,-74 9,-82" stroke="${F}" stroke-width="1.6" fill="none"/>
+<rect x="-12" y="-72" width="20" height="18" fill="${G}"/><rect x="-11" y="-71" width="18" height="16" fill="#18204a"/><path d="M-7,-61 Q-3,-68 3,-66 L5,-68 L6,-66 L3,-64 Q0,-60 -7,-61Z" fill="#fff"/><path d="M-7,-61 L-10,-58 M-4,-62 L-6,-57" stroke="#fff" stroke-width="1"/><rect x="5" y="-69" width="2" height="2" fill="#e02030"/><path d="M-10,-68 Q-8,-70 -6,-68 M2,-58 Q4,-60 6,-58" stroke="#5ac0d0" stroke-width="1" fill="none"/>
+<path d="M-23,-50 L23,-50 L24,-44 L-24,-44Z" fill="${BK}"/><path d="M-23,-50 L23,-50 L23,-48.5 L-23,-48.5Z" fill="${BKL}"/>${[-17,-8,1,10,19].map(x=>`<rect x="${x-2.5}" y="-49" width="5" height="4" fill="${G}"/><rect x="${x-1.5}" y="-48" width="2" height="1" fill="#fff4b0"/>`).join('')}
+<path d="M12,-78 L26,-64 L32,-44 L18,-40 L14,-58Z" fill="${B}"/><path d="M22,-50 L32,-44 L18,-40Z" fill="${BD}"/>
+<path d="M22,-66 Q24,-76 32,-76 L40,-70 Q46,-62 40,-56 L26,-54 Q20,-58 22,-66Z" fill="${WD}"/><path d="M26,-54 L40,-56 Q44,-60 43,-62 L28,-60Z" fill="${WDD}"/><path d="M38,-70 Q40,-84 46,-88 L51,-86 L47,-84 Q44,-82 43,-70Z" fill="${WD}"/><rect x="50" y="-87" width="5" height="2.4" fill="#e08a20"/><rect x="45" y="-86" width="2" height="2" fill="${K}"/><path d="M24,-70 L40,-71 L42,-62 L25,-60Z" fill="${RR}"/><path d="M31,-70 L34,-61" stroke="#82181c" stroke-width="1.4"/><path d="M24,-70 L19,-77 L23,-69Z" fill="${RR}"/>
+<rect x="20" y="-62" width="12" height="9" fill="${SK}"/><rect x="27" y="-62" width="5" height="9" fill="${SKD}"/>
+<rect x="-11" y="-104" width="22" height="22" fill="${SK}"/><rect x="4" y="-104" width="7" height="22" fill="${SKD}"/><rect x="5" y="-97" width="3" height="3" fill="${K}"/><rect x="2" y="-100" width="8" height="2" fill="#8a8a90"/><rect x="8" y="-93" width="3" height="2" fill="#f08a7a" opacity=".7"/>
+<path d="M-2,-87 L11,-87 L10,-84 L-2,-84Z" fill="#9a9aa2"/><path d="M0,-84 L10,-84 L8,-72 L4,-66 L1,-72Z" fill="#e0e0e6"/><path d="M4,-84 L10,-84 L8,-72 L5,-68Z" fill="#a8a8b2"/>
+<rect x="-12" y="-104" width="4" height="12" fill="#c8c8d0"/>
+<path d="M-14,-103 Q-13,-116 0,-117 Q13,-116 13,-103Z" fill="${BK}"/><path d="M-10,-106 Q-8,-114 -2,-115" stroke="${BKL}" stroke-width="2" fill="none"/><path d="M-10,-114 Q-10,-128 -2,-128 Q6,-128 6,-114Z" fill="${BK}"/><path d="M-7,-118 Q-6,-125 -2,-125" stroke="${BKL}" stroke-width="1.6" fill="none"/><rect x="-14" y="-105" width="27" height="3" fill="${BKL}"/>
+<line x1="-24" y1="-117" x2="20" y2="-117" stroke="${BK}" stroke-width="2"/><ellipse cx="-29" cy="-118" rx="9" ry="5" fill="${BK}"/><ellipse cx="25" cy="-118" rx="9" ry="5" fill="${BK}"/><ellipse cx="-29" cy="-119.5" rx="6" ry="2" fill="${BKL}"/><ellipse cx="25" cy="-119.5" rx="6" ry="2" fill="${BKL}"/>`};
+const RSKF={groom:ryuGroomV,jing:ryuJingV,chal:ryuChalV,jo:ryuJoV,samyeong:ryuSamyeongV,zhuge:ryuZhugeV},rSkImg=(k,o)=>(k==='jo'?joAuraV():'')+pxImg((o&&o.px?'rkS_':'ryuS_')+k,RSKF[k](),k==='samyeong'?[-48,-158,124,162]:[-48,-146,124,150],Object.assign({sprite:1,step:12},o||{}));
 const rHero=()=>{const rk=pvSk&&pvSk.ry?pvSk.k:S.rskin;if(rk&&RSKF[rk])return rSkImg(rk);const[a,b,c,d]=rTier();return pxImg(`ryu${a}${b}${c}${d}`,ryuV(a,b,c,d),[-48,-146,124,150],{sprite:1,step:12})};
 function rDraw(){PXU.clear();fitSc();const ofx=$('fx');const R=S.ry,c=R.ch,ground=250;fxP={x:290,y:ground-60};fxM={x:RMX(Math.max(0,rTgI())),y:ground-50};fxSea=null;
   const prog=R.w/10;
@@ -4185,7 +4311,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797047765;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797067588;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
