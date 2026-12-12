@@ -3636,7 +3636,7 @@ async function wedAct(t){const a=t.dataset.wed,mk=wedMock(),my=wedMine();
     if(mk){if(a==='save'){const r=mk.find(r=>r.uid==='me');if(r){r.msg=m;r.updated_at=new Date().toISOString()}}else mk.unshift({id:Date.now(),uid:'me',nick:S.nick||'테스트',msg:m,created_at:new Date().toISOString()})}
     else{if(!DB||!ACCT||!UID){toast('아이디로 로그인해야 남길 수 있어요');return}t.disabled=true;
       try{await withTO(sbq(a==='save'?DB.from('wedding_msgs').update({msg:m}).eq('uid',UID):DB.from('wedding_msgs').insert({msg:m})))}
-      catch(e){t.disabled=false;toast(e&&e.code==='23505'?'축사는 한 사람 1개예요. 수정하거나 지우고 다시 써 주세요':/NO_NICK/.test(e&&e.message||'')?'랭킹 이름을 먼저 정해 주세요':'축사를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요');WED.at=0;wedLoad(1);return}t.disabled=false}
+      catch(e){t.disabled=false;toast(e&&e.code==='23505'?'축사는 한 사람 1개예요. 수정하거나 지우고 다시 써 주세요':e&&e.code==='42501'?'축사를 남길 수 없어요':/NO_NICK/.test(e&&e.message||'')?'랭킹 이름을 먼저 정해 주세요':'축사를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요');WED.at=0;wedLoad(1);return}t.disabled=false}
     WED.draft='';WED.ed=0;const ta=$('wedT');if(ta)ta.blur();toast(a==='save'?'축사를 고쳤어요':'축사를 남겼어요 💐');wedLoad(1);return}
   if(a==='del'){if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='한 번 더 누르면 지워요';return}
     if(mk){const i=mk.findIndex(r=>r.uid==='me');if(i>=0)mk.splice(i,1)}else{try{await withTO(sbq(DB.from('wedding_msgs').delete().eq('uid',UID)))}catch(_){toast('지우지 못했어요. 잠시 뒤 다시 시도해 주세요');return}}
@@ -4311,7 +4311,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797067588;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797069090;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
