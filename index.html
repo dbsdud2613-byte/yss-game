@@ -1164,7 +1164,7 @@ function drop(m,dg){
     if(sum){sum.it++;if(res==='dis')sum.lost++;if(res==='ad')sum.ad++;if(nw)sum.nw++;sum.best=Math.max(sum.best,e.r)}
     if(L){
       const msg=(res==='eq'?'장착: ':res==='bag'?'획득: ':res==='ad'?'자동 분해: ':'가방 가득, 자동 분해: ')+iname(it)+' ('+RN[it.r]+')';
-      note(msg);lootFx(it,res);if((e.r>=2&&res!=='ad')||nw)toast2((nw?'도감 등록! ':'')+iname(it)+' · '+RN[it.r]);
+      note(msg);lootFx(it,res);if(e.r>=4)toast3('신화 획득!',iname(it)+(res==='ad'||res==='dis'?' · 자동 분해됨':''),{g:'神'});else if(e.r>=2&&res!=='ad')toast2(iname(it)+' · '+RN[it.r]);
     }
     return;
   }
@@ -4333,7 +4333,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797089406;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797090586;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
