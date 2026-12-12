@@ -3867,7 +3867,7 @@ function rKill(m){const R=S.ry,k=rMobs.indexOf(m);if(rL)SND.play('kill',0);R.kil
 let rMdT=0;
 function rWaveDone(){const R=S.ry;rSp=.8;if(R.w>=10)rClear();else{R.w++;R.wk=0}if(rL)rBars();D.r_stage=1}
 function rClear(){const R=S.ry,c=R.ch;R.w=0;R.wk=0;R.clr++;R.cb=(R.cb|0)|1<<c;rSp=1.2;
-  if(c===R.mx&&R.mx<8){R.mx++;const nw=R.mx>(R.top||0);R.top=Math.max(R.top||0,R.mx);toast2(`[류성룡] ${R.mx+1}장 ${RCH[R.mx].n} ${nw?'해금':'다시 열림'}!`);note('[류성룡] '+(c+1)+'장 클리어')}
+  if(c===R.mx&&R.mx<8){R.mx++;const nw=R.mx>(R.top||0);R.top=Math.max(R.top||0,R.mx);if(nw)toast2(`[류성룡] ${R.mx+1}장 ${RCH[R.mx].n} 해금!`);  /* '다시 열림'은 알림 안 띄움(2026-12-12 사용자) */note('[류성룡] '+(c+1)+'장 클리어')}
   else if(rL)note(`[류성룡] ${c+1}장 ${RCH[c].n} 클리어`);
   const tg=rTarget();if(R.ch<tg){R.ch++;rRedraw=1}D.r_stage=1;if(rL)rDraw()}
 function rDie(){rHwQ=0;const R=S.ry,gp=Math.floor(R.lv**RPE*RPw.rpm),dc=R.ch;rSh=0;rShT=0;R.rp+=gp;const lv0=R.lv;R.dth++;R.lv=1+rUE('sl')*rul('sl');R.xp=0;rRe();R.hp=rMax();R.ch=Math.max(0,dc-RDB);R.top=Math.max(R.top||0,R.mx);R.mx=R.ch;R.w=0;R.wk=0;rMobs=[];rSp=.3;rDead=3;D.r_rb=1;D.r_stage=1;
@@ -4319,7 +4319,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797082571;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797082967;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
