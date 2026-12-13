@@ -3383,7 +3383,7 @@ function tsPos(){const f=$('fig'),r=f?f.getBoundingClientRect():null,t=r&&r.bott
 let tt;function toast(m,u,lv){$('toastT').textContent=m;$('toastB').hidden=!u;const e=$('toast');e.classList.toggle('t2',lv===2);tsPos();e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),u?4000:lv===2?3500:2200)}
 const toast2=m=>toast(m,0,2);let tbQ=[],tbOn=0;
 function toast3(k,m,o){if(tbQ.length>=5)tbQ.shift();tbQ.push([k,m,o||{}]);if(!tbOn)tbNext()}
-function tbNext(){const e=$('tban');if(!tbQ.length){tbOn=0;e.classList.remove('show');tsPos();return}tbOn=1;const [k,m,o]=tbQ.shift();$('tbanK').textContent=k;$('tbanT').textContent=m;$('tbanS').textContent=o.cx?'圖':(o.g||'令');e.className='tban'+(o.cx?' cx cx'+o.cx:'');void e.offsetWidth;tsPos();e.classList.add('show');tsPos();SND.play('drop',1);setTimeout(()=>{e.classList.remove('show');setTimeout(tbNext,320)},tbQ.length?2600:4500)}
+function tbNext(){const e=$('tban');if(!tbQ.length){tbOn=0;e.classList.remove('show');tsPos();return}tbOn=1;const [k,m,o]=tbQ.shift();$('tbanK').textContent=k;$('tbanT').textContent=m;$('tbanS').textContent=o.cx?'圖':(o.g||'令');e.className='tban'+(o.cx?' cx cx'+o.cx:'');void e.offsetWidth;tsPos();e.classList.add('show');tsPos();SND.play('drop',1);setTimeout(()=>{e.classList.remove('show');setTimeout(tbNext,320)},o.d||(tbQ.length?2600:4500))}
 $('toastB').addEventListener('click',()=>{if(undo&&S.inv.length<invCap()){S.inv.splice(undo.i,0,undo.it);undo=null;$('toast').classList.remove('show');hud();dirty('bag');if(tab==='bag')render()}});
 $('mOk').addEventListener('click',()=>$('modal').classList.remove('show'));
 const dthGo=()=>{if($('dthm').dataset.w==='r'){if(rDead>0)rDead=1e-4}else if(deadT>0)deadT=1e-4;$('dthm').classList.remove('show')};
@@ -4373,7 +4373,7 @@ function rAct(a,v){const R=S.ry;
   else if(a==='enh'){const it=v&&v[0]==='b'?R.inv[+v.slice(1)]:R.g[rSel];if(!it||(it.e||0)>=10)return;const e=it.e||0,c=(e+1)*EB[it.r];if((R.es[it.c]||0)<c)return;R.es[it.c]-=c;if(Math.random()<ERATE[e]){const gt=enhRoll(it);rRe();SND.play('enh',1),toast2('강화 성공! '+rName(it)+gt)}else SND.play('enh',0),toast('강화 실패… 강화석만 사라졌어요')}
   else if(a==='up5'){const u=RUP.find(x=>x[0]===v);if(u&&rUpOK(u)){const[m,c]=rUpN(v,5);if(m>0&&R.rp>=c){R.rp-=c;R.up[v]=rul(v)+m;rRe();toast(u[1]+' Lv.'+R.up[v])}}}
   else if(a==='up'){const u=RUP.find(x=>x[0]===v),c=rucost(v);if(u&&rUpOK(u)&&R.rp>=c&&rul(v)<u[3]){R.rp-=c;R.up[v]=rul(v)+1;rRe();toast(u[1]+' Lv.'+R.up[v])}}
-  else if(a==='rlu'){const c=+v,L2=rrl(c),cost=rlCost(c,L2);if(rOwn(c)&&L2<10&&(R.st[c]||0)>=cost){R.st[c]-=cost;R.rl[c]=L2+1;rRe();toast(`${RRL[c][0]} +${L2+1}${L2+1>=10?' · 각인 완성!':''}`)}}
+  else if(a==='rlu'){const c=+v,L2=rrl(c),cost=rlCost(c,L2),co0=rCoopOK();if(rOwn(c)&&L2<10&&(R.st[c]||0)>=cost){R.st[c]-=cost;R.rl[c]=L2+1;rRe();toast(`${RRL[c][0]} +${L2+1}${L2+1>=10?' · 각인 완성!':''}`);if(!co0&&rCoopOK()){toast3('도요토미 히데요시전 협공 해금','이제 류성룡과 함께 히데요시에게 도전할 수 있어요',{g:'協',d:3000});note('히데요시 협공 해금')}}}
   else if(a==='rle'){if(HB&&HB.co){toast('협공 중에는 류성룡 유물을 바꿀 수 없어요');return}const c=+v;R.re=R.re===c?-1:c;rCkS=0;rCkH=0;rRe();R.hp=Math.min(R.hp,rMax());toast(R.re===c?RRL[c][0]+' 장착':'유물 장착 해제')}
   else if(a==='nak'){if(fqL('r')<=0){toast('낙향은 하루 '+BAL.fqN+'번까지예요. 내일 다시 할 수 있어요');return}fqD().r++;const rp0=S.ry.rp;rDie();if(njW()){rDead=0;rMobs=[];$('dthm').classList.remove('show');$('deadv').classList.remove('show');if(who==='r')rDraw();njLive();toast2('낙향 — 복직 포인트 +'+fmt(S.ry.rp-rp0)+' · 내정 근무는 그대로');return}if(who==='r'){rDraw();$('deadv').classList.add('show')}toast('낙향했어요. 복직 포인트를 받았어요')}
   save();hud();rRender()}
@@ -4501,7 +4501,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797146577;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797149725;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
