@@ -1076,7 +1076,7 @@ function pkSvg(gr,sea){let h='';const SH=['ship','bigship'],off=sea&&pkOn()&&pkB
   for(const c of pkDead)h+=`<g transform="translate(${c.x} ${c.y!=null?c.y:gr+(sea&&!SH.includes(c.m.kind)?-26:0)}) scale(${c.sc})" style="opacity:.6;filter:grayscale(.85) brightness(.75)">${SH.includes(c.m.kind)?sprite(c.m):`<g transform="scale(1 .32)">${sprite(c.m)}</g>`}</g>`;
   for(let i=pack.length-1;i>=0;i--){const o=pack[i],x=pkX(i)+off,by=SVB(o.m.kind)[1]-12,sh=sea&&!SH.includes(o.m.kind);o.x=x;o.gy=gr+(sh?-26:0);h+=`<g transform="translate(${x} ${o.gy}) scale(${PKS})"><g class="mob pk" id="pk${i}">${sprite(o.m)}</g><rect x="-30" y="${by}" width="60" height="6" fill="#1a1410"/><rect id="pkb${i}" x="-29" y="${by+1}" width="${(58*Math.max(0,o.hp/o.max)).toFixed(1)}" height="4" fill="#d7a43b"/></g>`}return h}
 /* ---------- combat ---------- */
-function spawn(){if(pkP&&pack.length&&!HB){pkP=0;mob=pack.splice(S.ex?ieIdx():0,1)[0];if(bowC){mob.hp=Math.max(1,mob.hp-bowC);bowC=0}if(S.ex&&mob.ie&&!pack.some(o=>o.gd)&&pkDead.length){pkDead=[];mob.slot=0;pack.forEach((x,i)=>x.slot=i+1);pkW=1+pack.length;{const L2=pkLay();pkS=[L2.x0,...L2.xs];pkBD=1}if(L){drawScene();mfx('방패진 붕괴!','#9fd8ff')}return}if(L)pkRedraw();return}pkP=0;pack=[];bowC=0;
+function spawn(){if(prePend>=0&&!HB&&!pack.length){const k=prePend;prePend=-1;preDo(k)}if(pkP&&pack.length&&!HB){pkP=0;mob=pack.splice(S.ex?ieIdx():0,1)[0];if(bowC){mob.hp=Math.max(1,mob.hp-bowC);bowC=0}if(S.ex&&mob.ie&&!pack.some(o=>o.gd)&&pkDead.length){pkDead=[];mob.slot=0;pack.forEach((x,i)=>x.slot=i+1);pkW=1+pack.length;{const L2=pkLay();pkS=[L2.x0,...L2.xs];pkBD=1}if(L){drawScene();mfx('방패진 붕괴!','#9fd8ff')}return}if(L)pkRedraw();return}pkP=0;pack=[];bowC=0;
   const dg=!!S.dg,x=Math.random(),m=dg?(()=>{const L2=CMON(S.dg.c);if(S.dg.b){const B=L2.filter(q=>q.tbBoss);return B[Math.floor(x*B.length)]}return x<.15?L2[L2.length-1]:L2[Math.floor(Math.random()*(L2.length-1))]})():S.ex?EX[S.ex.i]:MON[S.st];
   mob={m,hp:m.hp*(dg?2:1),max:m.hp*(dg?2:1),t:-0.6,dg};pT=Math.max(0,1/Math.max(.1,P.spd)-.25);{const n=pkN(m);for(let i=0;i<n;i++)pack.push(pkMk(m,i));if(S.ex&&!dg&&m.ex===S.ex.i&&!m.boss){S.ex.wq=1+n;S.ex.wk=0}if(m.ex===9&&!dg){mob.ie={ph:1,stk:0,ct:0}}pkW=1+pack.length;if(dg)for(const o of pack){o.hp*=2;o.max*=2;o.dg=true}}pkDead=[];pkS=null;pkBD=0;mob.slot=0;pack.forEach((o,i)=>o.slot=i+1);if(pack.length&&!HB){const L2=pkLay();pkS=[L2.x0,...L2.xs];pkBD=m.boss&&!['ship','bigship'].includes(m.kind)?1:0}
   if(L){drawScene();if(S.ex&&!dg&&!HB){exWk=BAL.exMvT;const g=$('mobL');if(g)g.classList.add('exIn2');if(m.ex===9&&!S.ex.bc){S.ex.bc=1;exBI=BCT;exDL=IDL.length*1.9;bossCard(m,'도쿠가와','이에야스','10-10 · 인내의 장수','#5aa0ff')}}}
@@ -3125,7 +3125,11 @@ function prePlan(k){const p=(S.pre||[])[k],G={...S.g},inv=S.inv.slice();let miss
     if(gs){if(fits(G[gs],s)){it=G[gs];delete G[gs]}}else{const i=inv.findIndex(x=>x.pid===pid);if(i>=0&&fits(inv[i],s))it=inv.splice(i,1)[0]}
     if(!it){miss++;continue}if(G[s])inv.push(G[s]);G[s]=it;ch++}
   return{G,inv,miss,ch}}
-function preUse(k){if(!preHas(k)||k>=(S.preU||1))return;if(HB){toast('히데요시전 중에는 장비를 바꿀 수 없어요');return}
+// 전투 중(몹·무리가 남아 있거나 히데요시전)엔 바로 안 바꾸고 다음 전투(새 무리)부터 — 체력을 깎아 둔 뒤 파밍 세트로 바꿔 끼는 이득 막기(2026-12-13 사용자). 다시 누르면 취소
+let prePend=-1;const preInFight=()=>!!(HB||mob||pack.length);
+function preUse(k){if(!preHas(k)||k>=(S.preU||1))return;
+  if(preInFight()){if(prePend===k){prePend=-1;toast('예약을 취소했어요')}else{prePend=k;toast('전투 중이라 다음 전투부터 「'+preNm(k)+'」을(를) 착용해요')}render();return}prePend=-1;preDo(k)}
+function preDo(k){if(!preHas(k))return;
   const{G,inv,miss,ch}=prePlan(k);
   if(!ch){toast(miss?'프리셋 장비가 가방에 없어요(분해했거나 바뀜)':'이미 「'+preNm(k)+'」을(를) 착용 중이에요');return}
   if(inv.length>Math.max(invCap(),S.inv.length)){toast('가방 공간이 부족해요');return}
@@ -3144,7 +3148,7 @@ function preH(){const U=S.preU||1,gm=x=>`<span class="prG">${GHI(14)}</span>${fm
   return `<div class="ginfo prw"><div class="prh"><b>장비 프리셋</b><small>지금 장비를 저장해 두고 한 번에 바꿔 껴요</small></div><div class="prs">${Array.from({length:PREN},(_,k)=>{
     if(k>=U){const nx=k===U,c=PREC[k];return `<div class="prc lk"><div class="pn">🔒 프리셋 ${k+1}</div><small class="pp">${nx?'공훈으로 열기':'프리셋 '+k+' 먼저'}</small><div class="pb">${nx?`<button class="btn pri" data-prb="${k}" ${(S.gh||0)>=c?'':'disabled'}>${gm(c)}</button>`:`<button class="btn" disabled>${gm(c)}</button>`}</div></div>`}
     const has=preHas(k),on=preOn(k),p=(S.pre||[])[k],wi=has&&p.g.weap&&preFind(p.g.weap),pw=has?power(calc(prePlan(k).G)):0,n=has?Object.values(p.g).filter(id=>preFind(id)).length:0;
-    return `<div class="prc ${on?'on':''} ${has?'':'emp'}">${on?'<i class="prOn">착용 중</i>':''}<button class="prE" data-pre="${k}" aria-label="프리셋 ${k+1} 이름 바꾸기">✎</button><div class="pn">${esc(preNm(k))}</div><small class="pp">${has?'전투력 '+fmt(pw)+(n<Object.keys(p.g).length?` · ${Object.keys(p.g).length-n}칸 없음`:''):'비어 있음'}</small><div class="pb"><button class="btn${has&&!on?' pri':''}" data-pru="${k}" ${has&&!on?'':'disabled'}>착용</button><button class="btn" data-prs="${k}">저장</button></div></div>`}).join('')}</div></div>`}
+    return `<div class="prc ${on?'on':''} ${has?'':'emp'}">${on?'<i class="prOn">착용 중</i>':prePend===k?'<i class="prOn" style="background:#2e7fb8">다음 전투</i>':''}<button class="prE" data-pre="${k}" aria-label="프리셋 ${k+1} 이름 바꾸기">✎</button><div class="pn">${esc(preNm(k))}</div><small class="pp">${has?'전투력 '+fmt(pw)+(n<Object.keys(p.g).length?` · ${Object.keys(p.g).length-n}칸 없음`:''):'비어 있음'}</small><div class="pb"><button class="btn${has&&!on&&prePend!==k?' pri':''}" data-pru="${k}" ${has&&!on?'':'disabled'}>${prePend===k?'예약됨':'착용'}</button><button class="btn" data-prs="${k}">저장</button></div></div>`}).join('')}</div></div>`}
 function swapH(){if(!gswOn)return'';const sl=GK.find(x=>x[0]===gsel)[1],cur=S.g[gsel],L=S.inv.map((it,i)=>[it,i]).filter(([it])=>it.sl===sl&&!(sl===7&&it.r===5&&!Number.isInteger(it.u)&&(it.mk?'ring2':'ring1')!==gsel));
   const hd=`<div class="prh"><b>가방의 ${SL[sl][0]}${L.length?' '+L.length+'개':''}</b><small>${L.length?'전투력 순 · 눌러서 비교':''}</small><button class="gswX" data-gsx="1" aria-label="닫기">✕</button></div>`;
   if(!L.length)return `<div class="ginfo gswB">${hd}<p class="sub" style="margin:4px 0 0">바꿔 낄 장비가 가방에 없어요</p></div>`;
@@ -4451,7 +4455,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797134497;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797134991;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
