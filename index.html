@@ -894,7 +894,7 @@ const istat=it=>'+'+fmt(ev(it))+' '+({atk:'공격',hp:'체력',ship:'함포'}[SL
 function fmt(x){x=Math.floor(x);if(x<1e4)return x.toLocaleString('ko-KR');const u=['','만','억','조'],k=Math.min(3,Math.floor(Math.log10(x)/4)),v=x/10**(4*k);return(v<100?v.toFixed(1):Math.floor(v))+u[k]}
 
 /* ---------- state ---------- */
-const KEY='yss-idle-v1',INV=80,PNV='1.8';
+const KEY='yss-idle-v1',INV=80,PNV='1.9';
 const fresh=()=>({skins:[],skin:'',rskins:[],rskin:'',rc:'y',gh:0,cms:0,ms:0,gk:{},gf:'',hbest:0,ad:false,ae:true,dc:true,v:4,shp:[],pv:2,pn:PNV,rf:0,uq:[],ack:{},cm:{},es:{},ct:{},dg:null,ng:[],nc:[],nt:[],ep:Date.now(),tt:-1,uid:'',nick:'',rp:0,up:{},lv:1,xp:0,hp:100,st:0,g:{},inv:[],cx:{},ls:Date.now(),ret:true,dth:0,kills:0,best:1});
 let bulkR=0,bsel=-1,bfil=-1,bch=-1,gsel='weap',S=fresh(),L=true,tab='stage',mode='view',mob=null,spawnT=0,pT=0,deadT=0,sum=null;
 
@@ -3410,7 +3410,10 @@ function away(sec){
 }
 function refund(){if((S.pv||0)>=1)return 0;let t=0;for(const k in OLDUP){const[c0,g]=OLDUP[k];for(let i=0;i<(S.up[k]||0);i++)t+=Math.round(c0*g**i)}S.up={};S.rp=(S.rp||0)+t;S.pv=1;S.rf=t;return t}
 // 패치노트: 새 패치는 PNS 맨 앞에 [버전, 항목들]을 넣고 PNV를 올린다. 아직 못 본 버전만 보여 줌
-const PNS=[['1.8',[
+const PNS=[['1.9',[
+  '<b>장비 프리셋</b> 추가: 장비 탭 맨 위에서 지금 장비를 저장해 두고 버튼 한 번으로 바꿔 껴요. ✎로 이름을 붙일 수 있고, 2번 칸은 공훈 500·3번 칸은 2000으로 열려요. 프리셋에 든 장비는 자동·일괄 분해되지 않아요.',
+  '<b>장비 탭 개편</b>: 장비 칸을 누르면 가방 속 같은 부위 장비가 전투력 순으로 나와 바로 바꿔 낄 수 있어요. <b>착용 해제</b> 버튼이 생겼고, 함선 칸은 양쪽 반지 사이로 옮겼어요.',
+  ]],['1.8',[
   '몹 패시브 <b>재생</b>: 한 번 회복하면 <b>4초</b> 동안 다시 회복하지 않아요. 공격이 빠를수록 더 자주 회복하던 문제를 고쳐 9-2 퇴각 선단이 덜 버텨요.',
   '류성룡 <b>내정 근무</b> 경험치: 레벨과 상관없이 몇 초마다 레벨이 오르던 방식 → 9장 사냥 경험치의 약 80%를 받아요(레벨이 오를수록 느려져요).',
   '<b>류성룡 둔전</b> 생산량이 늘었어요(관청 레벨 0·10·20에서 9장 사냥의 약 0.9·1.2·1.5배).',
@@ -4448,7 +4451,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797134421;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797134497;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
