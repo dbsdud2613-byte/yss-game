@@ -3428,6 +3428,9 @@ function cmpBox(it){
   <div class="cc"><small>착용 중 (${SL[it.sl][0]}${k==='ring1'?' 1':k==='ring2'?' 2':''})</small>${cur?`<div class="cb" style="--rc:${icol(cur)}">${icon(cur.sl,icol(cur),cur)}</div>${idesc(cur)}`:'<div class="cb">-</div><b>비어 있음</b>'}</div>
   <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap;gap:6px;margin-left:auto"><button class="btn" style="white-space:nowrap" data-lock="${S.inv.indexOf(it)}">${it.lk?'잠금 해제':'잠금'}</button><button class="btn" style="white-space:nowrap" data-bdis="${S.inv.indexOf(it)}" ${it.lk?'disabled':''}>분해</button><button class="btn pri" style="white-space:nowrap" data-eqsel="${S.inv.indexOf(it)}">장착</button></span></div></div>${enhUI(it).replace('id="enh"','data-benh="'+S.inv.indexOf(it)+'"')}`}
 const enC=e=>e>=30?'e7':e>=20?'e6':e>=15?'e5':e>=10?'e4':e>=7?'e3':e>=4?'e2':'e1';
+// 장비 칸 반짝임 이어 가기(2026-12-13 사용자: 몹이 죽을 때마다 반짝임이 처음부터) — 화면을 다시 그릴 때마다 칸이 새로 만들어지므로, 새 칸의 애니메이션 시작 시점을 문서 시계에 맞춤(.lg glow 1.8s · .mn mnB 3.2s + mnG 1.8s)
+const anSel='.ib.lg,.gsl.lg,.ib.mn,.gsl.mn',anSync=e=>{const t=performance.now()/1000,g=`-${(t%1.8).toFixed(3)}s`;e.style.animationDelay=e.classList.contains('mn')?`-${(t%3.2).toFixed(3)}s,${g}`:g};
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches(anSel))anSync(n);if(n.firstElementChild)n.querySelectorAll(anSel).forEach(anSync)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}
 function itemTile(it,extra='',hm){return `<button class="ib ${it.r>=3?'lg':''}${it.r===5?' mn':''}" style="--rc:${icol(it)}" ${extra} title="${esc(iname(it))} · ${RN[it.r]} · ${istat(it)} · 품질 ${iq(it)}%" aria-label="${esc(iname(it))} ${RN[it.r]} ${istat(it)}">${qstar(it)}${icon(it.sl,icol(it),it)}<span>${it.e?`<b class="enT ${enC(it.e)}">+${it.e}</b>`:''}${fmt(ev(it))}</span>${better(it)?'<i class="up">▲</i>':''}${it.lk?'<i class="lk"></i>':hm?'<i class="hm"></i>':''}${Number.isInteger(it.s)?`<i class="chT">${it.s+1}장</i>`:''}</button>`}
 const done=m=>cx(m.id).d.length===TB[m.id].length;
 let mmId=null;
@@ -4740,7 +4743,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797172044;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797172295;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
