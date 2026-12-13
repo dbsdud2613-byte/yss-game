@@ -73,7 +73,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 @keyframes rise{to{transform:translateY(-40px);opacity:0}}
 .deadv{position:absolute;inset:0;display:none;place-items:center;background:rgba(10,12,20,.6);color:#fff;text-align:center;padding:16px}
 .gs{filter:url(#gsF)}.gs.hit{filter:url(#gsF) brightness(1.8)}
-.tgBl{animation:tgBl .3s ease-in-out 10 alternate}@keyframes tgBl{from{filter:none;opacity:1;transform:translateY(-50%) scale(1)}to{filter:drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 14px #ff5040) brightness(1.4);opacity:1;transform:translateY(-50%) scale(1.35)}}
+.tgB{animation:tgBob .45s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #ff2020) drop-shadow(0 0 2px #000)}@keyframes tgBob{from{transform:translateY(-5px)}to{transform:translateY(3px)}}@media (prefers-reduced-motion:reduce){.tgB{animation:none}}.tgBl{animation:tgBl .3s ease-in-out 10 alternate}@keyframes tgBl{from{filter:none;opacity:1;transform:translateY(-50%) scale(1)}to{filter:drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 14px #ff5040) brightness(1.4);opacity:1;transform:translateY(-50%) scale(1.35)}}
 .coBlk{position:absolute;inset:0;pointer-events:none;z-index:3}
 .coBlkF{position:absolute;inset:0;background:radial-gradient(circle at 32% 55%,rgba(220,245,255,.85),rgba(120,200,255,.35) 40%,rgba(80,160,255,0) 75%);box-shadow:inset 0 0 50px 18px rgba(140,210,255,.9);animation:coBlkF .9s ease-out forwards}@keyframes coBlkF{0%{opacity:1}100%{opacity:0}}
 .coBlkB{position:absolute;left:50%;top:132px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;padding:6px 18px 8px;background:rgba(10,30,60,.88);border:3px solid #8fd8ff;box-shadow:0 0 0 2px #04101e,0 0 24px rgba(120,210,255,.9);font-family:Galmuri11,"Noto Sans KR",sans-serif;font-weight:700;color:#fff;text-shadow:1px 1px 0 #000;animation:coBlkB 1.5s ease-out forwards}
@@ -604,13 +604,13 @@ const BAL={
  hbAtk:.521,   // 19차 .46 → .521: bAT[8] .6 → .53 보정(.46×.6/.53), 히데요시 세기 그대로 / 2026-12-11 .138 → .276: 9장 몹 공격력(MFA) 1 → .5 보정 / 5차 .276 → .46: 9-5 보스 공격력 bAT .6 보정(.276/.6), 히데요시 세기 그대로
  hbIv:.7,       // 공격 간격(초)
  hbCap:180,     // 히데요시전 시간 상한(초). 점수는 총 딜
- hbPh:[0,2e8,5e9,9e9,1.4e10],  // 페이즈 시작 누적 피해(1~5페이즈) — 밸런스 담당이 맞춤. 2026-12-12 17차 3·4·5페이즈 1.15e9·7e9·1.1e10 → 5e9·9e9·1.4e10(사용자: 3페이즈는 협공을 연 뒤 성장해서 보는 목표 — 해금 직후 협공 피해 2.6~5.3e9(현실적 유저)·2.6~3.7e9(진행 봇)라 2.8e9면 거의 바로 3페이즈. 5e9: 3페이즈 해금 뒤 현실적 약 4h·진행 봇 약 10h, 4페이즈 약 22·30h, 5페이즈 76·88h — sim/hp3_sim.py, BALANCE.md 17차). 2026-12-12 16차 3페이즈 2.8e9 → 1.15e9(9-5·협공 해금이 약 51·55h로 당겨져 해금 캐릭터 판별 최저 1.24e9). 2026-12-12 13차 3페이즈 3e9 → 2.8e9(해금 캐릭터 최저 2.95e9 — 류성룡 순환 레벨 운). 2026-12-11 2·3페이즈 3e8·5e9 → 2e8·4.2e9 / 5차 3·4·5페이즈 4.2e9·9e9·1.3e10 → 3e9·7e9·1.1e10(9-5 약 65시간·협공 해금 약 64시간으로 당겨진 캐릭터 기준)
- hbPhA:[1,1.4,1.9,3.6,6], // 페이즈별 히데요시 공격력 배율(2페이즈부터 공격력·공격 속도 상승, 3 소환, 4 대포, 5 광폭화)
- hbPhS:[1,1.2,1.25,1.4,2], // 페이즈별 공격 속도 배율(5페이즈 광폭화)
+ hbPh:[0,2e8,3.6e9,6.4e9,1.2e10],  // 페이즈 시작 누적 피해(1~5페이즈) — 밸런스 담당이 맞춤. 2026-12-13 28차 4·5페이즈 7e9·1.25e10 → 6.4e9·1.2e10(앞열 피로·보호막/회복 상한 뒤 교대 봇 기준 해금 뒤 3·4·5페이즈 진행 봇 6.3·약 28·약 100h, 현실적 유저 10·약 29h — BALANCE.md 28차). 2026-12-13 27차 4·5페이즈 6e9·1e10 → 7e9·1.25e10(협공을 일찍 쓰러지게 바꾼 뒤(coPhA·대포·방어력) 해금 뒤 3·4·5페이즈 진행 봇 6.3·28·97h, 현실적 유저 8·30h — 3페이즈는 그대로, BALANCE.md 27차). 페이즈 시작 누적 피해(1~5페이즈) — 밸런스 담당이 맞춤. 2026-12-12 24차 3·4·5페이즈 5e9·9e9·1.4e10 → 3.6e9·6e9·1e10(징비록이 이순신만 쌓여 류성룡 탱커 협공 피해 약 -25% → 17차 도달 시각 되돌림: 진행 봇 3·4·5페이즈 해금 뒤 10·28·95h, 현실적 유저 3·4페이즈 6·28h — BALANCE.md 24차). 2026-12-12 17차 3·4·5페이즈 1.15e9·7e9·1.1e10 → 5e9·9e9·1.4e10(사용자: 3페이즈는 협공을 연 뒤 성장해서 보는 목표 — 해금 직후 협공 피해 2.6~5.3e9(현실적 유저)·2.6~3.7e9(진행 봇)라 2.8e9면 거의 바로 3페이즈. 5e9: 3페이즈 해금 뒤 현실적 약 4h·진행 봇 약 10h, 4페이즈 약 22·30h, 5페이즈 76·88h — sim/hp3_sim.py, BALANCE.md 17차). 2026-12-12 16차 3페이즈 2.8e9 → 1.15e9(9-5·협공 해금이 약 51·55h로 당겨져 해금 캐릭터 판별 최저 1.24e9). 2026-12-12 13차 3페이즈 3e9 → 2.8e9(해금 캐릭터 최저 2.95e9 — 류성룡 순환 레벨 운). 2026-12-11 2·3페이즈 3e8·5e9 → 2e8·4.2e9 / 5차 3·4·5페이즈 4.2e9·9e9·1.3e10 → 3e9·7e9·1.1e10(9-5 약 65시간·협공 해금 약 64시간으로 당겨진 캐릭터 기준)
+ hbPhA:[1,1.4,1.9,3.6,6], // 페이즈별 히데요시 공격력 배율(2페이즈부터 공격력·공격 속도 상승, 3 소환, 4 대포, 5 광폭화) — 단독은 2페이즈까지라 [0]·[1]만 쓰임, 협공은 coPhA(27차)
+ hbPhS:[1,1.2,1.25,1.4,2], // 페이즈별 공격 속도 배율(5페이즈 광폭화) — [2]~[4]는 협공에서만 쓰임
  hbBarN:[3,8,6,6], // 히데요시 체력바: 1~4페이즈를 각각 몇 줄로 나눌지(2~4페이즈는 뒤로 갈수록 한 줄이 길어짐). 5페이즈는 끝없이 줄이 이어짐 — 표시만, 밸런스 무관
  hbBarR:.08,    // 5페이즈 첫 줄 = 5페이즈 문턱 × hbBarR, 그 뒤 줄마다 ×1.1
  hbCanT:12,     // 4페이즈부터 대포 간격(초)
- hbCan:10,       // 대포 피해(공격력 배)
+ hbCan:2.5,       // 대포 피해(공격력 배, 4페이즈부터 = 협공에서만). 27차 10 → 2.5: 한 방에 쓰러뜨리던 대포를 평타처럼 깎는 피해로(300시간 캐릭터가 180초 가까이 버티게)
  hbDay:5,       // 하루 실전 횟수(혼자·협공 합산), 연습은 무제한
  stN:3,         // 다음 스테이지 조건: 그 스테이지 몹 연속 처치 수(죽거나 스테이지를 옮기면 처음부터). 9-5(히데요시)·7-5(류성룡)도 같음
  msB:2,         // 월광석 강화 비용 = msB × (현재 단계+1)  — 밸런스 담당
@@ -628,9 +628,9 @@ const BAL={
  // 히데요시 협공
  coVolMin:18,   // 일제사격 간격 coVolMin~coVolMin+coVolRnd초, 두 장수 모두 최대 체력 100% 피해(등패로만 줄임)
  coVolRnd:4,
- coSwapCd:15,   // 앞열 교대 쿨(초)
+ coSwapCd:5,   // 앞열 교대 쿨(초)
  coDpCd:15,     // 등패 쿨(초)
- coDpDur:1.3,   // 등패 지속(초)
+ coDpDur:.8,   // 등패 지속(초)
  coDp:.3,       // 등패 피해 감소 = coDp + coDpL × 류성룡 유물 7번(0부터) 강화 단계
  coDpL:.02,
  coBack:.2,     // 뒷열이 받는 피해 비율
@@ -640,9 +640,17 @@ const BAL={
  coRyuDmg:.24,   // 협공에서 류성룡 평타·범위 피해 배율
  coSumT:30,     // 소환 간격(초) — 페이즈 상관없이 협공 처음부터(2026-12-11 사용자), 최대 coSumMax명, 한 명당 히데요시 받는 피해 ×.5
  coSumMax:3,
- coJsN:10,      // 징비록: 앞열 장수가 coJsN번 맞을 때마다 그 장수 피해 +(5+.5×유물 단계)% (2026-12-11 사용자: 20 → 10)
+ coJsN:5,      // 징비록: 이순신이 앞열에서 coJsN번 맞을 때마다 이순신 피해 +coJp(2026-12-12 사용자: 이순신만, 10회 → 5회마다 절반씩)
+ coJpK:.2,     // 징비록 1회 증가량 배율(기본 5%+0.5%×유물 단계에 곱함) — 26차 .5 → .2(이순신 앞 운영이 살아남게 된 뒤 월하 무기 캐릭터에서 너무 셈)
  coSumS:8,      // 소환 장수 체력 = 지금까지 히데요시에게 준 초당 피해(소환 감소 전) × coSumS초 — 🎯로 집중하면 약 이만큼 걸려 잡힘(캐릭터 세기와 무관하게 의미 있게, 2026-12-11 사용자)
  coLsCap:.05,   // 협공 중 이순신 흡혈 상한(초당 최대 체력 비율)
+ coRyuHeal:[.05,5],   // 협공 중 류성룡 자기 회복 상한(26차): [초당 최대 체력 비율, 모아 둘 수 있는 초] — 재생·구휼·측우기(회복 배율 healm 포함) 합계, 이순신 쪽 회복은 그대로. 협공에서만 읽음
+ coRyuSh:.2,   // 협공 중 류성룡 방비 보호막 상한(류성룡 최대 체력 비율, 26차, 이순신 보호막은 그대로)
+ coYiFr:.4,   // 협공 중 이순신이 앞열(또는 혼자)일 때 받는 일반 피해 배율(일제사격 제외, 26차)
+ coPhA:[3,3.3,3.9,3.8,4.4], // 협공 페이즈별 히데요시 공격력 배율(27차 새로, 단독은 hbPhA; 28차 [3,4.2,4.8,4.8,5.5] → [3,3.3,3.9,3.8,4.4] — 앞열 피로로 받는 피해가 늘어난 만큼 낮춤) — 평타·소환 장수·대포에 곱함(일제사격은 최대 체력 비율이라 무관). 해금 직후 60~100초·월하+4/신화+10 약 120초·300시간 180초 가까이 버티게(사용자 2026-12-13) — 1·2페이즈는 hbPhA의 3배, 3·4페이즈 4.8(4페이즈는 대포가 더해짐)·5페이즈 5.5(+광폭화 공속)
+ coYiSh:.3,   // 협공 중 이순신이 받는 류성룡 방비 보호막 상한(이순신 최대 체력 비율, 28차 — 예전엔 상한 없이 류성룡 공격력을 따라 커져 진행 봇 해금 +4~8시간이면 평균 162초를 버팀). 협공에서만 읽음
+ coYiHeal:[.06,3],   // 협공 중 이순신이 받는 류성룡 회복(구휼·측우기, healm 포함) 상한(28차): [초당 이순신 최대 체력 비율, 모아 둘 수 있는 초]. 협공에서만 읽음
+ coFtg:[.02,1,6,.1],   // 협공 앞열 피로(28차 새 규칙): 앞열에 선 장수는 초당 받는 피해 +2%씩 쌓여 최대 +100%, 뒷열로 빠져 6초(교대 쿨 5초보다 길게 — 쿨마다 교대 남발 견제)가 지나면 초당 10%씩 풀림. 두 장수 모두, 일제사격 제외(평타·소환 장수·대포). 고정 운영(교대 안 함)보다 판단 교대가 확실히 세게
  // 류성룡
  rRPE:2.5,      // 복직 포인트 = 레벨^rRPE
  rRDB:2,        // 쓰러지면 rRDB장 뒤로
@@ -894,7 +902,7 @@ const istat=it=>'+'+fmt(ev(it))+' '+({atk:'공격',hp:'체력',ship:'함포'}[SL
 function fmt(x){x=Math.floor(x);if(x<1e4)return x.toLocaleString('ko-KR');const u=['','만','억','조'],k=Math.min(3,Math.floor(Math.log10(x)/4)),v=x/10**(4*k);return(v<100?v.toFixed(1):Math.floor(v))+u[k]}
 
 /* ---------- state ---------- */
-const KEY='yss-idle-v1',INV=80,PNV='1.9';
+const KEY='yss-idle-v1',INV=80,PNV='2.0';
 const fresh=()=>({skins:[],skin:'',rskins:[],rskin:'',rc:'y',gh:0,cms:0,ms:0,gk:{},gf:'',hbest:0,ad:false,ae:true,dc:true,v:4,shp:[],pv:2,pn:PNV,rf:0,uq:[],ack:{},cm:{},es:{},ct:{},dg:null,ng:[],nc:[],nt:[],ep:Date.now(),tt:-1,uid:'',nick:'',rp:0,up:{},lv:1,xp:0,hp:100,st:0,g:{},inv:[],cx:{},ls:Date.now(),ret:true,dth:0,kills:0,best:1});
 let bulkR=0,bsel=-1,bfil=-1,bch=-1,gsel='weap',S=fresh(),L=true,tab='stage',mode='view',mob=null,spawnT=0,pT=0,deadT=0,sum=null;
 
@@ -1147,7 +1155,7 @@ function step(dt0){
     const ma=(mob.hb?HIDE.atk*hbMul():mob.m.atk*szF(mob.m))*(mob.rage?(BW()?1.3:1.5):1)*(mob.cnt?.4:1)*(mob.wk>0?1-BAL.mrWk:1),hits=(mob.cnt=0)||roll('multi')?2:1;if(hits>1)mfx('연속 공격!','#ff9a3c');
     for(let h=0;h<hits;h++){
     let d=ma*(0.9+Math.random()*0.2);if(roll('crit')){d*=2;mfx('강타!','#ff4040')}d*=1-P.def;if(sk.iron)d*=sk.iron>1?.75:.85;if(!(HB&&HB.co))d=armD(d);
-    if(L)fxHurt(d,sk.iron);if(hurtP(d))return;
+    if(L)fxHurt(d,sk.iron);if(HB&&HB.co?coHurt(d,1):hurtP(d))return;  // 협공은 맞는 사람 각자 방어력(coHurt ar) — 27차: 예전엔 협공 평타에 방어력이 빠져 있었음
     if(S.hp>0&&sk.resolve&&rsCd<=0&&S.hp<maxHp()*.3){S.hp+=maxHp()*(sk.resolve>1?.5:.3);rsCd=20*P.skcd;if(L)fxSkill('resolve')}
     if(hasP('drain')){mob.hp=Math.min(mob.max,mob.hp+d*(BW()?.3:.4))}
     if(roll('bleed')){pDot={t:3,dps:ma*.3,k:'bleed'};pfx('출혈','#ff4040')}else if(roll('poison')){pDot={t:4,dps:ma*.2,k:'poison'};pfx('중독','#7be08a')}
@@ -1356,7 +1364,7 @@ function exKill(m){exLoot(m);const e=S.ex;if(!e||m.ex!==e.i)return;
   const ia=m.ex===EX.length-1?ieArm(L):null;
   if(m.ex===EX.length-1){exDay().n++;if(L){SND.play('kill',1);toast3('원정 성공!','도쿠가와 이에야스를 쓰러뜨렸어요 · 오늘 '+exDay().n+'/'+BAL.exDay,{g:'勝'});const tot=e.ms||0;const fl=[...(fb?['최초 처치 보상'+(BAL.exFB[e.i]?' · 스테이지 탭에서 공훈 +'+BAL.exFB[e.i]:'')]:[]),...(ia&&/오늘 첫/.test(ia[1])?['오늘 첫 처치 보상 · 월하 방어구 확정']:[])];setTimeout(()=>bxOpen({ex:1,wait:1,ph:4,gx:0,mx:tot,ac:ia&&ia[0],acs:ia&&ia[1],fl}),900)}exEnd();return}
   e.i++;e.k=0;e.t=0;e.w=0;e.wv=0;e.wk=0;e.wq=0;exAdv(1);if(L){note('원정 '+SN(40+e.i)+' '+EX[e.i].n);toast2('원정 '+SN(40+e.i)+' '+EX[e.i].n+(exFast()?' (돌파한 스테이지 ×'+BAL.exSpd+')':''))}}
-const hbMul=()=>HB?BAL.hbPhA[HB.ph|0]:1,hbSpd=()=>HB?BAL.hbPhS[HB.ph|0]:1;
+const hbMul=()=>HB?(HB.co?BAL.coPhA:BAL.hbPhA)[HB.ph|0]:1,hbSpd=()=>HB?BAL.hbPhS[HB.ph|0]:1;
 const osakaV2=()=>{const R_=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;let o='';
  o+=`<defs><linearGradient id="osk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160820"/><stop offset=".3" stop-color="#4a1430"/><stop offset=".55" stop-color="#9a2a30"/><stop offset=".75" stop-color="#e2683a"/><stop offset=".9" stop-color="#f6b45e"/><stop offset="1" stop-color="#ffd890"/></linearGradient><radialGradient id="osun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient></defs>`;
  o+=`<rect x="-600" y="-170" width="2000" height="420" fill="url(#osk2)"/>`;
@@ -3414,7 +3422,15 @@ function away(sec){
 }
 function refund(){if((S.pv||0)>=1)return 0;let t=0;for(const k in OLDUP){const[c0,g]=OLDUP[k];for(let i=0;i<(S.up[k]||0);i++)t+=Math.round(c0*g**i)}S.up={};S.rp=(S.rp||0)+t;S.pv=1;S.rf=t;return t}
 // 패치노트: 새 패치는 PNS 맨 앞에 [버전, 항목들]을 넣고 PNV를 올린다. 아직 못 본 버전만 보여 줌
-const PNS=[['1.9',[
+const PNS=[['2.0',[
+  '<b>히데요시 협공 개편</b>: 이제 그냥 버티는 전투가 아니에요. 협공을 막 열었을 땐 1분 남짓 버티는 게 목표이고, 성장할수록 오래 버텨요.',
+  '협공에 <b>앞열 피로</b>가 생겼어요. 앞열에 오래 서 있으면 받는 피해가 점점 늘고, 뒷열에서 쉬어야 풀려요. 두 장수를 <b>때맞춰 교대</b>할수록 높은 점수가 나와요.',
+  '<b>앞열 교대</b> 재사용 15초 → 5초, <b>등패</b> 1.3초 → 0.8초(타이밍을 맞춰 눌러야 막혀요).',
+  '<b>징비록 초고</b>: 이순신이 앞열에서 맞을 때만 쌓여요. 이순신을 앞에 세우는 운영도 할 만해졌어요.',
+  '협공에서 류성룡이 이순신에게 주는 보호막·회복에 상한이 생겼어요.',
+  '버그 수정: 협공에서 히데요시 평타에 <b>방어력</b>이 적용되지 않던 문제를 고쳤어요. 협공 중 류성룡 유물을 바꿀 수 있던 문제도 막았어요.',
+  '페이즈가 오르는 피해량이 바뀌었어요. 소환 장수를 가리키는 <b>타겟 화살표</b>가 생겼어요.',
+  ]],['1.9',[
   '<b>장비 프리셋</b> 추가: 장비 탭 맨 위에서 지금 장비를 저장해 두고 버튼 한 번으로 바꿔 껴요. ✎로 이름을 붙일 수 있고, 2번 칸은 공훈 500·3번 칸은 2000으로 열려요. 프리셋에 든 장비는 자동·일괄 분해되지 않아요.',
   '<b>장비 탭 개편</b>: 장비 칸을 누르면 가방 속 같은 부위 장비가 전투력 순으로 나와 바로 바꿔 낄 수 있어요. <b>착용 해제</b> 버튼이 생겼고, 함선 칸은 양쪽 반지 사이로 옮겼어요.',
   ]],['1.8',[
@@ -3902,8 +3918,8 @@ const RRL=[['측우기',L=>`${BAL.rRlFx[0][0]}초마다 공격력 ${Math.round(B
  ['화차',L=>`${BAL.hwCd}초마다 신기전 ${BAL.hwN}연발: 한 발마다 모든 적에게 공격력 ${Math.round(BAL.hwX*100*(1+.1*L))}% (치명타 가능) · 웨이브를 쓸면 다음 웨이브로 이어 쏨`,'범위 피해 +10%p'],
  ['훈련도감 인장',L=>`경험치 +${Math.round(BAL.rRlFx[5][0]*100*(1+.1*L))}%`,'복직 포인트 +10%'],
  ['마패',L=>`장비 드롭률 +${Math.round(BAL.rRlFx[6][0]*100*(1+.1*L))}%`,'분해석 획득 +20%'],
- ['등패',L=>`버튼: 1.3초간 두 장수 받는 피해 -${30+2*L}% (쿨타임 15초)`,'최대 체력 +10%'],
- ['징비록 초고',L=>`앞열 장수가 ${BAL.coJsN}회 피격될 때마다 그 장수가 주는 피해 +${(5+.5*L).toFixed(1)}% (무한 중첩, 합연산)`,'받는 피해 -5%']];
+ ['등패',L=>`버튼: ${BAL.coDpDur}초간 두 장수 받는 피해 -${30+2*L}% (쿨타임 15초)`,'최대 체력 +10%'],
+ ['징비록 초고',L=>`이순신이 앞열에서 ${BAL.coJsN}회 피격될 때마다 이순신이 주는 피해 +${(BAL.coJpK*(5+.5*L)).toFixed(2).replace(/\.?0+$/,'')}% (무한 중첩, 합연산)`,'받는 피해 -5%']];
 const rrl=c=>S.ry.rl[c]||0,rOwn=c=>c<=Math.max(S.ry.mx,S.ry.top||0),rEng=c=>rrl(c)>=10&&rOwn(c),rEngK=()=>RCH.every((_,c)=>rEng(c))?1.5:1,rEqR=()=>{const e=S.ry.re;return Number.isInteger(e)&&e>=0&&rOwn(e)?e:-1},rRF=()=>1+.1*rrl(rEqR());
 const rlCost=(c,L)=>Math.round((L+1)*(c>=7&&L>=5?BAL.rRlC2:BAL.rRlC)*(BAL.rRlM[c]||1));
 let rSh=0,rShT=0,rCkS=0,rCkH=0,rDay=0,rHwQ=0,rHwT=0,rHwK=0;
@@ -4338,7 +4354,7 @@ function rAct(a,v){const R=S.ry;
   else if(a==='up5'){const u=RUP.find(x=>x[0]===v);if(u&&rUpOK(u)){const[m,c]=rUpN(v,5);if(m>0&&R.rp>=c){R.rp-=c;R.up[v]=rul(v)+m;rRe();toast(u[1]+' Lv.'+R.up[v])}}}
   else if(a==='up'){const u=RUP.find(x=>x[0]===v),c=rucost(v);if(u&&rUpOK(u)&&R.rp>=c&&rul(v)<u[3]){R.rp-=c;R.up[v]=rul(v)+1;rRe();toast(u[1]+' Lv.'+R.up[v])}}
   else if(a==='rlu'){const c=+v,L2=rrl(c),cost=rlCost(c,L2);if(rOwn(c)&&L2<10&&(R.st[c]||0)>=cost){R.st[c]-=cost;R.rl[c]=L2+1;rRe();toast(`${RRL[c][0]} +${L2+1}${L2+1>=10?' · 각인 완성!':''}`)}}
-  else if(a==='rle'){const c=+v;R.re=R.re===c?-1:c;rCkS=0;rCkH=0;rRe();R.hp=Math.min(R.hp,rMax());toast(R.re===c?RRL[c][0]+' 장착':'유물 장착 해제')}
+  else if(a==='rle'){if(HB&&HB.co){toast('협공 중에는 류성룡 유물을 바꿀 수 없어요');return}const c=+v;R.re=R.re===c?-1:c;rCkS=0;rCkH=0;rRe();R.hp=Math.min(R.hp,rMax());toast(R.re===c?RRL[c][0]+' 장착':'유물 장착 해제')}
   else if(a==='nak'){if(fqL('r')<=0){toast('낙향은 하루 '+BAL.fqN+'번까지예요. 내일 다시 할 수 있어요');return}fqD().r++;const rp0=S.ry.rp;rDie();if(njW()){rDead=0;rMobs=[];$('dthm').classList.remove('show');$('deadv').classList.remove('show');if(who==='r')rDraw();njLive();toast2('낙향 — 복직 포인트 +'+fmt(S.ry.rp-rp0)+' · 내정 근무는 그대로');return}if(who==='r'){rDraw();$('deadv').classList.add('show')}toast('낙향했어요. 복직 포인트를 받았어요')}
   save();hud();rRender()}
 setInterval(()=>{if(who==='r'&&tab==='r_nj'&&!document.hidden)rRender()},5000);
@@ -4350,11 +4366,11 @@ $('whoT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 
 // ===== 히데요시 협공 =====
-const coDpRed=()=>BAL.coDp+BAL.coDpL*rrl(7),coJp=()=>.05+.005*rrl(8);
+const coDpRed=()=>BAL.coDp+BAL.coDpL*rrl(7),coJp=()=>BAL.coJpK*(.05+.005*rrl(8));
 const coFront=()=>HB.yd?'r':HB.rd?'y':HB.fr,coMul=w=>HB&&HB.co?(1+(HB.jk[w]||0)*coJp())*(HB.vul>0?1+HB.vm:1)*(RPw?RPw.com||1:1):1;
 function coYX(){return HB&&HB.co&&HB.fr==='r'&&!HB.rd?205:280}
 function coRX(){return HB&&HB.co&&(HB.fr==='r'||HB.yd)&&!HB.rd?280:205}
-function coInit(){rRe();pxW=1;try{pxImg('dungpae',dpV(),[-56,-74,112,148],{sprite:1,step:12})}finally{pxW=0}return{co:1,rhp:rMax(),rsh:0,rshT:0,ysh:0,yshT:0,fr:'y',swT:0,dpT:0,dpOn:0,hits:0,js:0,jh:{y:0,r:0},jk:{y:0,r:0},rpt:0,vul:0,vm:0,bl:0,bm:0,yd:0,rd:0,gut:0,at:0,wx:0,vN:BAL.coVolMin+Math.random()*BAL.coVolRnd,sms:[],smT:0,smTip:0,smB:0,tg:'h'}}
+function coInit(){rRe();pxW=1;try{pxImg('dungpae',dpV(),[-56,-74,112,148],{sprite:1,step:12})}finally{pxW=0}return{co:1,rhp:rMax(),rsh:0,rshT:0,ysh:0,yshT:0,fr:'y',swT:0,dpT:0,dpOn:0,hits:0,js:0,jh:{y:0,r:0},jk:{y:0,r:0},rpt:0,vul:0,vm:0,bl:0,bm:0,yd:0,rd:0,gut:0,at:0,wx:0,vN:BAL.coVolMin+Math.random()*BAL.coVolRnd,sms:[],smT:0,smTip:0,smB:0,tg:'h',rs:{y:0,r:0},fgy:0,fgr:0}}
 const coSmHp=()=>{const H=HB;return Math.max(HIDE.atk*hbMul()*20,BAL.coSumS*H.dmg/Math.max(10,H.t)/coSmRed())},coSmRed=()=>.5**(HB&&HB.co?HB.sms.length:0);
 function coSmHit(m,d){const H=HB;if(!m||m.hp<=0)return;m.hp-=d;if(m.hp<=0){H.sms.splice(H.sms.indexOf(m),1);if(!H.sms.length&&H.tg==='s'){H.tg='h';coTgA()}if(L){floatT(470,120,m.m.n+' 격파!','#7be08a','dmg big');coSmDraw();coHud()}note('[협공] 소환 장수 '+m.m.n+' 격파')}}
 function coHit(d,w){const H=HB;if(H.tg==='s'&&H.sms.length){coSmHit(H.sms[0],d*coMul(w));return 's'}const v=d*coMul(w)*coSmRed();H.dmg+=v;const sk=w==='r'?'ryu':dS;H.src[sk]=(H.src[sk]||0)+v;return v}
@@ -4379,9 +4395,9 @@ function coHurt(d,ar){const H=HB;
   if(H.va)coVolleyFx();
   if(H.va&&H.dpOn>0)coReflect();
   const dpM=H.dpOn>0?1-coDpRed():1,solo=H.yd||H.rd?BAL.coSolo:1;d*=dpM*solo;
-  H.hits++;if(!H.va){const f=coFront();if(++H.jh[f]%BAL.coJsN===0){H.jk[f]++;H.js++;if(L)floatT(f==='y'?coYX()+60:250,90,`징비록 ${f==='y'?'이순신':'류성룡'} +${Math.round(H.jk[f]*coJp()*1000)/10}%`,'#ffd36a','dmg big')}}
-  const raw=d/Math.max(.05,1-P.def),yf=H.yd?0:(H.va||H.fr==='y'||H.rd?1:BAL.coBack),rf=H.rd?0:(H.va||H.fr==='r'||H.yd?1:BAL.coBack);
-  let yD=d*yf,rD=raw*Math.max(BAL.coRyuDtk,RPw.dtk)*rf*BAL.coRyuAtk;if(H.va){yD=H.yd?0:maxHp()*dpM*solo;rD=H.rd?0:rMax()*dpM*solo}else if(ar){if(yD>0&&P.arm>0)yD=Math.max(yD*BAL.armMin,yD-P.arm);if(rD>0&&RPw.arm>0)rD=Math.max(rD*BAL.armMin,rD-RPw.arm)}
+  H.hits++;if(!H.va){const f=coFront();if(f==='y'&&++H.jh.y%BAL.coJsN===0){H.jk.y++;H.js++;if(L)floatT(coYX()+60,90,`징비록 이순신 +${Math.round(H.jk.y*coJp()*1000)/10}%`,'#ffd36a','dmg big')}}  // 징비록은 이순신만(2026-12-12 사용자: 류성룡 몸빵 플레이에 패널티)
+  const raw=d/Math.max(.05,1-P.def),yf=H.yd?0:H.va?1:(H.fr==='y'||H.rd?BAL.coYiFr:BAL.coBack),rf=H.rd?0:(H.va||H.fr==='r'||H.yd?1:BAL.coBack);
+  const fw=coFront();let yD=d*yf*(fw==='y'?1+H.fgy:1),rD=raw*Math.max(BAL.coRyuDtk,RPw.dtk)*rf*BAL.coRyuAtk*(fw==='r'?1+H.fgr:1);if(H.va){yD=H.yd?0:maxHp()*dpM*solo;rD=H.rd?0:rMax()*dpM*solo}else if(ar){if(yD>0&&P.arm>0)yD=Math.max(yD*BAL.armMin,yD-P.arm);if(rD>0&&RPw.arm>0)rD=Math.max(rD*BAL.armMin,rD-RPw.arm)}  // 앞열 피로(28차)는 앞열 장수만, 일제사격 제외
   if(H.va&&L){if(yD>0)floatT(fxP.x,fxP.y-120,'일제사격 -'+fmt(Math.round(yD)),'#ff4040','dmg big');if(rD>0)coRF('일제사격 -'+fmt(Math.round(rD)),'#ff4040',1)}
   if(yD>0){if(H.ysh>0){const a=Math.min(H.ysh,yD);H.ysh-=a;yD-=a}S.hp-=yD;
     if(S.hp<=0&&P.us[8]&&undT<=0){S.hp=maxHp()*.1;undT=60;if(L)floatT(fxP.x,fxP.y-90,'불멸의 의지!','#2fb35a')}
@@ -4390,21 +4406,28 @@ function coHurt(d,ar){const H=HB;
     if(H.rhp<=0){const l=rul('gut');if(l>0&&!H.gut){H.gut=1;H.rhp=rMax()*(.14+rUE('gut')*l);coRF('불굴!','#ffd36a',1)}else{H.rhp=0;H.rd=1;note('[협공] 류성룡이 쓰러졌어요');if(L)drawScene()}}}
   if(H.yd){S.hp=maxHp();hbEnd('dead');return true}  // 이순신이 쓰러지면 패배(류성룡만 남으면 시간만 끌어서, 2026-12-11 사용자)
   return false}
+// 협공 류성룡 자기 회복: 상한 coRyuHeal(초당 최대 체력 비율, 모아 두는 초)까지만(26차)
+function coRH(v){const H=HB,a=Math.max(0,Math.min(v,H.rhB||0,rMax()-H.rhp));H.rhB=(H.rhB||0)-a;H.rhp+=a}
+// 협공 이순신이 받는 류성룡 회복: 상한 coYiHeal(초당 이순신 최대 체력 비율, 모아 두는 초)까지만(28차)
+function coYH(v){const H=HB;if(H.yd)return;const a=Math.max(0,Math.min(v,H.yhB||0,maxHp()-S.hp));H.yhB=(H.yhB||0)-a;S.hp+=a}
 function coProc(it){const t=rskT(it);if(!t)return;const sk=RSK[it.sl],P0=sk[2][t-1]*RPw.procm;if(Math.random()>=P0)return;const H=HB,mag=sk[3][t-1]*(1+kbOf(it)),cr=Math.random()<RPw.cri,cm=cr?RPw.cd:1;
-  if(it.sl===0){const v=RPw.a*mag*cm/30;H.rsh=Math.max(H.rsh,v);H.ysh=Math.max(H.ysh,v);H.rshT=H.yshT=5;coRF(`방비 ${cr?'치명! ':''}🛡${fmt(v)}`,'#8fd0ff')}
-  else if(it.sl===1){const v=RPw.a*mag*cm*RPw.healm/30;H.rhp=Math.min(rMax(),H.rhp+v);if(!H.yd)S.hp=Math.min(maxHp(),S.hp+v);coRF(`구휼 ${cr?'치명! ':''}+${fmt(v)}`,'#7be08a')}
+  if(it.sl===0){const v=RPw.a*mag*cm/30;H.rsh=Math.max(H.rsh,Math.min(v,rMax()*BAL.coRyuSh));H.ysh=Math.max(H.ysh,Math.min(v,maxHp()*BAL.coYiSh));H.rshT=H.yshT=5;coRF(`방비 ${cr?'치명! ':''}🛡${fmt(v)}`,'#8fd0ff')}
+  else if(it.sl===1){const v=RPw.a*mag*cm*RPw.healm/30;coRH(v);coYH(v);coRF(`구휼 ${cr?'치명! ':''}+${fmt(v)}`,'#7be08a')}
   else if(it.sl===2){H.bl=4;H.bm=mag*.5;coRF('교란!','#d0a8ff')}
   else if(it.sl===3){H.vul=4;H.vm=mag;coRF('탄핵!','#ffb070')}
   else if(it.sl===4){if(mob&&!(H.sti>0)){mob.stun=Math.max(mob.stun||0,.6);H.sti=6;coRF('호령!','#ffe27a')}}}
 function coTick(dt){const H=HB,R=S.ry;
+  {const c=rMax()*BAL.coRyuHeal[0];H.rhB=Math.min(c*BAL.coRyuHeal[1],(H.rhB||0)+c*dt)}
+  {const c=maxHp()*BAL.coYiHeal[0];H.yhB=Math.min(c*BAL.coYiHeal[1],(H.yhB||0)+c*dt)}
+  {const F=BAL.coFtg,f=coFront();for(const w of['y','r']){const k='fg'+w;if(f===w)H[k]=Math.min(F[1],H[k]+F[0]*dt);else{H.rs[w]+=dt;if(H.rs[w]>=F[2])H[k]=Math.max(0,H[k]-F[3]*dt)}}}  // 앞열 피로(28차): 앞열에서 쌓이고, 뒷열에서 F[2]초 쉰 뒤부터 풀림
   H.lsB=Math.min(maxHp()*BAL.coLsCap,(H.lsB||0)+maxHp()*BAL.coLsCap*dt);
   for(const k of['swT','dpT','dpOn','vul','bl','sti'])if(H[k]>0)H[k]=Math.max(0,H[k]-dt);
   if(H.rshT>0){H.rshT-=dt;if(H.rshT<=0)H.rsh=0}if(H.yshT>0){H.yshT-=dt;if(H.yshT<=0)H.ysh=0}
   HB.sT=0;HB.sOn=0;H.smT+=dt;if(H.smT>=BAL.coSumT){H.smT=0;if(H.sms.length<BAL.coSumMax){const m=MON[Math.random()<.5?16:12],hp=coSmHp();H.sms.push({m,hp,max:hp,a:0});if(L){floatT(470,100,m.n+' 소환! 히데요시 받는 피해 -50%','#ffb03a','dmg big');if(!H.smB++){const b=$('coTg');if(b){b.classList.remove('tgBl');void b.offsetWidth;b.classList.add('tgBl');setTimeout(()=>b.classList.remove('tgBl'),3000)}}coSmDraw()}}}
   for(const [i,m] of H.sms.entries()){m.a+=dt;while(m.a>=1){m.a-=1;const d=HIDE.atk*hbMul()*BAL.hbSum*(1-P.def);if(L)pulse('coSmS'+i,'atk');if(coHurt(d))return true;if(!HB)return true}}
   if(H.vT<1)H.wx=0;if(!H.wx&&H.vT>=H.vN-1)H.wx=1;
-  if(!H.rd&&rEqR()===0){const X=BAL.rRlFx[0];H.ck=(H.ck||0)+dt;if(H.ck>=X[0]){H.ck-=X[0];const cr=Math.random()<RPw.cri,v=RPw.a*X[1]*rRF()*(cr?RPw.cd:1)*RPw.healm/30;H.rhp=Math.min(rMax(),H.rhp+v);if(!H.yd)S.hp=Math.min(maxHp(),S.hp+v);coRF(`측우기 ${cr?'치명! ':''}+${fmt(v)}`,'#7be08a')}}
-  if(!H.rd){const mh=rMax();H.rhp=Math.min(mh,H.rhp+(RPw.reg+mh*RPw.regp)*dt*.25);
+  if(!H.rd&&rEqR()===0){const X=BAL.rRlFx[0];H.ck=(H.ck||0)+dt;if(H.ck>=X[0]){H.ck-=X[0];const cr=Math.random()<RPw.cri,v=RPw.a*X[1]*rRF()*(cr?RPw.cd:1)*RPw.healm/30;coRH(v);coYH(v);coRF(`측우기 ${cr?'치명! ':''}+${fmt(v)}`,'#7be08a')}}
+  if(!H.rd){const mh=rMax();coRH((RPw.reg+mh*RPw.regp)*dt*.25);
     H.rpt+=dt*RPw.spd;let q=0;while(H.rpt>=1&&q++<4){H.rpt-=1;const cr=Math.random()<RPw.cri,d=RPw.a*(.9+Math.random()*.2)*(cr?RPw.cd:1)*RPw.bdm*BAL.coRyuDmg,onS=H.tg==='s'&&H.sms.length,prim=onS?H.sms[0]:null;const v=coHit(d,'r');
       {const sp=(onS?[...H.sms,'h']:H.sms.slice()).filter(x=>x==='h'||(x!==prim&&x.hp>0)).slice(0,2);for(const j of sp){const c2=Math.random()<RPw.cri,d2=RPw.a*(.9+Math.random()*.2)*(c2?RPw.cd:1)*RPw.aoe*RPw.bdm*BAL.coRyuDmg;if(j==='h'){const v2=d2*coMul('r')*coSmRed();H.dmg+=v2;H.src.ryu=(H.src.ryu||0)+v2}else coSmHit(j,d2*coMul('r'))}}
       if(L){if(!H.sy0){H.sy0=1;coSay('st',1)}pulse('coRp','atk');floatT((onS?470:fxM.x)-24+rnd(-10,10),fxM.y-60+rnd(-10,10),fmt(onS?d:v),cr?'#ffe27a':'#9fe8c0',cr?'dmg big':'dmg')}
@@ -4416,12 +4439,14 @@ function coGs(){const on=L&&HB&&HB.co&&HB.sms.length>0,mg=$('mobg'),sv=$('scene'
   if(!on||!mg||!sv){if(e)e.remove();return}
   if(!$('gsF')){const d=document.createElementNS('http://www.w3.org/2000/svg','defs');d.innerHTML='<filter id="gsF" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="d"/><feFlood flood-color="#ffd84a" flood-opacity=".9"><animate attributeName="flood-opacity" values=".6;1;.6" dur="1.6s" repeatCount="indefinite"/></feFlood><feComposite in2="d" operator="in" result="ol"/><feGaussianBlur in="ol" stdDeviation="2.2" result="gl"/><feMerge><feMergeNode in="gl"/><feMergeNode in="ol"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';sv.appendChild(d)}
   if(!e){e=document.createElementNS('http://www.w3.org/2000/svg','text');e.id='hbGs';e.setAttribute('text-anchor','middle');e.setAttribute('font-family','Galmuri11,Noto Sans KR');e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.setAttribute('fill','#ffe27a');e.setAttribute('paint-order','stroke');e.setAttribute('stroke','#2a1a06');e.setAttribute('stroke-width','4');e.setAttribute('pointer-events','none');sv.appendChild(e)}
-  try{const r=mg.getBoundingClientRect(),m=sv.getScreenCTM().inverse(),pt=sv.createSVGPoint();pt.x=(r.left+r.right)/2;pt.y=r.top;const a=pt.matrixTransform(m);e.setAttribute('x',a.x.toFixed(1));e.setAttribute('y',(a.y+2).toFixed(1));const v='🛡 받는 피해 -'+Math.round((1-coSmRed())*100)+'%';if(e.textContent!==v)e.textContent=v}catch(_){}}
+  try{const r=mg.getBoundingClientRect(),m=sv.getScreenCTM().inverse(),pt=sv.createSVGPoint();pt.x=(r.left+r.right)/2;pt.y=r.top;const a=pt.matrixTransform(m);e.setAttribute('x',a.x.toFixed(1));e.setAttribute('y',(a.y+2).toFixed(1));const v='🛡 받는 피해 -'+Math.round((1-coSmRed())*100)+'%';if(e.textContent!==v)e.textContent=v;const h=$('coTgH');if(h){const tr=`translate(${a.x.toFixed(0)} ${(a.y+48).toFixed(0)})`;if(h.getAttribute('transform')!==tr)h.setAttribute('transform',tr)}}catch(_){}}  // 히데요시 타겟 화살표: '받는 피해' 글자 바로 아래, 머리 위
 function coTgl(){const H=HB;if(!H||!H.co)return;H.tg=H.tg==='s'?'h':'s';coTgA();coHud()}
 // 소환 장수만 다시 그림(화면 전체를 다시 그리지 않게 — 화살표·소환·격파 때 깜빡임 방지)
-function coSmDraw(sv){sv=sv||$('scene');const H=HB;if(!sv||!H||!H.co)return;sv.querySelectorAll('.coSmG').forEach(e=>e.remove());H.sms.forEach((m,i)=>{const sx=455-i*42,on=H.tg==='s'&&i===0;sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g transform="translate(${sx} 250) scale(.6)"><g id="coSmS${i}" class="mob">${sprite(m.m)}</g></g>${i===0?`<text id="coTgA" x="${sx}" y="140" text-anchor="middle" font-size="22" fill="#ff4040" paint-order="stroke" stroke="#000" stroke-width="3" style="display:${on?'inline':'none'}">▼</text>`:''}<rect x="${sx-28}" y="146" width="56" height="8" fill="#1a1410"/><rect id="coS${i}" x="${sx-26}" y="148" width="52" height="4" fill="#ff9a3c"/></g>`)});}
-function coTgA(){const a=$('coTgA');if(a)a.style.display=HB&&HB.tg==='s'&&HB.sms.length?'inline':'none'}
-function coSwap(){const H=HB;if(!H||!H.co||H.swT>0||H.yd||H.rd)return;H.fr=H.fr==='y'?'r':'y';H.swT=BAL.coSwapCd;toast(H.fr==='r'?'류성룡이 앞으로!':'이순신이 앞으로!');drawScene();coHud()}
+function coSmDraw(sv){sv=sv||$('scene');const H=HB;if(!sv||!H||!H.co)return;sv.querySelectorAll('.coSmG').forEach(e=>e.remove());H.sms.forEach((m,i)=>{const sx=455-i*42,on=H.tg==='s'&&i===0;sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g transform="translate(${sx} 250) scale(.6)"><g id="coSmS${i}" class="mob">${sprite(m.m)}</g></g>${i===0?`<g id="coTgA" transform="translate(${sx} 128)" style="display:${on?'inline':'none'}">${TGAV}</g>`:''}<rect x="${sx-28}" y="146" width="56" height="8" fill="#1a1410"/><rect id="coS${i}" x="${sx-26}" y="148" width="52" height="4" fill="#ff9a3c"/></g>`)});sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g id="coTgH" transform="translate(${MXX()} 132)" style="display:${H.tg!=='s'&&H.sms.length?'inline':'none'}">${TGAV}</g></g>`)}
+// 타겟 화살표(2026-12-12 사용자: 잘 안 보임 → 크게·빛·흔들림, 히데요시를 노리면 히데요시 머리 위)
+const TGAV='<g class="tgB"><polygon points="-22,-30 22,-30 0,4" fill="#ff2a2a" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="-11,-24 11,-24 0,-7" fill="#ffd0c0" opacity=".6"/></g>';
+function coTgA(){const H=HB,a=$('coTgA'),h=$('coTgH'),n=H&&H.sms.length;if(a)a.style.display=n&&H.tg==='s'?'inline':'none';if(h)h.style.display=n&&H.tg!=='s'?'inline':'none'}
+function coSwap(){const H=HB;if(!H||!H.co||H.swT>0||H.yd||H.rd)return;H.fr=H.fr==='y'?'r':'y';H.swT=BAL.coSwapCd;H.rs[H.fr]=0;toast(H.fr==='r'?'류성룡이 앞으로!':'이순신이 앞으로!');drawScene();coHud()}
 function coDp(){const H=HB;if(!H||!H.co||H.dpT>0)return;H.dpOn=BAL.coDpDur;H.dpT=BAL.coDpCd;toast(`등패! ${BAL.coDpDur}초간 받는 피해 -${Math.round(coDpRed()*100)}%`);if(L)floatT(coYX()+10,60,'🛡 등패','#8fd0ff','dmg big');coHud()}
 const dpV=()=>{let o=`<defs><radialGradient id="dpB" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#f2dca4"/><stop offset=".55" stop-color="#d9b678"/><stop offset="1" stop-color="#a77c44"/></radialGradient><linearGradient id="dpS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".38"/></linearGradient></defs>`;
   o+=`<ellipse cx="0" cy="0" rx="52" ry="70" fill="#7fc8ff" opacity=".22"/><ellipse cx="3" cy="4" rx="46" ry="62" fill="#2a1a0c" opacity=".35"/>`;
@@ -4444,18 +4469,19 @@ function coDraw(){const sv=$('scene');if(!sv||!HB||!HB.co)return;const x=coRX(),
 function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.display='none';return}const par=$('scene').parentNode;
   if(!o){o=document.createElement('div');o.id='coBar';o.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3;font:700 13px Galmuri11,"Noto Sans KR",sans-serif';
     const bs='position:absolute;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:3px solid #2a1a10;box-shadow:2px 2px 0 #2a1a10;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;cursor:pointer';
-    o.innerHTML=`<button id="coSw" title="교대" style="${bs};background:#fff6e0;color:#1a1410;font-weight:900;width:30px;height:30px;font-size:15px;border-width:2px">⇄</button><button id="coDpB" title="등패" style="${bs};background:transparent;border:0;box-shadow:none;font-size:30px;color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;opacity:.85;left:8px;top:34%;transform:translateY(-50%)">🛡</button><button id="coTg" title="타겟 변경" style="${bs};background:transparent;border:0;box-shadow:none;outline:none;font-size:30px;filter:grayscale(1);opacity:.85;right:8px;top:34%;transform:translateY(-50%)">🎯</button><span id="coJs" style="position:absolute;top:96px;left:0;right:0;text-align:center;font:700 12px/1.3 Galmuri11,'Noto Sans KR',sans-serif;color:#ffd36a;text-shadow:1px 1px 0 #000,-1px -1px 0 #000"></span>`;
+    o.innerHTML=`<button id="coSw" title="교대" style="${bs};background:#fff6e0;color:#1a1410;font-weight:900;width:30px;height:30px;font-size:15px;border-width:2px">⇄</button><button id="coDpB" title="등패" style="${bs};background:transparent;border:0;box-shadow:none;font-size:30px;color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;opacity:.85;left:8px;top:34%;transform:translateY(-50%)">🛡</button><button id="coTg" title="타겟 변경" style="${bs};background:transparent;border:0;box-shadow:none;outline:none;font-size:30px;filter:grayscale(1);opacity:.85;right:8px;top:34%;transform:translateY(-50%)">🎯</button><span id="coJs" style="position:absolute;top:96px;left:0;right:0;text-align:center;white-space:pre-line;font:700 12px/1.3 Galmuri11,'Noto Sans KR',sans-serif;color:#ffd36a;text-shadow:1px 1px 0 #000,-1px -1px 0 #000"></span>`;
     par.appendChild(o);o.querySelector('#coSw').onclick=coSwap;o.querySelector('#coTg').onclick=coTgl;o.querySelector('#coDpB').onclick=coDp}
   o.style.display='block';{const fx=$('coDpFx');if(fx)fx.style.display=H.dpOn>0?'block':'none'}const sw=o.querySelector('#coSw'),dp=o.querySelector('#coDpB'),tg=o.querySelector('#coTg');
   const cd=(b,ic,t,on,op)=>{b.innerHTML=t>0?`<span style="font-size:${b.id==='coDpB'?22:15}px">${ic}</span><small style="font-size:12px">${Math.ceil(t)}</small>`:ic;b.style.opacity=t>0&&!on?'.45':(op||'1');if(b.id==='coDpB')b.style.filter=on?'drop-shadow(0 0 6px #8fd0ff) drop-shadow(0 0 3px #fff)':'none';else b.style.outline=on?'3px solid #ffd36a':'none'};
   cd(sw,'⇄',H.swT,0);sw.disabled=H.swT>0||H.yd||H.rd;cd(dp,'🛡',H.dpOn>0?0:H.dpT,H.dpOn>0,'.85');dp.disabled=H.dpT>0;
   
   {const pn=$('pname'),r0=par.getBoundingClientRect();if(pn){const r=pn.getBoundingClientRect(),cb=$('coRbar'),r2=cb?cb.getBoundingClientRect():r;const cy=(r.top+r2.bottom)/2-r0.top;sw.style.left=Math.max(1,r.left-r0.left-34)+"px";sw.style.top=(cy-15)+"px"}}
-  o.querySelector('#coJs').textContent=(f=>`징비록 이순신 +${Math.round(H.jk.y*coJp()*1000)/10}%${f==='y'?` (${H.jh.y%BAL.coJsN}/${BAL.coJsN})`:''} · 류성룡 +${Math.round(H.jk.r*coJp()*1000)/10}%${f==='r'?` (${H.jh.r%BAL.coJsN}/${BAL.coJsN})`:''}`)(coFront())+(H.sms.length?` · 소환 ${H.sms.length}`:'');
+  o.querySelector('#coJs').textContent=(f=>`징비록 이순신 +${Math.round(H.jk.y*coJp()*1000)/10}% (${H.jh.y%BAL.coJsN}/${BAL.coJsN})${f==='r'?' · 류성룡이 앞열이면 안 쌓임':''}`)(coFront())+(H.sms.length?` · 소환 ${H.sms.length}`:'')+(H.fgy>.005||H.fgr>.005?`
+피로(받는 피해) 이순신 +${Math.round(H.fgy*100)}% · 류성룡 +${Math.round(H.fgr*100)}%`:'');
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797134991;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797136809;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
