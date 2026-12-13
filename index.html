@@ -795,8 +795,9 @@ const BAL={
  hdVul:1,
  hdVulT:4,
  ieVT:7,        // 이에야스 화공(2026-12-13 사용자: 1페이즈 한 번이 아니라 내내 주기적으로): 1·2페이즈는 ieVT초마다, 3페이즈는 ieHT초마다 화공·대회복 중 무작위 하나 — 화공은 월하 대포, 대회복은 진격 북(3페이즈에만 보이는 버튼)으로만 막음, 틀린 버튼은 헛방(그 패턴 못 막음). 화공 준비 ieHC초(군배를 들어 올림) — 월하 대포로 저지(기절), 못 막으면 불화살 → 화상 ieBnT초 동안 합계 최대 체력 ieVolX 피해(방어력 무관). 2026-12-13 사용자: 일제사격은 히데요시와 겹쳐 화공으로
+ ieVolH:.9,     // 화공 명중 즉시 최대 체력 ieVolH(2026-12-13 사용자: 90%) + 화상 ieBnT초 동안 합계 ieVolX(30%·3초) — 둘 다 방어력 무관
  ieVolX:.3,
- ieBnT:5,
+ ieBnT:3,
   ieMsP:[4,6],   // 이에야스 단계 보상(2026-12-13 사용자, 원정이 실패해도): 방패진 붕괴·3페이즈 오늘 첫 도달 때 월광석 — 3페이즈는 오늘 처음이면 월하 방어구 1개(저품질 mQLo, 처치 확정은 고품질)
  ieGdAt:.8,     // 이에야스 방패진(2026-12-12 사용자): 처음엔 혼자, 체력이 이 비율 이하가 되면 방패 호위 ieGdN명이 앞에 나와 다 쓰러뜨릴 때까지 이에야스 무적
  ieGd:[13,1],  // 2026-12-13 사용자: 호위 3명 → 큰 방패를 든 방패대장 1명(이에야스 뒤가 아니라 앞, 기본 타겟은 이에야스 — 🎯로 방패대장, 살아 있으면 이에야스 받는 피해 -ieWall). 체력 = 예전 호위 3명 합(14.147×3), 공격력 ×2.5. 29차: exH[3] .18 → .63(×3.5)만큼 19.8 → 5.66(호위 체력 그대로). 이에야스 방패 호위 = 10-4 몹 × [체력, 공격력]. 원정 개편(exH[3] .7 → .18)만큼 5.1 → 19.8(호위 체력 그대로, 12차 확인: 호위+1페이즈 약 30초). 9차: exH[3] 2.4 → .7로 낮춘 만큼 1.5 → 5.1
@@ -1369,7 +1370,7 @@ function ieTick(dt){if(L)ieVw();const o=ieO();if(!o)return false;const e=o.ie,r=
   if(e.bn>0){const t=Math.min(dt,e.bn),d=maxHp()*BAL.ieVolX/BAL.ieBnT*t;e.bn-=dt;e.bd=(e.bd||0)+d;e.bf=(e.bf||0)+t;if(L&&(e.bf>=1||e.bn<=0)){floatT(fxP.x+(Math.random()*30-15),fxP.y-96,'화상 -'+fmt(e.bd),'#ff8a3a','dmg');e.bf=0;e.bd=0}if(e.bn<=0)e.bn=0;if(hurtP(d))return true}  // 화공 화상(방어력 무관)
   if(e.ph===2){e.ct+=dt;if(e.ct>=BAL.ieCT){e.ct=0;let d=o.m.atk*szF(o.m)*BAL.ieCA*(1+e.stk/BAL.ieStkMax)*(1-P.def);d=armD(d);e.stk=0;if(L){floatT(fxP.x-10,fxP.y-90,'반격 -'+fmt(d),'#ff6a4a','dmg big')}if(hurtP(d))return true}}
   if(e.ph===3){o.hp=Math.min(o.max,o.hp+o.max*BAL.ieReg*dt);if(e.hr>0)e.hr-=dt}
-  if(e.vc>0){if(!(o.stun>0))e.vc-=dt;if(e.vc<=0){e.vc=0;e.lk=0;e.bn=BAL.ieBnT;e.bf=0;e.bd=0;if(L){SND.play('boom');ieFireFx();exHitF();exBan('🔥','화공','불화살 · 화상 '+BAL.ieBnT+'초 동안 최대 체력 '+Math.round(BAL.ieVolX*100)+'% 피해','coBlkR');ieVw()}}}
+  if(e.vc>0){if(!(o.stun>0))e.vc-=dt;if(e.vc<=0){e.vc=0;e.lk=0;e.bn=BAL.ieBnT;e.bf=0;e.bd=0;const d=maxHp()*BAL.ieVolH;if(L){SND.play('boom');ieFireFx();exHitF();fxHurt(d);floatT(fxP.x,fxP.y-120,'화공 -'+fmt(d),'#ff4a1a','dmg big');exBan('🔥','화공','불화살 · 화상 '+BAL.ieBnT+'초','coBlkR');ieVw()}if(hurtP(d))return true}}
   else if(e.hc>0){if(!(o.stun>0))e.hc-=dt;if(e.hc<=0){e.hc=0;e.lk=0;o.hp=Math.min(o.max,o.hp+o.max*BAL.ieHeal);e.hr=BAL.ieHRT;if(L){mfx('대회복','#7be08a');ieHealFx(o.max*BAL.ieHeal);exBan('✚','대회복','이에야스 체력 '+Math.round(BAL.ieHeal*100)+'% 회복 · 잠시 받는 피해 -'+Math.round(BAL.ieHR*100)+'%','coBlkR');ieVw()}}}
   else if(!(o.stun>0)){e.vt=(e.vt||0)+dt;if(e.vt>=(e.ph===3?BAL.ieHT:BAL.ieVT)+(e.vj||0)){e.vt=0;e.vj=(Math.random()*2-1)*BAL.ieVJ;e.lk=0;if(e.ph===3&&Math.random()<.5)e.hc=BAL.ieHC;else e.vc=BAL.ieHC;if(L){ieVw();hud()}}}  // 화공은 내내, 3페이즈는 대회복과 무작위(2026-12-13 사용자)
   return false}
@@ -3382,7 +3383,7 @@ function tutPages(k){
   if(k==='ie'){const ie=tutMb(EX[9],258,112);let gd='';try{gd=tutMb(ieGdMk(0).m,196,104)}catch(_){}
     return[
       {h:'방패진',s:tutScn(tutHero(70)+ie+gd+`<g transform="translate(258 30) scale(.7)">${TGAV}</g>`,tutKb('🎯','타겟','r')),p:'<b>방패대장</b>이 살아 있으면 이에야스가 받는 피해가 줄어요. <b>🎯</b>로 공격 대상을 바꿀 수 있어요.'},
-      {h:'화공',s:tutScn(tutHero(70)+ie,tutW('이에야스가 군배를 들어 올리는 중','⚠ 화공 준비!','1')+tutKb('🌙','산탄','l')),p:'<b>화공 준비!</b>가 뜨면 <b>🌙 월하 산탄</b>으로 막으세요. 못 막으면 불화살에 화상을 입어요.'},
+      {h:'화공',s:tutScn(tutHero(70)+ie,tutW('이에야스가 군배를 들어 올리는 중','⚠ 화공 준비!','1')+tutKb('🌙','산탄','l')),p:'<b>화공 준비!</b>가 뜨면 <b>🌙 월하 산탄</b>으로 막으세요. 못 막으면 <b>아주 큰 피해</b>에 화상까지 입어요.'},
       {h:'대회복',s:tutScn(tutHero(70)+ie,tutW('이에야스가 기력을 모으는 중','⚠ 대회복 준비!','1')+tutKb('🌙','산탄','l dim')+tutKb('🌕','대구경탄','l2')),p:'마지막 페이즈엔 <b>대회복</b>도 해요. <b>🌕 월하 대구경탄</b>으로 막으세요. 경고 글자를 보고 골라 누르세요 — 틀리면 <b>헛방</b>!<small>월하 대포는 <b>월하 대장선</b>(혼다 처치 보상)을 장착해야 쏠 수 있어요.</small>',ok:'확인'}]}
   return[]}
 function tutShow(k,done){const P=tutPages(k);if(!P.length){if(done)done(1);return}document.querySelectorAll('.prm,.tut').forEach(x=>x.remove());tutK=k;let i=0;const d=document.createElement('div');d.className='tut';
@@ -4743,7 +4744,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797172295;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797172836;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
