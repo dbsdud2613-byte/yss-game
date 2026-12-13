@@ -882,7 +882,7 @@ const EXS=[['대마도 수군','ship','tank','#3a4a5a','대마도 앞바다를 �
 const EX=EXS.map((e,k)=>{const t=TR[e[2]],boss=e[2]==='boss',T=8+2/3,B=MON[35];return{id:40+k,s:9,k,ex:k,boss,tbBoss:boss,seed:(1090+k)*101+7,legacy:-1,n:e[0],kind:e[1],tr:e[2],col:e[3],d:e[4],bg:e[5],hp:Math.round((boss?B.hp:45*3.6**T*t.h*MF[8])*BAL.exH[k]),atk:Math.max(1,Math.round((boss?B.atk:4.5*3.7**T*t.a*MF[8]*(BAL.MFA[8]||1))*BAL.exA[k])),iv:t.iv,xp:Math.round((boss?B.xp:BAL.xpB*BAL.xpG**T)*BAL.exX[k])}});
 EX.forEach((m,k)=>MP[m.id]=EXS[k][6]);
 const MX=i=>MON[i]||EX[i-40];
-const hasP=(k)=>mob&&(mob.m.pv||MP[mob.m.id]||[]).includes(k),roll=k=>hasP(k)&&Math.random()<PASS[k][2]*(mob.m.boss&&k!=='counter'?.75:1),BW=()=>mob&&mob.m.boss;
+const hasP=(k)=>mob&&(mob.m.pv||MP[mob.m.id]||[]).includes(k),isBo=o=>!!(o&&o.m&&(o.m.boss||o.dm)),roll=k=>hasP(k)&&Math.random()<PASS[k][2]*(isBo(mob)&&k!=='counter'?.75:1),BW=()=>isBo(mob);  // isBo: 보스 스테이지 호위병(o.dm)도 완전 보스 취급(외형만 하위 몹, 2026-12-14 사용자)
 const CH=i=>MX(i).s,SN=i=>(MX(i).s+1)+'-'+(MX(i).k+1);
 const need=lv=>20*lv**3;
 const lvSM=l=>l-1+Math.max(0,l-BAL.lvL0)**2/BAL.lvK,lvSA=l=>10+BAL.lvA*lvSM(l),lvSH=l=>100+BAL.lvH*lvSM(l);  // 레벨이 주는 공격력·체력
@@ -1123,9 +1123,9 @@ const pkInfo=k=>{const[p2,p3]=pkPr(k),pc=x=>Math.round(x*1000)/10+'%',nx=k<BAL.p
 const pkN=m=>{if(HB||(m.ex!=null&&m.boss))return 0;if(m.ex!=null&&S.ex&&!S.dg){const[a,b]=BAL.exPk;return a-1+Math.floor(Math.random()*(b-a+1))}const k=cx(m.id).k,r=Math.random();const q=P.msp||0;return k>=BAL.pkK2?(r<BAL.pkP3+q?2:r<BAL.pkP3+BAL.pkP2+q?1:0):k>=BAL.pkK1?(r<BAL.pkP1+q?1:0):0};
 // 보스 스테이지 호위병: 외형은 같은 장 하위 몹, 체력·공격력·공격 간격은 보스와 같음(처치·드롭·경험치도 보스 기준)
 function pkMk(m,i){const SH=['ship','bigship'],E0=m.boss?MON.filter(q=>CH(q.id)===CH(m.id)&&!q.boss&&q.id<m.id):[m],E1=E0.filter(q=>!SH.includes(q.kind)),E=m.boss&&!SH.includes(m.kind)&&E1.length?E1:E0,e0=E.length?E[Math.floor(Math.random()*E.length)]:m,e=m.boss&&e0!==m?{...e0,hp:m.hp,atk:m.atk,iv:m.iv}:e0;return{m:e,dm:m.boss?m:null,hp:e.hp,max:e.hp,t:-0.9-.35*i}}
-function pkHit(o,d,fl=0){if(!o||o.hp<=0)return;if(!HB)d*=exDm(o);if(o.ie){d=ieD(o,d);if(d<=0)return}o.hp-=d;if(L){const i=pack.indexOf(o);if(i>=0){const x=pkX(i),fy=fxM.y,v=()=>{pulse('pk'+i,'hit');const n=performance.now();if(n-(o.ft||0)>220){o.ft=n;floatT(x,fy-30,fmt(d),'#ffe9a8');addFx(`<circle class="fxRing" cx="${x}" cy="${fy+10}" r="22" fill="none" stroke="#fff3c0" stroke-width="3"/>`,400)}};fl?setTimeout(v,fl):v()}}if(o.hp<=0)kill(o)}
+function pkHit(o,d,fl=0){if(!o||o.hp<=0)return;if(!HB){d*=exDm(o);if(isBo(o))d*=(1+P.b.boss)*(P.us[4]?1.13:1)}if(o.ie){d=ieD(o,d);if(d<=0)return}o.hp-=d;if(L){const i=pack.indexOf(o);if(i>=0){const x=pkX(i),fy=fxM.y,v=()=>{pulse('pk'+i,'hit');const n=performance.now();if(n-(o.ft||0)>220){o.ft=n;floatT(x,fy-30,fmt(d),'#ffe9a8');addFx(`<circle class="fxRing" cx="${x}" cy="${fy+10}" r="22" fill="none" stroke="#fff3c0" stroke-width="3"/>`,400)}};fl?setTimeout(v,fl):v()}}if(o.hp<=0)kill(o)}
 function pkAoe(d,k){if(!pack.length)return;const Q=pack.slice();
-  const F=x=>Math.min(1,x*(1+(P.aoe||0)));if(k==='atk'){const w=P.wc;if(w===0)pkHit(Q[0],d*F(BAL.swSpl));else if(w===1)pkHit(Q[0],d*F(BAL.spSpl));else if(w===3||w===4)for(const o of Q){pkHit(o,d*F(w===4?BAL.gunSpl:BAL.mcSpl),w===4?300:0);if(w===3&&o.hp>0&&P.wstun&&Math.random()<P.wstun)o.stun=1}}
+  const F=x=>Math.min(1,x*(1+(P.aoe||0)));if(k==='atk'){const w=P.wc;if(w===0)pkHit(Q[0],d*F(BAL.swSpl));else if(w===1)pkHit(Q[0],d*F(BAL.spSpl));else if(w===3||w===4)for(const o of Q){pkHit(o,d*F(w===4?BAL.gunSpl:BAL.mcSpl),w===4?300:0);if(w===3&&o.hp>0&&P.wstun&&Math.random()<P.wstun*(isBo(o)?BAL.mcBoss:1))o.stun=1}}
   else if(k==='crane')for(const o of Q)pkHit(o,d);else if(k==='cannon')for(const o of Q)pkHit(o,d*F(.5))}
 function pkSvg(gr,sea){let h='';const SH=['ship','bigship'],off=sea&&pkOn()&&pkBD?26:0;
   for(const c of pkDead)h+=`<g transform="translate(${c.x} ${c.y!=null?c.y:gr+(sea&&!SH.includes(c.m.kind)?-26:0)}) scale(${c.sc})" style="opacity:.6;filter:grayscale(.85) brightness(.75)">${SH.includes(c.m.kind)?sprite(c.m):`<g transform="scale(1 .32)">${sprite(c.m)}</g>`}</g>`;
@@ -1137,7 +1137,7 @@ function spawn(){if(prePend>=0&&!HB&&!pack.length){const k=prePend;prePend=-1;pr
   if(L){drawScene();if(S.ex&&!dg&&!HB){exWk=BAL.exMvT;const g=$('mobL');if(g)g.classList.add('exIn2');if(m.ex===9&&!S.ex.bc){S.ex.bc=1;exBI=BCT;exDL=IDL.length*1.9;bossCard(m,'도쿠가와','이에야스','10-10 · 인내의 장수','#5aa0ff')}if(m.ex===4&&m.boss&&!S.ex.hc){S.ex.hc=1;exBI=1.9;bossCard(m,'혼다','다다카쓰','10-5 · 상처 하나 없는 맹장','#b89a5a',1)}}}
 }
 let nA=0,tT=0,rsCd=0;
-function dmgMob(d,raw,ev){if(!raw){if(ev===undefined?roll('evade')&&(mfx('회피!'),1):ev)return false;if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(mob.m.boss||mob.dg))d*=1.13}if(mob.m.boss)d*=1+P.b.boss;if(mob.hb)d*=1+P.b.hbD;else if(!HB)d*=exDm(mob);if(P.mrW&&dS==='atk'&&wkCd<=0&&Math.random()<BAL.mrWkP){mfx('달빛 약화','#9fd8ff');mob.wk=BAL.mrWkT;wkCd=BAL.mrWkCd}if((P.b.ls||P.lsu)&&(dS==='atk'||dS==='moon')){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}if(mob.ie){d=ieD(mob,d);if(d<=0){if(L)mfx('방패진 · 무적','#9ab8f0');return false}}mob.hp-=d;if(mob.hp<=0){kill();return true}
+function dmgMob(d,raw,ev){if(!raw){if(ev===undefined?roll('evade')&&(mfx('회피!'),1):ev)return false;if(roll('guard')){d*=.5;mfx('방어')}const U=P.us;d*=1+.01*vstk;if(U[2]&&mob.hp<mob.max*.3)d*=1.17;if(U[4]&&(isBo(mob)||mob.dg))d*=1.13}if(isBo(mob))d*=1+P.b.boss;if(mob.hb)d*=1+P.b.hbD;else if(!HB)d*=exDm(mob);if(P.mrW&&dS==='atk'&&wkCd<=0&&Math.random()<BAL.mrWkP){mfx('달빛 약화','#9fd8ff');mob.wk=BAL.mrWkT;wkCd=BAL.mrWkCd}if((P.b.ls||P.lsu)&&(dS==='atk'||dS==='moon')){let lv=Math.max(1,d*(P.b.ls+P.lsu));if(HB&&HB.co){lv=Math.min(lv,HB.lsB||0);HB.lsB=(HB.lsB||0)-lv}const h0=S.hp;S.hp=Math.min(maxHp(),S.hp+lv);if(L&&S.hp-h0>=.99)floatT(fxP.x+38,fxP.y-100,'+'+fmt(Math.round(S.hp-h0)),'#9be84a','dmg heal')}if(mob.hb){if(HB.co){coHit(d,'y');return false}HB.dmg+=d;HB.src[dS]=(HB.src[dS]||0)+d;return false}if(mob.ie){d=ieD(mob,d);if(d<=0){if(L)mfx('방패진 · 무적','#9ab8f0');return false}}mob.hp-=d;if(mob.hp<=0){kill();return true}
   if(!raw){if(!(mob.hcd>0)&&roll('heal')){mob.hcd=BAL.healCd;mob.hp=Math.min(mob.max,mob.hp+mob.max*(BW()?.04:.05));mfx('재생','#7be08a')}if(roll('counter')){mob.t=mob.m.iv;mob.cnt=1;mfx('반격!','#ff6b6b')}if(hasP('enrage')&&!mob.rage&&mob.hp<mob.max*.3){mob.rage=1;mfx('분노!','#ff4040')}}
   return false}
 let shipT=0,vstk=0,roarT=0,undT=0,pStun=0,pDot={t:0,dps:0};
@@ -1151,11 +1151,11 @@ const isMoon=()=>!!(S.g.weap&&S.g.weap.r===5&&S.g.weap.sl===8);
 function moonFx(){const w=Math.max(0,P.wc),M=BAL.moon[w];if(!M||Math.random()>=M[0]*(P.mn>=9?BAL.mSet9:1))return false;dS='moon';const b=atk()*(0.9+Math.random()*0.2),d=b*M[1];
   if(L){if(w===2)moonArrow(d);else{const x=fxM.x,y=fxM.y,C=w===4?'#ffd76a':'#9fd8ff';let h=`<circle class="fxRing" cx="${x}" cy="${y}" r="34" fill="none" stroke="${C}" stroke-width="6"/>`+slashArc(x,y,46,-2.6,-.2,10,'#e8f6ff')+slashArc(x,y,36,-2.4,-.4,5,C);
     if(w===3||w===4)h+=`<circle class="fxFlash" cx="${x}" cy="${y}" r="40" fill="${C}" opacity=".45"/>`;addFxS(h,700);floatT(x+26,y-40,MOONP[w][0]+' '+fmt(d),'#9fd8ff','dmg moon')}}
-  if(pack.length&&M[2]){const Q=w===0?pack.slice(0,1):pack.slice();for(const o of Q){pkHit(o,b*M[2]);if(w===3&&o.hp>0&&Math.random()<(o.m&&o.m.boss?BAL.moonStunB:BAL.moonStun))o.stun=1}}
-  if(w===3&&mob&&!mob.hb&&!(mob.stun>0)&&Math.random()<(mob.m.boss?BAL.moonStunB:BAL.moonStun)){mob.stun=1;if(L)mfx('기절!','#9fd8ff')}
+  if(pack.length&&M[2]){const Q=w===0?pack.slice(0,1):pack.slice();for(const o of Q){pkHit(o,b*M[2]);if(w===3&&o.hp>0&&Math.random()<(isBo(o)?BAL.moonStunB:BAL.moonStun))o.stun=1}}
+  if(w===3&&mob&&!mob.hb&&!(mob.stun>0)&&Math.random()<(isBo(mob)?BAL.moonStunB:BAL.moonStun)){mob.stun=1;if(L)mfx('기절!','#9fd8ff')}
   return dmgMob(d)}
 function moonArrow(d){if(L){const px=fxP.x+40,y=fxM.y-20+rnd(-14,14);addFx(`<g class="arrow" style="--dx:${fxM.x-px-40}px"><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#9fd8ff" stroke-width="7" opacity=".35"/><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#e8f6ff" stroke-width="3"/><path d="M${px+44},${y-5} L${px+52},${y} L${px+44},${y+5}Z" fill="#ffd76a"/></g>`,600);floatT(fxM.x+26,fxM.y-40,'달빛 '+fmt(d),'#9fd8ff','dmg moon')}}
-function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc;let d=atk()*(0.9+Math.random()*0.2)*(xc?P.cd+P.xcd:cr?P.cd:1);if(P.wc===2&&!pack.length)d*=BAL.bowOne;const ev=!!mob&&roll('evade');if(L)fxHit(d,cr,ev);pkAoe(d,'atk');if(dmgMob(d,0,ev))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(mob.m.boss||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
+function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc;let d=atk()*(0.9+Math.random()*0.2)*(xc?P.cd+P.xcd:cr?P.cd:1);if(P.wc===2&&!pack.length)d*=BAL.bowOne;const ev=!!mob&&roll('evade');if(L)fxHit(d,cr,ev);pkAoe(d,'atk');if(dmgMob(d,0,ev))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(isBo(mob)||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
   if(P.us[0]&&Math.random()<.1){mob.bl=3;if(L)floatT(fxM.x+30,fxM.y-40,'출혈','#ff4040')}
   if(cr&&P.us[6]){dS='etc';if(L)floatT(fxM.x-30,fxM.y-50,'포위!','#2fb35a');if(dmgMob(atk()*.27))return true}
   return false}
@@ -3139,7 +3139,7 @@ const SND=(()=>{let ac=null,mg,sg,bg,nb,bgT=0,step=0,mel=4;const last={};let C={
  document.addEventListener('visibilitychange',()=>{if(ac)document.visibilityState==='visible'?ac.resume():ac.suspend()});
  ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{if(!C.m&&(C.b||C.s))init();if(ac&&ac.state==='suspended'&&document.visibilityState==='visible')ac.resume()},true));
  return api})();
-SND.bossF=()=>!!(HB||(who==='r'?rMobs.some(m=>m.boss&&!m.dead):mob&&mob.m.boss));
+SND.bossF=()=>!!(HB||(who==='r'?rMobs.some(m=>m.boss&&!m.dead):mob&&isBo(mob)));
 SND.modeF=()=>HB&&!(HB.intro>0)?{k:'hb',p:HB.ph|0}:S.ex&&who!=='r'?{k:'ex',u:exRem()<=exWT()}:null;  // 히데요시전·원정 전용 배경음
 let fxHitT=0;function fxHit(d,cr,ev){if(ev){pulse('pl','atk');const w=P.wc,fl=w===2&&!isMoon()?170:w===4?300:0;setTimeout(()=>{pulse('mobg','dodge');floatT(fxM.x,fxM.y-70,'회피!','#c98aff','dmg')},fl);return}SND.play('hit',cr);{const _n=performance.now();if(_n-fxHitT<150)return;fxHitT=_n}
   // 무기별 타격 효과: 검 베기 선 · 창 관통 · 활 화살(날아가서 꽂힘) · 둔기 충격파 · 총통 포탄 폭발. 활·총통은 닿을 때 효과
@@ -4744,7 +4744,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797172836;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797199927;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
