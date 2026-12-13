@@ -739,10 +739,9 @@ const BAL={
  ieCA:.5,
  ie35:.5,
  ieReg:.001,
- // 월하 함선(2026-12-11 사용자): 혼다(10-5) 첫 처치 확정(품질 0~exShipQ), 이후 처치마다 exShipP 확률, 마지막으로 얻은 뒤 exShipN번째 처치는 확정(확률로 얻어도 다시 셈). 10장 이에야스 3페이즈 대회복 때만 '월하 대포'(직접 누름)
+ // 월하 함선(2026-12-11 사용자): 혼다(10-5) 첫 처치 확정(품질 0~exShipQ), 이후 처치마다 exShipP 확률(2026-12-13 사용자: 5번째 확정 삭제). 10장 이에야스 3페이즈 대회복 때만 '월하 대포'(직접 누름)
  exShipQ:.35,
  exShipP:.3,
- exShipN:5,
  mcX:6,
  // 월하 방어구(이에야스: 첫 처치 1부위 확정, 이후 처치당 ieArmP)·월하 장신구(히데요시 실전 상자 [나무,청동,은,금,옥] 확률 hbAcc, 처음 받은 옥 상자 확정) — 2026-12-11 사용자
  // 2026-12-11 사용자 2차: 매일 첫 이에야스 처치·매일 첫 은 이상 상자는 확정(저품질 mQLo), 그 뒤는 확률(고품질 mQHi)
@@ -1288,7 +1287,7 @@ function ieSwap(){const e=S.ex;if(!e||!mob)return;e.tg=e.tg?0:1;const want=e.tg?
 const EXCK=['xp','ezA','ezD','gdD','gs','hp','cd','rp','ieD','ms'],exLtTh=k=>{const N=BAL.exLtN[k];return[Math.ceil(N[0]*.4),Math.ceil(N[0]*.7),N[0],N[1],N[2]]};
 function exLoot(m){const th=exLtTh(m.ex),k=cx(m.id).k;let b=(S.lt||{})[m.id]|0;const b0=b;th.forEach((n,i)=>{if(k>=n)b|=1<<i});if(b!==b0)ltSet(m,b0,b)}
 const msGain=n=>{const x=n*(1+(P.b.ms||0));return Math.floor(x)+(Math.random()<x%1?1:0)};
-// 월하 대장선: 혼다 첫 처치 확정(품질 낮게), 이후 exShipP 확률 — 마지막으로 얻은 뒤 exShipN번째 처치는 확정(얻으면 다시 셈)
+// 월하 대장선: 혼다 첫 처치 확정(품질 낮게), 이후 exShipP 확률
 function mkMoonShip(qMax){const s=8,sl=9,r=5,[lo,hi]=irng(s,sl,r),q=Math.random()*(qMax==null?1:qMax);const pool=Object.keys(SUB).filter(k=>k!=='ship').sort(()=>Math.random()-.5);
   const x=pool.slice(0,r).map(k=>{const[a,b]=srng(k,s,r),d=10**SUB[k][1];return[k,Math.round((a+Math.random()*(b-a))*d)/d]});return{s,sl,r,v:Math.round(lo+(hi-lo)*q),x,m:44,e:0}}
 // 월하 방어구·장신구(2026-12-11 사용자): 기본 능력치 = 9장 기준 월하(r5) 범위, 특수 옵션 5개, 반지는 종류 mk(0 가락지 회피 · 1 옥지환 약화)
@@ -1313,7 +1312,7 @@ function mrvNext(){const x=mrvQ.shift();if(!x)return;const[it,src,cb]=x;try{SND.
   document.body.appendChild(el);const t0=Date.now(),close=()=>{if(Date.now()-t0<900)return;el.remove();if(cb)cb();setTimeout(mrvNext,200)};el.querySelector('button').onclick=e=>{e.stopPropagation();close()};el.addEventListener('click',e=>{if(e.target===el)close()})}
 function ieArm(q){const h=S.iea||(S.iea={d:''}),d=hbToday();let Q=null,t='이에야스';if(h.d!==d){h.d=d;Q=BAL.mQLo;t+=' 오늘 첫 처치'}else if(Math.random()<BAL.ieArmP)Q=BAL.mQHi;if(!Q)return null;const it=mkMoonGear(Math.floor(Math.random()*6),49,Q);moonGot(it,t,q);return [it,t]}
 function hbAccRoll(ph){const h=S.hba||(S.hba={d:''}),d=hbToday();let Q=null;if(ph>=2&&h.d!==d){h.d=d;Q=BAL.mQLo}else if(Math.random()<(BAL.hbAcc[ph]||0))Q=BAL.mQHi;if(!Q)return null;const k=Math.floor(Math.random()*3),it=mkMoonGear(k?7:6,36,Q);if(k)it.mk=k-1;return it}
-function exShip(){const h=S.hdk||(S.hdk={g:0,n:0});let it=null;if(!h.g){h.g=1;h.n=0;it=mkMoonShip(BAL.exShipQ)}else{h.n++;if(h.n>=BAL.exShipN||Math.random()<BAL.exShipP){it=mkMoonShip();h.n=0}}  // n = 마지막으로 얻은 뒤 처치 수(얻으면 0부터 다시)
+function exShip(){const h=S.hdk||(S.hdk={g:0,n:0});let it=null;if(!h.g){h.g=1;h.n=0;it=mkMoonShip(BAL.exShipQ)}else{h.n++;if(Math.random()<BAL.exShipP){it=mkMoonShip();h.n=0}}  // n = 마지막으로 얻은 뒤 처치 수(얻으면 0부터 다시)
   if(!it)return null;const src='혼다 다다카쓰';moonGot(it,src,1);return [it,src]}
 const mShip=()=>S.g.ship&&S.g.ship.r===5?S.g.ship:null,mcStun=()=>Math.min(BAL.mcStunMax,BAL.ieStun+BAL.mcStunK*((mShip()||{}).e||0)),mcOn=()=>{const o=S.ex&&mShip()&&ieO();return o&&o.ie.ph===3&&o.ie.hc>0?o:null};
 // 월하 대포(대 이에야스 전용, 직접 누름): 이에야스가 3페이즈 대회복을 준비하는 2초 동안에만 쏠 수 있음 — 맞히면 저지 + 기절 + 함포 × mcX 피해
@@ -4380,7 +4379,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797129150;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797129590;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
