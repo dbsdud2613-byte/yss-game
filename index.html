@@ -482,7 +482,7 @@ textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;background:var(--
 .prE{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;background:transparent;color:var(--mute);font-size:15px;cursor:pointer;border-radius:6px;padding:0}.prE:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .gswB{border:2px solid #d9a520;box-shadow:0 2px 10px #b8862a22}.gswX{margin-left:auto;border:0;background:transparent;font-size:16px;color:var(--mute);cursor:pointer;width:30px;height:30px;border-radius:6px}
 .gswC{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--card) 85%,#d9a520);font-weight:700}.gswC>div{flex:1;min-width:0}.gswC .btn{white-space:nowrap;flex:none}.gswC small{display:block;font-weight:700;font-size:13px}.gswC.up small{color:#2e9b55}.gswC.dn small{color:var(--red)}.gswC b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prm{position:fixed;inset:0;z-index:60;background:#0008;display:grid;place-items:center}.prmB{background:var(--card,#fffaf0);border-radius:14px;padding:16px;width:min(320px,88vw);display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 30px #0006}.prmB input{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}.prmB small{color:var(--mute)}
+.prm{position:fixed;inset:0;z-index:60;background:#0008;display:grid;place-items:center}.prmB{background:var(--card,#fffaf0);border-radius:14px;padding:16px;width:min(320px,88vw);display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 30px #0006}.prmB input{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px}.prmB small{color:var(--mute)}.dsL{display:flex;flex-direction:column;gap:4px;margin:4px 0;padding:8px 10px;border:2px solid var(--line);border-radius:8px}.dsL div{display:flex;justify-content:space-between;gap:12px}.dsL b{color:#2fb35a}
 .res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.rs{display:flex;gap:8px;align-items:center;padding:6px 10px;border:2px solid var(--line);background:var(--card);box-shadow:3px 3px 0 #0002}.rs small{display:block;color:var(--mute);font-size:12px}.rs b{font-size:16px}
 .gem{width:18px;height:18px;flex:none;background:#3fb0e0;box-shadow:inset -4px -4px 0 #1f6f9a,inset 3px 3px 0 #bfeaff;transform:rotate(45deg) scale(.8)}.gem.st{background:#a89a86;box-shadow:inset -4px -4px 0 #6e6252,inset 3px 3px 0 #e0d6c6}
 details.help{margin:6px 0 8px;border:1px dashed var(--line);padding:4px 10px;font-size:13px}details.help summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--mute)}details.help ul{margin:4px 0 8px;padding-left:18px;line-height:1.55}
@@ -1040,8 +1040,8 @@ function equip(it,auto,k0){if(HB){if(!addInv(it))S.inv.push(it);toast('히데요
 const STONE=[1,5,25,125,625,3125],TCOST=100;
 const stones=c=>S.cm[c]||0;
 const ESS=[0,0,1,5,20,60];
-function dis(it){dis.cg=0;if(isMn(it)){const g=BAL.msDis+Math.floor(.8*(it.mu||0));S.ms=(S.ms||0)+g;dis.mg=g;dirty('bag');return 0}dis.mg=0;if(isU(it)||it.dg===1){const U=isU(it),e=it.e||0,g=U?BAL.cmDisU*(it.s+1):BAL.cmDis[it.r]*(it.s+1);let back=0;if(e){if(U){back=Math.floor(.8*BAL.cmCost[it.s]*e*(e+1)/2);S.cms=(S.cms||0)+back}else{back=Math.floor(.8*EB[it.r]*e*(e+1)/2);S.es[it.s]=esOf(it.s)+back}}S.cms=(S.cms||0)+g;dis.cg=g;dirty('dg');dirty('bag');return U?0:back}
-  S.cm[it.s]=stones(it.s)+STONE[it.r];const e=it.e||0,back=e?Math.floor(.8*EB[it.r]*e*(e+1)/2):0;if(back)S.es[it.s]=esOf(it.s)+back;dirty('dg');return back}
+function dis(it){dis.cg=0;dis.sg=0;if(isMn(it)){const g=BAL.msDis+Math.floor(.8*(it.mu||0));S.ms=(S.ms||0)+g;dis.mg=g;dirty('bag');return 0}dis.mg=0;if(isU(it)||it.dg===1){const U=isU(it),e=it.e||0,g=U?BAL.cmDisU*(it.s+1):BAL.cmDis[it.r]*(it.s+1);let back=0;if(e){if(U){back=Math.floor(.8*BAL.cmCost[it.s]*e*(e+1)/2);S.cms=(S.cms||0)+back}else{back=Math.floor(.8*EB[it.r]*e*(e+1)/2);S.es[it.s]=esOf(it.s)+back}}S.cms=(S.cms||0)+g;dis.cg=g;dirty('dg');dirty('bag');return U?0:back}
+  S.cm[it.s]=stones(it.s)+STONE[it.r];dis.sg=STONE[it.r];const e=it.e||0,back=e?Math.floor(.8*EB[it.r]*e*(e+1)/2):0;if(back)S.es[it.s]=esOf(it.s)+back;dirty('dg');return back}
 const slChk=f=>{const m=S[f]??1023,cb=(k,n,on)=>`<label class="adc"><input type="checkbox" data-slm="${f}" data-k="${k}" ${on?'checked':''}>${n}</label>`;return `<div class="adr">${cb('all','전체',m===1023)}${SL.map(([n],i)=>cb(i,n,m>>i&1)).join('')}</div>`};
 const autoDis=it=>S.ad&&it.r<=(S.adr??2)&&!it.lk&&!inPre(it)&&!(it.e>0)&&((S.adm??1023)>>it.sl&1);  // 잠긴 장비·강화한 장비는 자동 분해 안 함
 function gain(it){
@@ -3151,6 +3151,18 @@ function preDo(k){if(!preHas(k))return;
 function preBuy(k){const U=S.preU||1,c=PREC[k];if(k!==U||k>=PREN)return;if((S.gh||0)<c){toast('공훈이 모자라요 ('+fmt(S.gh||0)+' / '+fmt(c)+')');return}
   if(!preArm(10+k)){toast('공훈 '+fmt(c)+'으로 프리셋 '+(k+1)+' 칸을 열어요. 한 번 더 누르세요');return}
   S.gh-=c;S.preU=k+1;SND.play('enh',1);toast2('프리셋 '+(k+1)+' 칸을 열었어요');shopUp();save();render()}
+// 이순신 장비 분해 확인 창(2026-12-13 사용자): 돌려받는 재화를 보여 주고 확인 — dis()와 같은 계산(바꿀 땐 같이)
+function disPrev(it){const e=it.e||0,ch=(it.s+1)+'장 ',L=[];
+  if(isMn(it)){L.push(['월광석',BAL.msDis+Math.floor(.8*(it.mu||0))]);return L}
+  if(isU(it)){L.push(['충무강화석',BAL.cmDisU*(it.s+1)+(e?Math.floor(.8*BAL.cmCost[it.s]*e*(e+1)/2):0)]);return L}
+  if(it.dg===1)L.push(['충무강화석',BAL.cmDis[it.r]*(it.s+1)]);else L.push([ch+'분해석',STONE[it.r]]);
+  if(e)L.push([ch+'강화석',Math.floor(.8*EB[it.r]*e*(e+1)/2)]);return L}
+function disAsk(it){if(!it)return;document.querySelectorAll('.prm').forEach(x=>x.remove());const d=document.createElement('div');d.className='prm';
+  const pn=(S.pre||[]).map((p,k)=>p&&Object.values(p.g).includes(it.pid)&&it.pid?preNm(k):'').filter(Boolean);
+  d.innerHTML=`<div class="prmB"><b>장비 분해</b><div><b style="color:${RC[it.r]}">${esc(iname(it))}</b>을(를) 분해할까요?</div><small>돌려받는 재화</small><div class="dsL">${disPrev(it).map(([n,v])=>`<div><span>${n}</span><b>+${fmt(v)}</b></div>`).join('')}</div>${pn.length?`<small style="color:#d0453a">프리셋 「${pn.map(esc).join('」·「')}」에 들어 있는 장비예요</small>`:''}${it.r>=4?`<small style="color:#d0453a">${RN[it.r]} 장비예요. 분해하면 되돌릴 수 없어요</small>`:''}<div class="row" style="gap:6px;justify-content:flex-end;margin-top:8px"><button class="btn" data-pm="x">취소</button><button class="btn pri" data-pm="ok">분해</button></div></div>`;
+  document.body.appendChild(d);
+  const done=ok=>{d.remove();if(!ok)return;const i=S.inv.indexOf(it);if(i<0||it.lk)return;S.inv.splice(i,1);const back=dis(it);undo=null;bsel=-1;toast(iname(it)+' 분해'+(dis.sg?` · ${it.s+1}장 분해석 +${fmt(dis.sg)}`:'')+(back?` · ${it.s+1}장 강화석 ${fmt(back)}개 반환`:'')+(dis.cg?' · 충무강화석 +'+dis.cg:'')+(dis.mg?' · 월광석 +'+dis.mg:''));hud();render();save()};
+  d.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-pm]');if(b)done(b.dataset.pm==='ok');else if(e.target===d)done(0)})}
 function preName(k){if(k>=(S.preU||1))return;const d=document.createElement('div');d.className='prm';
   d.innerHTML=`<div class="prmB"><b>프리셋 ${k+1} 이름</b><input id="prmI" maxlength="10" value="${esc((S.pre||[])[k]&&S.pre[k].n||'')}" placeholder="예: 보스용 활" aria-label="프리셋 이름"><small>10자까지 · 비우면 '프리셋 ${k+1}'</small><div class="row" style="gap:6px;justify-content:flex-end;margin-top:8px"><button class="btn" data-pm="x">취소</button><button class="btn pri" data-pm="ok">확인</button></div></div>`;
   document.body.appendChild(d);const I=d.querySelector('input');setTimeout(()=>{I.focus();I.select()},30);
@@ -3346,7 +3358,7 @@ $('pane').addEventListener('click',async e=>{
   else if(t.dataset.mon!==undefined){monDetail(+t.dataset.mon)}
   else if(t.dataset.m){mode=t.dataset.m;bsel=-1;render()}
   else if(t.dataset.benh!==undefined){enhInv(+t.dataset.benh)}else if(t.dataset.cv!==undefined){esConv(+t.dataset.cv,false)}else if(t.dataset.cva!==undefined){esConv(+t.dataset.cva,true)}else if(t.dataset.mcv!==undefined){msConv(t.dataset.mcv==='a')}else if(t.dataset.c8v!==undefined){cm8Conv(t.dataset.c8v==='a')}else if(t.dataset.sv!==undefined){stConv(+t.dataset.sv,false)}else if(t.dataset.sva!==undefined){stConv(+t.dataset.sva,true)}else if(t.dataset.eqsel!==undefined){const i=+t.dataset.eqsel,it=S.inv[i];if(it){S.inv.splice(i,1);equip(it);bsel=-1;toast(iname(it)+' 장착');hud();render()}}
-  else if(t.dataset.bdis!==undefined){const i=+t.dataset.bdis,it=S.inv[i];if(!it)return;if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc){if(!(disArm&&disArm.it===it&&Date.now()-disArm.t<3000)){disArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}}disArm=null;S.inv.splice(i,1);const back=dis(it);undo=null;bsel=-1;toast(iname(it)+' 분해'+(back?' · 강화석 '+back+'개 반환':'')+(dis.cg?' · 충무강화석 +'+dis.cg:'')+(dis.mg?' · 월광석 +'+dis.mg:''));hud();render();save()}
+  else if(t.dataset.bdis!==undefined){const it=S.inv[+t.dataset.bdis];if(!it)return;if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}disArm=null;disAsk(it)}
   else if(t.dataset.lock!==undefined){const it=S.inv[+t.dataset.lock];if(it){it.lk=!it.lk;if(!it.lk)delete it.lk;toast(it.lk?'잠갔어요. 분해되지 않아요':'잠금을 풀었어요');save();render()}}
   else if(t.dataset.gun){const g=t.dataset.gun,it=S.g[g];if(!it)return;if(HB){toast('히데요시전 중에는 장비를 바꿀 수 없어요');return}if(!addInv(it)){toast('가방이 가득 차서 뺄 수 없어요');return}delete S.g[g];if(g==='ship'||g==='weap')setTimeout(()=>typeof drawScene==='function'&&drawScene(),0);recalc();S.hp=Math.min(S.hp,maxHp());dirty('gear','bag');toast(iname(it)+' 착용 해제');hud();save();render()}
   else if(t.dataset.glock){const it=S.g[t.dataset.glock];if(it){it.lk=!it.lk;if(!it.lk)delete it.lk;toast(it.lk?'잠갔어요. 가방으로 빠져도 분해되지 않아요':'잠금을 풀었어요');save();render()}}
@@ -3355,7 +3367,7 @@ $('pane').addEventListener('click',async e=>{
   else if(t.dataset.inv!==undefined){
     const i=+t.dataset.inv,it=S.inv[i];if(!it)return;
     if(mode==='view'){bsel=i;render();const c=document.querySelector('.cmp');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});return}
-    if(mode==='dis'){if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc){if(!(disArm&&disArm.it===it&&Date.now()-disArm.t<3000)){disArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}}disArm=null;S.inv.splice(i,1);const back=dis(it);undo=null;toast(iname(it)+' 분해'+(back?' · 강화석 '+back+'개 반환':'')+(dis.cg?' · 충무강화석 +'+dis.cg:'')+(dis.mg?' · 월광석 +'+dis.mg:''))}
+    if(mode==='dis'){if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc){if(!(disArm&&disArm.it===it&&Date.now()-disArm.t<3000)){disArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}}disArm=null;S.inv.splice(i,1);const back=dis(it);undo=null;toast(iname(it)+' 분해'+(dis.sg?` · ${it.s+1}장 분해석 +${fmt(dis.sg)}`:'')+(back?` · ${it.s+1}장 강화석 ${fmt(back)}개 반환`:'')+(dis.cg?' · 충무강화석 +'+dis.cg:'')+(dis.mg?' · 월광석 +'+dis.mg:''))}
     hud();render();
   }
   else if(t.dataset.bulk){const r=bulkR;if(r>=2&&!t.dataset.arm){t.dataset.arm=1;const o=t.textContent;t.textContent='정말 분해? 한 번 더';setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent=o}},3000);return}const n0=S.inv.length;preFix();S.inv=S.inv.filter(it=>{if(it.r<=r&&!it.lk&&!inPre(it)){dis(it);return false}return true});const kept=S.inv.filter(it=>it.r<=r&&(it.lk||inPre(it))).length;toast((n0-S.inv.length)+'개 분해'+(kept?` · 잠긴·프리셋 장비 ${kept}개는 남김`:''));undo=null;hud();render()}
@@ -4489,7 +4501,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797138961;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797146577;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
