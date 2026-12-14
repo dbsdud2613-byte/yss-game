@@ -3654,7 +3654,7 @@ $('pane').addEventListener('click',async e=>{
     if(mode==='dis'){if(it.lk){toast('잠긴 장비는 분해할 수 없어요');return}if(it.r>=4&&S.dc){if(!(disArm&&disArm.it===it&&Date.now()-disArm.t<3000)){disArm={it,t:Date.now()};toast(RN[it.r]+' 장비예요. 한 번 더 누르면 분해해요');return}}disArm=null;S.inv.splice(i,1);const back=dis(it);undo=null;toast(iname(it)+' 분해'+(dis.sg?` · ${it.s+1}장 분해석 +${fmt(dis.sg)}`:'')+(back?` · ${it.s+1}장 강화석 ${fmt(back)}개 반환`:'')+(dis.cg?' · 충무강화석 +'+dis.cg:'')+(dis.mg?' · 월광석 +'+dis.mg:''))}
     hud();render();
   }
-  else if(t.dataset.bulk){const r=bulkR;if(r>=2&&!t.dataset.arm){t.dataset.arm=1;const o=t.textContent;t.textContent='정말 분해? 한 번 더';setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent=o}},3000);return}const n0=S.inv.length;preFix();S.inv=S.inv.filter(it=>{if(it.r<=r&&!it.lk&&!inPre(it)){dis(it);return false}return true});const kept=S.inv.filter(it=>it.r<=r&&(it.lk||inPre(it))).length;toast((n0-S.inv.length)+'개 분해'+(kept?` · 잠긴·프리셋 장비 ${kept}개는 남김`:''));undo=null;hud();render()}
+  else if(t.dataset.bulk){const r=bulkR;const n0=S.inv.length;preFix();S.inv=S.inv.filter(it=>{if(it.r<=r&&!it.lk&&!inPre(it)){dis(it);return false}return true});const kept=S.inv.filter(it=>it.r<=r&&(it.lk||inPre(it))).length;toast((n0-S.inv.length)+'개 분해'+(kept?` · 잠긴·프리셋 장비 ${kept}개는 남김`:''));undo=null;hud();render()}
   else if(t.dataset.fx){fxSet({[t.dataset.fx]:+t.dataset.v});render()}
   else if(t.dataset.snd){SND.set({[t.dataset.snd]:+t.dataset.v,m:0});render()}
   else if(t.id==='mk'){$('out').value=encode();save()}
@@ -4785,7 +4785,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797201197;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797249342;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
