@@ -3213,7 +3213,7 @@ let fxHitT=0;function fxHit(d,cr,ev){if(ev){pulse('pl','atk');const w=P.wc,fl=w=
     h=`<path class="sl" d="M${x-c},${y-sn} L${x+c},${y+sn}" stroke="#fff" stroke-width="${cr?7:5}"/><path class="sl" style="animation-delay:30ms" d="M${x-c*.8},${y-sn*.8} L${x+c*.8},${y+sn*.8}" stroke="${mn?'#9fd8ff':cr?'#ffb03a':'#ffe9a8'}" stroke-width="2"/>`+flash(cr?20:12)+sparks(x,y,cr?12:6,cr?'#ffb03a':'#fff3c0',cr?64:38)+deb(cr?8:5,'#fff3c0',cr?'#ff9a3c':'#ffd76a',-3.1,.4,24,cr?70:46,cr?5:4)+
       (cr?`<path class="sl" style="animation-delay:70ms" d="M${x+c},${y-sn} L${x-c},${y+sn}" stroke="#ff7a3a" stroke-width="6"/>`+ring(34,'#fff6d0',3,60):'')}
   addFx(h,600);
-  const land=()=>{pulse('mobg','hit');if(hb)addFx(hb,600);if(cr){const f=$('fig');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}}
+  const land=()=>{pulse(fxM.co?'coSmS0':'mobg','hit');if(hb)addFx(hb,600);if(cr){const f=$('fig');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}}
     floatT(fxM.x,fxM.y-70,(cr?'치명! ':'')+fmt(d),mn?(cr?'#7ec8ff':'#dff2ff'):cr?'#ff9a3c':'#ffd76a',(cr?'dmg crit':'dmg')+(mn?' moon':''))};
   if(FLY)setTimeout(land,FLY);else land();
 }
@@ -4756,10 +4756,12 @@ function coGs(){const on=L&&HB&&HB.co&&HB.sms.length>0,mg=$('mobg'),sv=$('scene'
   try{const r=mg.getBoundingClientRect(),m=sv.getScreenCTM().inverse(),pt=sv.createSVGPoint();pt.x=(r.left+r.right)/2;pt.y=r.top;const a=pt.matrixTransform(m);e.setAttribute('x',a.x.toFixed(1));e.setAttribute('y',(a.y+2).toFixed(1));const v='🛡 받는 피해 -'+Math.round((1-coSmRed())*100)+'%';if(e.textContent!==v)e.textContent=v;const h=$('coTgH');if(h){const tr=`translate(${a.x.toFixed(0)} ${(a.y+48).toFixed(0)})`;if(h.getAttribute('transform')!==tr)h.setAttribute('transform',tr)}}catch(_){}}  // 히데요시 타겟 화살표: '받는 피해' 글자 바로 아래, 머리 위
 function coTgl(){const H=HB;if(!H||!H.co)return;H.tg=H.tg==='s'?'h':'s';coTgA();coHud()}
 // 소환 장수만 다시 그림(화면 전체를 다시 그리지 않게 — 화살표·소환·격파 때 깜빡임 방지)
-function coSmDraw(sv){sv=sv||$('scene');const H=HB;if(!sv||!H||!H.co)return;sv.querySelectorAll('.coSmG').forEach(e=>e.remove());H.sms.forEach((m,i)=>{const sx=455-i*42,on=H.tg==='s'&&i===0;sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g transform="translate(${sx} 250) scale(.6)"><g id="coSmS${i}" class="mob">${sprite(m.m)}</g></g>${i===0?`<g id="coTgA" transform="translate(${sx} 128)" style="display:${on?'inline':'none'}">${TGAV}</g>`:''}<rect x="${sx-28}" y="146" width="56" height="8" fill="#1a1410"/><rect id="coS${i}" x="${sx-26}" y="148" width="52" height="4" fill="#ff9a3c"/></g>`)});sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g id="coTgH" transform="translate(${MXX()} 132)" style="display:${H.tg!=='s'&&H.sms.length?'inline':'none'}">${TGAV}</g></g>`)}
+function coSmDraw(sv){sv=sv||$('scene');const H=HB;if(!sv||!H||!H.co)return;coFx();sv.querySelectorAll('.coSmG').forEach(e=>e.remove());H.sms.forEach((m,i)=>{const sx=455-i*42,on=H.tg==='s'&&i===0;sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g transform="translate(${sx} 250) scale(.6)"><g id="coSmS${i}" class="mob">${sprite(m.m)}</g></g>${i===0?`<g id="coTgA" transform="translate(${sx} 128)" style="display:${on?'inline':'none'}">${TGAV}</g>`:''}<rect x="${sx-28}" y="146" width="56" height="8" fill="#1a1410"/><rect id="coS${i}" x="${sx-26}" y="148" width="52" height="4" fill="#ff9a3c"/></g>`)});sv.insertAdjacentHTML('beforeend',`<g class="coSmG"><g id="coTgH" transform="translate(${MXX()} 132)" style="display:${H.tg!=='s'&&H.sms.length?'inline':'none'}">${TGAV}</g></g>`)}
 // 타겟 화살표(2026-12-12 사용자: 잘 안 보임 → 크게·빛·흔들림, 히데요시를 노리면 히데요시 머리 위)
 const TGAV='<g class="tgB"><polygon points="-22,-30 22,-30 0,4" fill="#ff2a2a" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="-11,-24 11,-24 0,-7" fill="#ffd0c0" opacity=".6"/></g>';
-function coTgA(){const H=HB,a=$('coTgA'),h=$('coTgH'),n=H&&H.sms.length;if(a)a.style.display=n&&H.tg==='s'?'inline':'none';if(h)h.style.display=n&&H.tg!=='s'?'inline':'none'}
+// 협공 타격 효과·피해 숫자 위치(fxM): 🎯로 소환 장수를 노리면 앞 소환 장수 위로(예전엔 공격이 소환 장수에 들어가도 효과는 늘 히데요시 위에 보였음 — 2026-12-15 사용자 신고)
+let fxMB=null;function coFx(){const H=HB;if(!H||!H.co)return;if(H.tg==='s'&&H.sms.length){if(!fxM.co)fxMB=fxM;fxM={x:445,y:220,co:1}}else if(fxM.co)fxM=fxMB||fxM}
+function coTgA(){const H=HB,a=$('coTgA'),h=$('coTgH'),n=H&&H.sms.length;coFx();if(a)a.style.display=n&&H.tg==='s'?'inline':'none';if(h)h.style.display=n&&H.tg!=='s'?'inline':'none'}
 function coSwap(){const H=HB;if(!H||!H.co||H.swT>0||H.yd||H.rd)return;H.fr=H.fr==='y'?'r':'y';H.swT=BAL.coSwapCd;H.rs[H.fr]=0;toast(H.fr==='r'?'류성룡이 앞으로!':'이순신이 앞으로!');drawScene();coHud()}
 function coDp(){const H=HB;if(!H||!H.co||H.dpT>0)return;H.dpOn=BAL.coDpDur;H.dpT=BAL.coDpCd;toast(`등패! ${BAL.coDpDur}초간 받는 피해 -${Math.round(coDpRed()*100)}%`);if(L)floatT(coYX()+10,60,'🛡 등패','#8fd0ff','dmg big');coHud()}
 const dpV=()=>{let o=`<defs><radialGradient id="dpB" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#f2dca4"/><stop offset=".55" stop-color="#d9b678"/><stop offset="1" stop-color="#a77c44"/></radialGradient><linearGradient id="dpS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".38"/></linearGradient></defs>`;
@@ -4795,7 +4797,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797289874;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797292684;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
