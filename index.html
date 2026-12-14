@@ -4140,7 +4140,7 @@ function rsDo(w,b){if((S.rsU||{})[w])return;if(HB||S.dg||S.ex){toast('히데요�
   S.rsU=Object.assign({},S.rsU,{[w]:1});if(w==='y'){S.rp+=t;S.up={};recalc();S.hp=Math.min(S.hp,maxHp())}else{const R=S.ry;R.rp+=t;R.up={};rRe();R.hp=Math.min(R.hp,rMax())}
   toast2((w==='y'?'환생':'복직')+' 스탯 초기화 — 포인트 +'+fmt(t)+' 돌려받았어요');save();hud();for(const k in D)D[k]=1;if(w==='y')render();else rRender()}
 const rFresh=()=>({re:-1,up:{},on:0,lv:1,xp:0,hp:0,ch:0,mx:0,top:0,tg:-1,w:0,wk:0,g:{},inv:[],st:{},es:{},rp:0,dth:0,kills:0,best:1,got:{},ad:false,ae:true,rl:{},clr:0,nj:{a:'ys',t:0,s:{},l:{}}});
-function decNj(o){const f={a:'ys',t:0,s:{},l:{},w:0};if(!o||typeof o!=='object')return f;f.a=NJK.includes(o.a)?o.a:'ys';f.w=o.w?1:0;f.t=Number.isFinite(+o.t)&&+o.t>0&&+o.t<=Date.now()+6e4?+o.t:0;for(const k of NJK){const v=+(o.s&&o.s[k]);if(Number.isFinite(v)&&v>0)f.s[k]=Math.min(v,1e9);const l=Math.floor(+(o.l&&o.l[k])||0);if(l>0)f.l[k]=Math.min(BAL.njMax,l)}return f}
+function decNj(o){const f={a:'ys',t:0,s:{},l:{},w:0,c:{}};if(!o||typeof o!=='object')return f;f.a=NJK.includes(o.a)?o.a:'ys';f.w=o.w?1:0;f.t=Number.isFinite(+o.t)&&+o.t>0&&+o.t<=Date.now()+6e4?+o.t:0;for(const k of NJK){const v=+(o.s&&o.s[k]);if(Number.isFinite(v)&&v>0)f.s[k]=Math.min(v,1e9);const l=Math.floor(+(o.l&&o.l[k])||0);if(l>0)f.l[k]=Math.min(BAL.njMax,l);const c=+(o.c&&o.c[k]);if(Number.isFinite(c)&&c>0)f.c[k]=Math.min(c,1)}return f}
 function decRy(o){const f=rFresh();if(!o||typeof o!=='object')return f;const n=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v||0)));
   const okR=it=>!!it&&[it.c,it.sl,it.r,it.v].every(Number.isFinite)&&it.c>=0&&it.c<9&&it.sl>=0&&it.sl<5&&it.r>=0&&it.r<5&&((it.e=n(it.e,0,10)),(it.x=Array.isArray(it.x)?it.x.filter(p=>Array.isArray(p)&&RSUB[p[0]]&&Number.isFinite(p[1])).slice(0,4):[]),(it.lk===true||delete it.lk),true);
   const g={};RGK.forEach((k,i)=>{if(o.g&&okR(o.g[k])&&o.g[k].sl===i)g[k]=o.g[k]});
@@ -4625,8 +4625,8 @@ const njW=()=>!!(S.ry&&S.ry.nj&&S.ry.nj.w&&njOpen());
 // 근무 중 경험치: 9장 일반 몹 njXpK마리분/시간(류성룡 경험치 보너스 그대로) — 레벨이 오를수록 필요 경험치가 늘어 점점 느려짐
 const njEta=()=>{const R=S.ry,t=(rNeed(R.lv)-R.xp)/Math.max(1e-9,njXpH())*3600;return t<60?Math.max(1,Math.ceil(t))+'초':t<3600?Math.ceil(t/60)+'분':(t/3600).toFixed(1)+'시간'},njXpH=()=>rFoe(8,4).xp*RXM*(1+rUE('xp')*rul('xp'))*RPw.xpm*BAL.njXpK;
 function njXp(sec){const R=S.ry;R.xp+=njXpH()*sec/3600;let up=0;while(R.xp>=rNeed(R.lv)&&up<1e5){R.xp-=rNeed(R.lv);R.lv++;up++}if(up){R.best=Math.max(R.best,R.lv);rRe();R.hp=rMax();D.r_rb=1}return up}
-function njUpd(){if(!S.ry)return;const n=njN(),now=Date.now();if(!njW()){n.t=now;return}const h=Math.max(0,Math.min(BAL.njCap,(now-(n.t||now))/3.6e6));n.t=now;const k=n.a;if(k)n.s[k]=Math.min(njCapA(k),(n.s[k]||0)+njRate(k)*h);if(h>0)njXp(h*3600)}
-function njHarvest(){njUpd();const R=S.ry,n=njN(),got=[];for(const k of NJK){const v=Math.floor(n.s[k]||0);if(v<=0)continue;n.s[k]-=v;if(k==='ys')S.es[8]=(S.es[8]||0)+v;else if(k==='ry')R.es[8]=(R.es[8]||0)+v;else if(k==='ms')S.ms=(S.ms||0)+v;else S.gh=(S.gh||0)+v;got.push(NJN[k][1]+' +'+fmt(v))}return got}
+function njUpd(){if(!S.ry)return;const n=njN(),now=Date.now();if(!njW()){n.t=now;return}const h=Math.max(0,Math.min(BAL.njCap,(now-(n.t||now))/3.6e6));n.t=now;const k=n.a;if(k)n.s[k]=Math.max(n.s[k]||0,Math.min(njCapA(k)+((n.c||{})[k]||0),(n.s[k]||0)+njRate(k)*h));/* 2026-12-14 본섭 긴급: 수확하고 남은 소수점(n.c)은 창고 상한 위에 얹어 둠 — 예전엔 월광석 창고(2시간분)가 1개 미만이라 영원히 못 받았음 */if(h>0)njXp(h*3600)}
+function njHarvest(){njUpd();const R=S.ry,n=njN(),got=[];n.c=n.c||{};for(const k of NJK){const v=Math.floor(n.s[k]||0);n.c[k]=Math.max(0,(n.s[k]||0)-v);if(v<=0)continue;n.s[k]-=v;if(k==='ys')S.es[8]=(S.es[8]||0)+v;else if(k==='ry')R.es[8]=(R.es[8]||0)+v;else if(k==='ms')S.ms=(S.ms||0)+v;else S.gh=(S.gh||0)+v;got.push(NJN[k][1]+' +'+fmt(v))}return got}
 function njUI(){const R=S.ry;if(!njOpen()){const d=njDone();return `<h2>내정</h2><p class="sub">전쟁이 끝나 가니 나라 살림을 돌볼 때예요. <b>유물 9개를 모두 각인(+10)</b>하면 내정이 열려요.</p><div class="card"><h3>🔒 내정 잠김</h3><p class="mstat">각인 완성 <b>${d} / 9</b></p><div class="bar" style="height:10px;background:#e8dcc4;border:2px solid #2a1a10"><div style="height:100%;width:${d/9*100}%;background:#4ac08a"></div></div></div>`}
   njUpd();const n=njN(),pn=x=>x>=10?fmt(Math.round(x)):(Math.round(x*100)/100).toString(),tot=NJK.reduce((a,k)=>a+Math.floor(n.s[k]||0),0);
   return `<h2>내정</h2><p class="sub"><b>내정 근무</b> 중에는 고른 관청 <b>하나</b>의 생산물이 창고에 쌓여요(자리를 비워도 쌓임, 최대 <b>${BAL.njCap}시간분</b>). 언제든 바꿀 수 있고, 다른 관청 창고에 남은 건 그대로예요. 관청 레벨은 <b>복직 포인트</b>로 올리고, 류성룡 관직이 높을수록 생산이 늘어요(지금 +${Math.round(BAL.njKw*rKw()*100)}%).</p>
@@ -4641,7 +4641,7 @@ function rAct(a,v){const R=S.ry;
   if(a==='njA'){if(!njOpen()||!NJK.includes(v))return;njUpd();njN().a=v;toast(NJN[v][0]+' 운영: '+NJN[v][1]+'이(가) 쌓여요')}
   else if(a==='njL'){if(!njOpen()||!NJK.includes(v))return;const n=njN(),l=n.l[v]||0,c=njCost(v);if(l>=BAL.njMax||R.rp<c)return;njUpd();R.rp-=c;n.l[v]=l+1;toast(NJN[v][0]+' Lv.'+(l+1));SND.play('enh',1)}
   else if(a==='njW'){if(!njOpen())return;njUpd();const n=njN();n.w=n.w?0:1;n.t=Date.now();if(n.w){rMobs=[];toast2('내정 근무 시작 — 전투를 멈추고 나라 살림을 돌봐요')}else{rSp=.3;toast2('전선 복귀 — 다시 싸워요')}if(who==='r')rDraw();njLive();rCdUI()}
-  else if(a==='njH'){if(!njOpen())return;const g=njHarvest();if(g.length){SND.play('kill',1);toast2('수확: '+g.join(' · '));dirty('bag','gear')}}
+  else if(a==='njH'){if(!njOpen())return;const g=njHarvest();if(g.length){SND.play('kill',1);toast2('수확: '+g.join(' · '));dirty('bag','gear')}else toast('아직 1개가 안 됐어요. 모인 만큼은 창고에 남아 다음 수확에 더해져요')}
   else 
   if(a==='tg'){R.tg=+v;const t=rTarget();if(R.tg>=0&&R.ch!==t){R.ch=t;R.w=0;R.wk=0;rMobs=[];rSp=.4;if(who==='r')rDraw()}toast(R.tg<0?'자동 진격: 가장 높은 장까지 올라가요':`${t+1}장 ${RCH[t].n}에서 반복해요`)}
   else if(a==='gs')rSel=v;
@@ -4785,7 +4785,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797249433;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797257659;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
