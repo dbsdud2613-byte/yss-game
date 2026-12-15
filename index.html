@@ -3633,12 +3633,12 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
   }
   if(tab==='rank'){
     rankSub();
-    const KS=[['pw','전투력'],['best','최고 레벨'],['top','최고 스테이지'],['cdx','도감 완성'],['kills','처치 수'],['hdmg','히데요시 딜']].concat(D17()?[['hhd','히데요시 하드']]:[]);
+    const KS=[['pw','전투력'],['best','최고 레벨'],['top','최고 스테이지'],['cdx','도감 완성'],['kills','처치 수'],['hdmg','히데요시 딜']].concat(D16()?[['hhd','🔥 히데요시 하드']]:[]);  // 랭킹 탭은 12-16(1차 업데이트)부터 미리 보임(사용자), 하드모드는 12-17
     const rows=rankRows.filter(r=>(r.nick||r.id===UID)&&(!['hdmg','hhd'].includes(rankKey)||r[rankKey]>0)).sort((a,b)=>(b[rankKey]-a[rankKey])||(b.best-a.best));
     const val=(r,k)=>k==='pw'?fmt(r.pw):k==='top'?(r.top>=0?SN(r.top):'-'):k==='cdx'?r.cdx+' / '+MON.length:k==='kills'||k==='hdmg'||k==='hhd'?fmt(r[k]):'Lv.'+r[k];
     h=`<h2>랭킹</h2><p class="sub">이 게임을 하는 사람들의 기록이에요. 랭킹에는 실명 대신 직접 정한 아이디가 보여요. 1장 보스를 쓰러뜨리면 랭킹에 올라가고, 아이디를 정해야 다른 사람에게도 보여요.</p>${cloudRO?`<p class="sub" style="color:var(--red)">${esc(cloudMsg)}</p>`:''}${DB&&cloudOK&&!cloudRO?`<div class="row" style="margin-bottom:10px"><span>내 아이디: <b>${esc(S.nick||'아직 없음')}</b></span><button class="btn" id="nkOpen">아이디 ${S.nick?'변경':'정하기'}</button></div>`:''}
     <div class="seg" id="rk" style="margin-bottom:12px;flex-wrap:wrap">${KS.map(([k,n])=>`<button data-rk="${k}" aria-pressed="${rankKey===k}">${n}</button>`).join('')}</div>`+
-    (!DB?`<p class="sub">${esc(cloudMsg)}</p>`:rankRows.length&&!rows.length&&rankKey==='hhd'?`<p class="sub">아직 하드모드에 도전한 장수가 없어요. 히데요시 실전에서 5페이즈를 보면 열려요.</p>`:rankRows.length&&!rows.length&&rankKey==='hdmg'?`<p class="sub">아직 히데요시에게 피해를 준 장수가 없어요. 9-5 보스를 ${BAL.stN}번 연속 쓰러뜨리면 도전할 수 있어요.</p>`:!rankRows.length?`<p class="sub">${rankLoading?'불러오는 중…':'아직 기록이 없어요. 조금 플레이하면 첫 기록이 올라가요.'}</p>`:
+    (!DB?`<p class="sub">${esc(cloudMsg)}</p>`:rankRows.length&&!rows.length&&rankKey==='hhd'?`<p class="sub">${D17()?'아직 하드모드에 도전한 장수가 없어요. 히데요시 실전에서 5페이즈를 보면 열려요.':'🔥 <b>히데요시 하드모드</b>가 <b>12월 17일</b>에 열려요. 히데요시 실전에서 5페이즈를 본 장수만 도전할 수 있어요.'}</p>`:rankRows.length&&!rows.length&&rankKey==='hdmg'?`<p class="sub">아직 히데요시에게 피해를 준 장수가 없어요. 9-5 보스를 ${BAL.stN}번 연속 쓰러뜨리면 도전할 수 있어요.</p>`:!rankRows.length?`<p class="sub">${rankLoading?'불러오는 중…':'아직 기록이 없어요. 조금 플레이하면 첫 기록이 올라가요.'}</p>`:
     `${rkPod(rows.slice(0,3),val)}<ol class="rk">${rows.map((r,i)=>i<3?'':`<li class="${r.id===UID?'me':''}"><span class="rn">${i+1}</span><span class="rw2"><b>${esc((r.id===UID?S.nick||r.nick:r.nick)||'무명 장수')}${r.id===UID?' (나)':''}</b>${rankKey==='hdmg'&&i<3&&r.hdmg>0?`<small class="rt" style="color:#d89a00">「${HTL[i]}」</small>`:''}${r.tt>=0?`<small class="rt">「${TITLES[r.tt][0]}」</small>`:''}<small>최고 Lv.${r.best} · ${r.top>=0?SN(r.top)+' 도달':'-'} · 도감 ${r.cdx}/${MON.length} · 전사 ${fmt(r.dth)}회</small></span><span class="rv">${val(r,rankKey)}</span></li>`).join('')}</ol>`);
   }
   if(tab==='stat'){const t=ST(),hm=x=>{x=Math.floor(x/60);return x>=60?Math.floor(x/60)+'시간 '+x%60+'분':x+'분'},tp=topSt(),en=t.eo+t.ef,R=S.ry;
@@ -3796,7 +3796,8 @@ const PNS=[['2.3',[
   '<b>협공 앙부일구</b>: 협공에서도 <b>15초마다 낮·밤</b>이 바뀌어요(예전엔 협공을 시작한 때 그대로 고정). 밤에는 류성룡이 받는 피해가 협공에서도 더 줄어요. 남은 시간은 징비록 줄에 보여요.',
   '<b>협공 화차</b>: 협공에서도 <b>신기전</b>을 쏴요 — 히데요시와 소환 장수 모두 맞혀요.',
   '<b>협공 측우기</b>: 넘친 회복이 <b>5초 보호막</b>이 돼요(류성룡·이순신).',
-  '<b>월하 9세트 만월</b>이 협공에서도 발동해요.']],['2.1',[
+  '<b>월하 9세트 만월</b>이 협공에서도 발동해요.',
+  '랭킹 탭에 <b>🔥 히데요시 하드</b> 순위가 생겼어요. <b>히데요시 하드모드</b>는 <b>12월 17일</b>에 열려요.']],['2.1',[
   '<b>도전권 교환</b>: 9장 던전 입장권 <b>300장</b>으로 오늘 <b>히데요시 실전</b> 또는 <b>원정 출발</b>을 1번 더 할 수 있어요. 스테이지 탭의 히데요시 카드·원정 카드에서 교환해요.',
   '히데요시와 원정을 합쳐 <b>하루 3번</b>까지 교환할 수 있어요(예: 히데요시 2번 + 원정 1번). 날짜가 바뀌면 다시 채워져요.']],['2.0',[
   '<b>히데요시 협공 개편</b>: 이제 그냥 버티는 전투가 아니에요. 협공을 막 열었을 땐 1분 남짓 버티는 게 목표이고, 성장할수록 오래 버텨요.',
@@ -4867,7 +4868,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797300405;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797302689;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
