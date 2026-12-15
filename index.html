@@ -701,6 +701,7 @@ const BAL={
  msR:[.1,.005,.03], // 월하 +11부터 성공률: 시작, 단계마다 감소, 최저 (+1~10은 ERATE)
  mMain2:[.13,.17], // 월하 +11부터 기본 능력치 단계당 상승 범위(+1~10은 eMainLo/Hi)
  msConv:2500,     // 9장 강화석 msConv개 → 월광석 1개(가방) — 밸런스 담당
+mRr:1,           // 월하 추가 옵션 재설정(2026-12-15 사용자, 본섭) 비용 = mRr×(floor(재설정 횟수/2)+1) 월광석 → 1,1,2,2,3,3,4,4…
  msDis:1,      // 월하 장비 분해 월광석(+ 강화에 쓴 월광석 80% 반환)
  hbMs:[[0,1],[1,2],[3,4],[4,6],[6,10]], // 히데요시 상자 월광석(나무·청동·은·금·옥)
  hbBox:[[3,6],[8,14],[20,30],[35,50],[60,90]], // 실전 보상 상자(도달 페이즈: 나무·청동·은·금·옥) 공훈 범위
@@ -828,6 +829,7 @@ const BAL={
  fqN:3,         // 백의종군(이순신)·낙향(류성룡) 하루 각각 이만큼(2026-12-12 사용자: 무한 자살로 포인트 쌓기 막기)
  cm8:200,       // 충무강화석 이만큼 → 8장 강화석 1개(2026-12-12 사용자: 쌓이기만 하는 충무강화석 활용처). 13차 그대로: 현실적 유저(nd_sim b) 130h에 남는 충무강화석 240만 → 8장 1.2만 → 9장 2,400(9장 사냥 약 5시간·월광석 1개) = 보조 출구
  njR:[90,153,.07,.5],  // 류성룡 내정(2026-12-12 사용자: 관청 4곳 — 이순신 둔전 9장 강화석·류성룡 둔전 9장 강화석·군기시 월광석·비변사 공훈) 레벨 0 시간당 생산량(근무 중에만). 15차(13차 [30,15,.1,.3]): 군기시 = 이순신 둔전÷msConv×2(사용자), 공훈 ≈ 월광석×7(히데요시 상자 비율 약 8). 관직 9장(×1.4) 하루 레벨0~20 — 이순신 강화석 3,000~9,100(이순신 9장 사냥 시간당 약 400의 32~95%), 류성룡(23차 153, Lv당 njLv[1]) 시간당 214~357(류성룡 9장 뺑뺑이 마패 238/h의 0.9~1.5배, 사용자), 월광석 2.4~7.1(원정+상자 하루 약 80~100의 2~9%), 공훈 17~50(상자 125~375의 5~40%)
+njMsX:5,           // 2026-12-15 사용자(본섭): 류성룡 내정 군기시 월광석 생산 ×njMsX — DRR 날짜부터(rrOn)
  njXpK:800,    // 내정 근무 경험치 = 9장 일반 몹(rFoe(8,4)) 이만큼 잡은 경험치/시간(경험치 보너스 그대로) — 2026-12-12 사용자: 레벨과 상관없이 몇 초마다 레벨업 → 9장 뺑뺑이 시간당 경험치의 약 80%로. 23차(초안 1000): 무사 9장 순환 = rFoe(8,4) 약 1,000~1,030마리분/h(웨이브 몹 경험치 절반·처치 약 1,700/h, 뺑뺑이 성립·내정 열림 캐릭터 중앙) → 800 = 약 78~80%
  njLv:[.1,.0333,.1,.1],  // 관청 레벨마다 생산 +(관청별: 이순신 둔전·류성룡 둔전·군기시·비변사) — 류성룡 둔전은 2026-12-12 사용자: 9장 뺑뺑이 강화석의 Lv0 0.9·Lv10 1.2·Lv20 1.5배(23차 확인: 뺑뺑이 마패 장착 238/h → 관직 9장 Lv0 214·Lv10 286·Lv20 357)
  njMax:20,      // 관청 최대 레벨
@@ -1014,6 +1016,7 @@ const istat=it=>'+'+fmt(ev(it))+' '+({atk:'공격',hp:'체력',ship:'함포'}[SL
 function fmt(x){x=Math.floor(x);if(x<1e4)return x.toLocaleString('ko-KR');const u=['','만','억','조'],k=Math.min(3,Math.floor(Math.log10(x)/4)),v=x/10**(4*k);return(v<100?v.toFixed(1):Math.floor(v))+u[k]}
 
 /* ---------- state ---------- */
+const DRR='2026-12-16';  /* 월하 추옵 재설정·내정 월광석 ×5 여는 날(기기 날짜, 2026-12-15 사용자: 12-16 업데이트와 같이) — 패치노트는 2.2에 합침 */
 const KEY='yss-idle-v1',INV=80;let PNV=pnV();
 /* 패치노트 2.1(도전권 교환)은 2026-12-15(기기 날짜)부터 — 그 전엔 2.0 */
 function pnV(){const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return t>='2026-12-17'?'2.3':t>='2026-12-16'?'2.2':t>='2026-12-15'?'2.1':'2.0'}
@@ -3389,8 +3392,15 @@ const xchOK=it=>!!it&&it.r===5&&it.sl<8&&!Number.isInteger(it.u);let xcArm=0,xcI
 function xchUI(it){if(!xchOK(it))return'';const arm=xcIt===it&&Date.now()-xcArm<4000,q=iq(it);return `<div class="enh xch" style="margin-top:6px"><div><b style="color:#10b8b0">부위 교환 (장비마다 1번)</b><br><small>${it.xc?'이미 부위를 바꾼 장비예요.':`${it.sl<6?'다른 방어구 부위':'다른 월하 장신구(염주·가락지·옥지환)'}로 무작위로 바뀌어요. 품질은 절반(${q}% → ${Math.floor(q/2)}%), 강화 단계는 그대로예요. 바뀐 장비는 가방에 남아요.`}</small></div><button class="btn pri" data-bxch="${S.inv.indexOf(it)}" ${it.xc||HB?'disabled':''}>${arm&&!it.xc?'한 번 더 누르면 교환':'교환'}</button></div>`}
 function xchIt(i){const it=S.inv[i];if(!xchOK(it)||it.xc||HB)return;if(xcIt!==it||Date.now()-xcArm>=4000){xcArm=Date.now();xcIt=it;render();return}xcArm=0;xcIt=null;
   const cur=it.sl<6?it.sl:it.sl===6?6:7+(it.mk|0),opts=(it.sl<6?[0,1,2,3,4,5]:[6,7,8]).filter(k=>k!==cur),t=opts[Math.floor(Math.random()*opts.length)],nsl=t>=7?7:t,q=iq(it)/2,[lo,hi]=irng(it.s,nsl,it.r);
-  const n={...it,sl:nsl,v:Math.round(lo+(hi-lo)*q/100),xc:1};delete n.mk;delete n.pid;if(nsl===7)n.mk=t-7;const main=SL[nsl][1];if((n.x||[]).some(p=>p[0]===main)){const have=new Set(n.x.map(p=>p[0])),pool=Object.keys(SUB).filter(k=>k!==main&&k!=='ship'&&!have.has(k));n.x=n.x.map(p=>{if(p[0]!==main)return p;const k=pool.shift(),[a,b]=srng(k,n.s,n.r),d=10**SUB[k][1];return[k,Math.round((a+Math.random()*(b-a))*d)/d]})}
+  const n={...it,sl:nsl,v:Math.round(lo+(hi-lo)*q/100),xc:1};delete n.mk;delete n.pid;if(nsl===7)n.mk=t-7;const main=SL[nsl][1];if(!n.rr&&(n.x||[]).some(p=>p[0]===main)){const have=new Set(n.x.map(p=>p[0])),pool=Object.keys(SUB).filter(k=>k!==main&&k!=='ship'&&!have.has(k));n.x=n.x.map(p=>{if(p[0]!==main)return p;const k=pool.shift(),[a,b]=srng(k,n.s,n.r),d=10**SUB[k][1];return[k,Math.round((a+Math.random()*(b-a))*d)/d]})}
   S.inv[i]=n;dirty('gear','bag');note('부위 교환: '+iname(n));save();render();moonReveal(n,'부위 교환')}
+// 월하 추가 옵션 재설정(2026-12-15 사용자, 본섭, DRR 날짜부터): 월하 장비만, 월광석으로 원하는 줄 하나씩. 재설정으로 뽑는 줄은 부위 제한 없음(무기에 공격력·같은 옵션 여러 줄 가능) — 새로 얻는 장비는 예전 규칙 그대로. 값 범위는 그 장비(9장 월하) 범위. 비용은 장비 기준 횟수 it.rr(어느 줄이든 +1) → rrCost 1,1,2,2,3,3…. 쓴 월광석은 강화처럼 it.mu에 더해 분해 때 80% 반환. 히데요시전 중엔 불가
+const rrOn=()=>hbToday()>=DRR,rrCost=it=>BAL.mRr*(Math.floor((it.rr||0)/2)+1);
+function rrUI(it,at){if(!rrOn()||!it||!isMn(it)||!(it.x||[]).length)return'';const c=rrCost(it),h=S.ms||0,ok=h>=c&&!HB;return `<div class="enh" style="border-color:#10b8b0;margin-top:6px;display:block"><div><b style="color:#0a8a84">추가 옵션 재설정</b>${it.rr?` <small>(이 장비 ${it.rr}번 함)</small>`:''}<br><small>바꿀 줄을 골라 다시 뽑아요. 재설정하면 <b>부위와 상관없이</b> 아무 옵션이나 나와요(같은 옵션 여러 줄도 가능). <b>월광석</b> ${fmt(c)}개 (보유 ${fmt(h)}) · 이 장비에서 할수록 비용이 늘어요${HB?' · 히데요시전 중에는 못 해요':''}</small></div>${it.x.map(([k,v],j)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span style="flex:1">${STN[k]} ${fmtS(k,v*es(it))}</span><button class="btn pri" style="min-height:32px;padding:4px 10px" ${at} data-rrl="${j}" ${ok?'':'disabled'}>재설정</button></div>`).join('')}</div>`}
+function rrDo(it,j){if(!rrOn()||!it||!isMn(it)||HB||!(it.x||[])[j])return;const c=rrCost(it);if((S.ms||0)<c)return;payIt(it,c);it.rr=(it.rr||0)+1;const K=Object.keys(SUB).filter(k=>k!=='ship'),o=it.x[j];
+  const k=K[Math.floor(Math.random()*K.length)],[a,b]=srng(k,it.s,it.r),d=10**SUB[k][1];it.x[j]=[k,Math.round((a+Math.random()*(b-a))*d)/d];
+  if(it.pid)for(const p of S.pre||[])if(p&&p.h)for(const[s2,pid]of Object.entries(p.g||{}))if(pid===it.pid)p.h[s2]=isig(it);
+  if(Object.values(S.g).includes(it))recalc();dirty('gear','bag');SND.play('enh',1);toast2('추가 옵션 재설정: '+STN[o[0]]+' '+fmtS(o[0],o[1]*es(it))+' → '+STN[k]+' '+fmtS(k,it.x[j][1]*es(it)));save();render()}
 function mergeIt(g){const it=S.g[g],cs=mergeCands(it);if(!cs.length)return;if(Date.now()-mgArm>=4000){mgArm=Date.now();render();return}mgArm=0;
   const b=cs.sort((p,q)=>iq(q)-iq(p))[0],nr=it.r+1,s=Math.max(it.s,b.s),q=(iq(it)+iq(b))/2,[lo,hi]=irng(s,it.sl,nr),main=SL[it.sl][1],mx={};
   for(const[k,v]of[...(it.x||[]),...(b.x||[])])if(k!==main)mx[k]=Math.max(mx[k]||0,v);
@@ -3529,7 +3539,7 @@ function cmpBox(it){
   const k=slotFor(it),cur=S.g[k],np=power(calc({...S.g,[k]:it})),op=power(P),d=Math.round((np/op-1)*1000)/10;
   return `<div class="cmp"><div class="cc"><small>선택한 장비</small><div class="cb" style="--rc:${icol(it)}">${icon(it.sl,icol(it),it)}</div>${idesc(it)}</div>
   <div class="cc"><small>착용 중 (${SL[it.sl][0]}${k==='ring1'?' 1':k==='ring2'?' 2':''})</small>${cur?`<div class="cb" style="--rc:${icol(cur)}">${icon(cur.sl,icol(cur),cur)}</div>${idesc(cur)}`:'<div class="cb">-</div><b>비어 있음</b>'}</div>
-  <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap;gap:6px;margin-left:auto"><button class="btn" style="white-space:nowrap" data-lock="${S.inv.indexOf(it)}">${it.lk?'잠금 해제':'잠금'}</button><button class="btn" style="white-space:nowrap" data-bdis="${S.inv.indexOf(it)}" ${it.lk?'disabled':''}>분해</button><button class="btn pri" style="white-space:nowrap" data-eqsel="${S.inv.indexOf(it)}">장착</button></span></div></div>${enhUI(it).replace('id="enh"','data-benh="'+S.inv.indexOf(it)+'"')}${xchUI(it)}`}
+  <div class="cd ${d>0?'up':d<0?'dn':''}">바꿔 끼면 전투력 ${d>0?'+':''}${d}% ${d>0?'▲':d<0?'▼':''} <span class="row" style="flex-wrap:nowrap;gap:6px;margin-left:auto"><button class="btn" style="white-space:nowrap" data-lock="${S.inv.indexOf(it)}">${it.lk?'잠금 해제':'잠금'}</button><button class="btn" style="white-space:nowrap" data-bdis="${S.inv.indexOf(it)}" ${it.lk?'disabled':''}>분해</button><button class="btn pri" style="white-space:nowrap" data-eqsel="${S.inv.indexOf(it)}">장착</button></span></div></div>${enhUI(it).replace('id="enh"','data-benh="'+S.inv.indexOf(it)+'"')}${rrUI(it,'data-rri="'+S.inv.indexOf(it)+'"')}${xchUI(it)}`}
 const enC=e=>e>=30?'e7':e>=20?'e6':e>=15?'e5':e>=10?'e4':e>=7?'e3':e>=4?'e2':'e1';
 // 장비 칸 반짝임 이어 가기(2026-12-13 사용자: 몹이 죽을 때마다 반짝임이 처음부터) — 화면을 다시 그릴 때마다 칸이 새로 만들어지므로, 새 칸의 애니메이션 시작 시점을 문서 시계에 맞춤(.lg glow 1.8s · .mn mnB 3.2s + mnG 1.8s)
 const anSel='.ib.lg,.gsl.lg,.ib.mn,.gsl.mn',anSync=e=>{const t=performance.now()/1000,g=`-${(t%1.8).toFixed(3)}s`;e.style.animationDelay=e.classList.contains('mn')?`-${(t%3.2).toFixed(3)}s,${g}`:g};
@@ -3584,7 +3594,7 @@ function render(){if(who==='r'&&tab.startsWith('r_')){rRender();return}
       <div class="dmid"><svg viewBox="-48 -146 118 150" aria-hidden="true">${hero()}</svg><span>${S.tt>=0&&tOpen(S.tt)?`<small style="display:block;color:#ffd76a;font-size:13px;text-align:center">${TITLES[S.tt][0]}</small>`:''}이순신 Lv.${S.lv}</span><div class="dshp">${cell('ship')}</div></div>
       <div class="dcol">${['armor','glove','belt','shoe','ring2'].map(cell).join('')}</div></div>
       ${swapH()}${shopH()}
-      <div class="ginfo">${it?`<span style="float:right;display:inline-flex;gap:6px;margin-left:6px"><button class="btn" style="min-height:36px" data-gun="${gsel}">착용 해제</button><button class="btn" style="min-height:36px" data-glock="${gsel}">${it.lk?'잠금 해제':'잠그기'}</button></span>`:''}${it?idesc(it):`<b>${gl}</b> · 비어 있음`}${gsel==='ship'?`<p class="sub" style="margin:6px 0 0">${P.ship?`함포 ${fmt(P.ship)} 피해 × ${1+(P.sk.fleet||0)}발 / 2.5초마다 이순신을 도와 포격해요`:'6장 옥포 앞바다부터 해상 스테이지에서 드롭돼요. 끼면 2.5초마다 함포로 적을 공격해요.'}</p>`:''}${it?enhUI(it)+(it.r>=3?mergeUI(it):''):''}</div>
+      <div class="ginfo">${it?`<span style="float:right;display:inline-flex;gap:6px;margin-left:6px"><button class="btn" style="min-height:36px" data-gun="${gsel}">착용 해제</button><button class="btn" style="min-height:36px" data-glock="${gsel}">${it.lk?'잠금 해제':'잠그기'}</button></span>`:''}${it?idesc(it):`<b>${gl}</b> · 비어 있음`}${gsel==='ship'?`<p class="sub" style="margin:6px 0 0">${P.ship?`함포 ${fmt(P.ship)} 피해 × ${1+(P.sk.fleet||0)}발 / 2.5초마다 이순신을 도와 포격해요`:'6장 옥포 앞바다부터 해상 스테이지에서 드롭돼요. 끼면 2.5초마다 함포로 적을 공격해요.'}</p>`:''}${it?enhUI(it)+rrUI(it,'data-rrg="'+gsel+'"')+(it.r>=3?mergeUI(it):''):''}</div>
       <div class="gtot">${[['공격력',fmt(P.a),'장비 +'+fmt(P.ga)],['최대 체력',fmt(P.h),'장비 +'+fmt(P.gh)],['공격 속도',P.spd.toFixed(2)+'회/초',''],['치명타',Math.round(P.cri*100)+'%','피해 '+Math.round(P.cd*100)+'%'],['방어력',fmt(Math.round(P.arm||0)),'맞을 때마다 감소 · 회복 '+(P.regp?(P.regp*100).toFixed(2)+'%/초':'0/초')],['최고 레벨',S.best,'전사 '+S.dth+'회']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}</b><small>${c}</small></div>`).join('')}</div>${P.ox&&(P.ox.ex.spd>0||P.ox.ex.cri>0||P.ox.ex.cd>0||P.ox.h>0)?`<p class="mstat" style="margin:6px 0 0">상한을 넘은 몫: ${[P.ox.ex.spd>0?'공속 +'+P.ox.ex.spd.toFixed(2)+(P.xh?' → <b>추가타 '+(P.xh*100).toFixed(1)+'%</b>':' (상급 「추가타」에서 쓰임)'):'',P.ox.ex.cri>0?'치명타 +'+(P.ox.ex.cri*100).toFixed(1)+'%'+(P.xc?' → <b>극치명 '+(P.xc*100).toFixed(0)+'%</b>':' (상급 「극치명」에서 쓰임)'):'',P.ox.ex.cd>0?'치명피해 +'+Math.round(P.ox.ex.cd*100)+'%'+(P.xc?' → <b>극치명 피해</b>':' (상급 「극치명」에서 쓰임)'):'',P.ox.h>0?'방어 +'+(P.ox.ex.def*100).toFixed(1)+'% → <b>체력 +'+(P.ox.h*100).toFixed(1)+'%</b>':''].filter(Boolean).join(' · ')}</p>`:''}${ovWarn()}
       <div class="ginfo setb"><b style="color:${UCOL}">충무 세트 (던전 전설, 파밍 특화) ${P.set} / 9</b><div class="mstat" style="margin:2px 0 0">효과는 누적돼요. 서로 다른 던전 전설템 개수로 세요.</div>${SETFX.map(([n,t])=>`<div class="setl ${P.set>=n?'on':''}">${P.set>=n?'✔':'○'} ${n}개: ${t}</div>`).join('')}${P.set?`<div class="mstat" style="margin:4px 0 0">${Object.keys(P.us).map(u=>`<span class="chip" style="color:${UCOL};border-color:${UCOL}">${UNQ[u][0]} · ${USK[u][0]}</span>`).join('')}</div>`:''}</div>
       ${P.mn||GK.some(([k])=>S.g[k]&&S.g[k].r===5)?`<div class="ginfo setb" style="border-color:#10b8b0"><b style="color:#10b8b0">월하 세트 ${P.mn} / 10</b><div class="mstat" style="margin:2px 0 0">무기·방어구 6·장신구 2·함선 중 월하 장비 개수로 세요.</div>${MSETX().map(([n,t])=>`<div class="setl ${P.mn>=n?'on':''}">${P.mn>=n?'✔':'○'} ${n}부위: ${t}</div>`).join('')}</div>`:''}
@@ -3695,7 +3705,7 @@ $('pane').addEventListener('click',async e=>{
   else if(t.id==='hbOut'){hbEnd('quit');render()}
   else if(shopClick(t)){}
   else if(t.id==='bjg'){if(!bjgArm||Date.now()-bjgArm>3000){bjgArm=Date.now();t.textContent='한 번 더 누르면 환생해요 (+'+fmt(rpFor(S.lv))+')';return}bjgArm=0;baekui();render()}
-  else if(t.id==='acMk'){acctMake()}else if(t.id==='acIn'){acctLogin()}else if(t.id==='enh'){enhance(gsel)}else if(t.id==='merge'){mergeIt(gsel)}else if(t.dataset.bxch!==undefined){xchIt(+t.dataset.bxch)}
+  else if(t.id==='acMk'){acctMake()}else if(t.id==='acIn'){acctLogin()}else if(t.id==='enh'){enhance(gsel)}else if(t.id==='merge'){mergeIt(gsel)}else if(t.dataset.bxch!==undefined){xchIt(+t.dataset.bxch)}else if(t.dataset.rrg!==undefined){rrDo(S.g[t.dataset.rrg],+t.dataset.rrl)}else if(t.dataset.rri!==undefined){rrDo(S.inv[+t.dataset.rri],+t.dataset.rrl)}
   else if(t.dataset.gsx!==undefined){gswOn=false;gswi=-1;render()}
   else if(t.dataset.prb!==undefined){preBuy(+t.dataset.prb)}else if(t.dataset.pre!==undefined){preName(+t.dataset.pre)}
   else if(t.dataset.gsw!==undefined){gswi=gswi===+t.dataset.gsw?-1:+t.dataset.gsw;render()}
@@ -3769,7 +3779,7 @@ function decode(code){
     let dg=null;if(o.dg){const c=STG[o.dg.c]?o.dg.c:(o.dg.id>=0&&o.dg.id<27)?Math.floor(o.dg.id/3):-1,t=Number.isFinite(+o.dg.t)?Math.min(20,+o.dg.t):20;if(c>=0&&t>0)dg={c,t,k:n(o.dg.k),rep:Math.min(ct[c]||0,n(o.dg.rep)),run:Math.max(1,n(o.dg.run)),tot:n(o.dg.tot)}}
     return{cm,ct,dg}};
   const arr=(v,f)=>Array.isArray(v)?v.filter(f).slice(0,40):[];
-  const okIt=it=>{const ok=it&&[it.s,it.sl,it.r,it.v].every(Number.isFinite)&&it.s>=0&&it.s<9&&it.sl>=0&&it.sl<10&&it.r>=0&&it.r<6;if(ok){if(!(Number.isInteger(it.u)&&it.u>=0&&it.u<9))delete it.u}if(ok&&it.lk!==true)delete it.lk;if(ok&&!(Number.isInteger(it.pid)&&it.pid>0&&it.pid<1e9))delete it.pid;if(ok&&it.xc!==1)delete it.xc;if(ok&&!(it.r===5&&it.sl===7&&(it.mk===0||it.mk===1)))delete it.mk;if(ok)it.e=Math.max(0,Math.min(Number.isInteger(it.u)?BAL.cmCap[it.s]:it.r===5?9999:10,Math.floor(+it.e||0)));if(ok&&it.dg!==1)delete it.dg;if(ok&&it.eb!=null&&!(Number.isFinite(+it.eb)&&it.eb>=0&&it.eb<=Math.min(it.e,10)*BAL.eMainHi+(it.r===5?Math.max(0,it.e-10)*Math.max(BAL.eMainHi,BAL.mMain2[1]):0)+1e-9))delete it.eb;if(ok&&it.mu!=null&&!(Number.isFinite(+it.mu)&&it.mu>=0&&it.r===5))delete it.mu;if(ok&&it.sb!=null&&!(Number.isFinite(+it.sb)&&it.sb>=0&&it.sb<=Math.floor(it.e/BAL.esubN)*BAL.esubHi+1e-9))delete it.sb;if(ok&&it.kb!=null&&!(Number.isFinite(+it.kb)&&it.kb>=0&&it.kb<=Math.floor(it.e/BAL.skEnhN)*BAL.skEnhHi+1e-9))delete it.kb;if(ok)it.x=Array.isArray(it.x)?it.x.filter(p=>Array.isArray(p)&&SUB[p[0]]&&Number.isFinite(p[1])).slice(0,5):[];return ok};
+  const okIt=it=>{const ok=it&&[it.s,it.sl,it.r,it.v].every(Number.isFinite)&&it.s>=0&&it.s<9&&it.sl>=0&&it.sl<10&&it.r>=0&&it.r<6;if(ok){if(!(Number.isInteger(it.u)&&it.u>=0&&it.u<9))delete it.u}if(ok&&it.lk!==true)delete it.lk;if(ok&&!(Number.isInteger(it.pid)&&it.pid>0&&it.pid<1e9))delete it.pid;if(ok&&it.xc!==1)delete it.xc;if(ok&&!(Number.isInteger(it.rr)&&it.rr>0&&it.r===5))delete it.rr;if(ok&&!(it.r===5&&it.sl===7&&(it.mk===0||it.mk===1)))delete it.mk;if(ok)it.e=Math.max(0,Math.min(Number.isInteger(it.u)?BAL.cmCap[it.s]:it.r===5?9999:10,Math.floor(+it.e||0)));if(ok&&it.dg!==1)delete it.dg;if(ok&&it.eb!=null&&!(Number.isFinite(+it.eb)&&it.eb>=0&&it.eb<=Math.min(it.e,10)*BAL.eMainHi+(it.r===5?Math.max(0,it.e-10)*Math.max(BAL.eMainHi,BAL.mMain2[1]):0)+1e-9))delete it.eb;if(ok&&it.mu!=null&&!(Number.isFinite(+it.mu)&&it.mu>=0&&it.r===5))delete it.mu;if(ok&&it.sb!=null&&!(Number.isFinite(+it.sb)&&it.sb>=0&&it.sb<=Math.floor(it.e/BAL.esubN)*BAL.esubHi+1e-9))delete it.sb;if(ok&&it.kb!=null&&!(Number.isFinite(+it.kb)&&it.kb>=0&&it.kb<=Math.floor(it.e/BAL.skEnhN)*BAL.skEnhHi+1e-9))delete it.kb;if(ok)it.x=Array.isArray(it.x)?it.x.filter(p=>Array.isArray(p)&&SUB[p[0]]&&Number.isFinite(p[1])).slice(0,5):[];return ok};
   if(o.v===2||o.v===3){const LY=o.v===2?[3,3,3,3,3,3,3,3,3]:[3,3,3,3,3,3,5,5,5],v2=o.v===2;
     const mg=id=>{id=+id;let s2=0;while(s2<9&&id>=LY[s2]){id-=LY[s2];s2++}if(s2>=9)return -1;let k=id;if(v2&&s2>=6&&k===2)k=4;const m=MON.find(x=>x.s===s2&&x.k===k);return m?m.id:-1};
     if(Number.isInteger(o.st)){o.st=mg(o.st);if(o.st<0)o.st=0}if(o.cx){const c2={};for(const k in o.cx){const n2=mg(k);if(n2>=0)c2[n2]=o.cx[k]}o.cx=c2}if(Array.isArray(o.nc))o.nc=o.nc.map(mg).filter(x=>x>=0);o.v=4}
@@ -3797,6 +3807,10 @@ const PNS=[['2.3',[
   '<b>협공 화차</b>: 협공에서도 <b>신기전</b>을 쏴요 — 히데요시와 소환 장수 모두 맞혀요.',
   '<b>협공 측우기</b>: 넘친 회복이 <b>5초 보호막</b>이 돼요(류성룡·이순신).',
   '<b>월하 9세트 만월</b>이 협공에서도 발동해요.',
+  '<b>월하 추가 옵션 재설정</b>: 월하 장비의 추가 옵션을 <b>원하는 줄만 골라</b> 월광석으로 다시 뽑을 수 있어요. 장비 탭 착용 칸이나 가방에서 월하 장비를 누르세요.',
+  '재설정으로 뽑는 옵션은 <b>부위와 상관없이</b> 나와요 — 무기에 공격력이 붙거나 같은 옵션이 여러 줄 나올 수도 있어요(새로 얻는 장비는 예전 그대로).',
+  '비용은 장비마다 월광석 <b>1·1·2·2·3·3·4·4…</b>개로 늘어나요(어느 줄을 하든 그 장비의 재설정 횟수로 세요). 재설정에 쓴 월광석도 분해하면 강화처럼 <b>80%</b>를 돌려받아요.',
+  '<b>류성룡 내정 군기시</b>의 월광석 생산량이 <b>5배</b>가 됐어요.',
   '랭킹 탭에 <b>🔥 히데요시 하드</b> 순위가 생겼어요. <b>히데요시 하드모드</b>는 <b>12월 17일</b>에 열려요.']],['2.1',[
   '<b>도전권 교환</b>: 9장 던전 입장권 <b>300장</b>으로 오늘 <b>히데요시 실전</b> 또는 <b>원정 출발</b>을 1번 더 할 수 있어요. 스테이지 탭의 히데요시 카드·원정 카드에서 교환해요.',
   '히데요시와 원정을 합쳐 <b>하루 3번</b>까지 교환할 수 있어요(예: 히데요시 2번 + 원정 1번). 날짜가 바뀌면 다시 채워져요.']],['2.0',[
@@ -4695,7 +4709,7 @@ function rEnhUI(it,bi){const R=S.ry,e=it.e||0;if(e>=10)return `<div class="enh">
 const NJK=['ys','ry','ms','gh'],NJN={ys:['이순신 둔전','이순신 9장 강화석','屯'],ry:['류성룡 둔전','류성룡 9장 강화석','田'],ms:['군기시','월광석','器'],gh:['비변사','공훈','備']},
   njN=()=>{const R=S.ry;if(!R.nj||typeof R.nj!=='object')R.nj={a:'ys',t:0,s:{},l:{}};return R.nj},
   njOpen=()=>!!(S.ry&&S.ry.on)&&[...Array(9)].every((_,c)=>rrl(c)>=10),njDone=()=>[...Array(9)].filter((_,c)=>rrl(c)>=10).length,
-  njRate=k=>BAL.njR[NJK.indexOf(k)]*(1+BAL.njLv[NJK.indexOf(k)]*(njN().l[k]||0))*(1+BAL.njKw*rKw()),njCapA=k=>Math.max(1,njRate(k)*BAL.njCap),/* 창고는 최소 1개는 담음 — 월광석 관청(낮은 레벨 2시간분 <1)이 '비어 있음'으로 수확 버튼이 막혀 영원히 못 받던 것(2026-12-15 사용자 신고) */
+  njRate=k=>BAL.njR[NJK.indexOf(k)]*(k==='ms'&&rrOn()?BAL.njMsX:1)*(1+BAL.njLv[NJK.indexOf(k)]*(njN().l[k]||0))*(1+BAL.njKw*rKw()),njCapA=k=>Math.max(1,njRate(k)*BAL.njCap),/* 창고는 최소 1개는 담음 — 월광석 관청(낮은 레벨 2시간분 <1)이 '비어 있음'으로 수확 버튼이 막혀 영원히 못 받던 것(2026-12-15 사용자 신고) */
   njCost=k=>Math.floor(BAL.njC*BAL.njCg**(njN().l[k]||0));
 const njW=()=>!!(S.ry&&S.ry.nj&&S.ry.nj.w&&njOpen());
 // 근무 중 경험치: 9장 일반 몹 njXpK마리분/시간(류성룡 경험치 보너스 그대로) — 레벨이 오를수록 필요 경험치가 늘어 점점 느려짐
@@ -4868,7 +4882,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797302689;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797343827;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
