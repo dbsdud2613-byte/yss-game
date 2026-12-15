@@ -1551,7 +1551,7 @@ function exKill(m){exLoot(m);const e=S.ex;if(!e||m.ex!==e.i)return;
   e.k++;dirty('stage');if(!m.boss){e.wk=(e.wk||0)+1;if(e.wk<(e.wq||1))return;e.wv=(e.wv||0)+1;e.wk=0;e.wq=0;if(e.wv<BAL.exWv){if(L){mfx('무리 격파 '+e.wv+'/'+BAL.exWv,'#ffd76a');exAdv(0)}return}}else if(e.k<exNeed(m))return;
   let fbT=null;if(fb){S.exb=e.i+1;if(L){const g=BAL.exFB[e.i];fbT=()=>{toast3(m.boss?m.n+' 첫 격파':'첫 돌파',SN(m.id)+' '+m.n+(g?' · 스테이지 탭에서 공훈 +'+g:'')+(fb&&m.ex===4?' · 월광석 +'+BAL.exFBms:''),{g:'破'});ghC=null;updDots()};if(m.ex!==EX.length-1){fbT();fbT=null}}}
   if(m.ex===4&&!hdR){if(L)toast('오늘 혼다 보상은 '+BAL.hdDay+'번 모두 받았어요. 내일 다시 받을 수 있어요')}
-  else if(m.ex===4){const sh=exShip();if(L){const fl=fb?['최초 처치 보상 · 월광석 +'+BAL.exFBms+' · 월하 대장선 확정']:[];setTimeout(()=>bxOpen({hd:1,wait:1,mx:n,ac:sh&&sh[0],acs:sh&&sh[1],fl}),700)}}  // 혼다(10-5) 처치: 상자 열기(2026-12-12 사용자) — 원정은 상자를 닫을 때까지 멈춤
+  else if(m.ex===4){const sh=exShip();if(L){const fl=fb?['최초 처치 보상 · 월광석 +'+BAL.exFBms+' · 월하 대장선 확정']:[];setTimeout(()=>bxOpen({hdx:1,wait:1,mx:n,ac:sh&&sh[0],acs:sh&&sh[1],fl}),700)}}  // 혼다(10-5) 처치: 상자 열기(2026-12-12 사용자) — 원정은 상자를 닫을 때까지 멈춤
   const ia=m.ex===EX.length-1?ieArm(L):null;
   if(m.ex===EX.length-1){exDay().n++;if(L){const pw=exPayIe(e),tot=(e.ms||0)+(pw?pw.ms:0),eI=e.i;ieFin(()=>{if(fbT)fbT();toast3('원정 성공!','도쿠가와 이에야스를 쓰러뜨렸어요 · 오늘 남은 원정 '+exLeft()+'번',{g:'勝'});const fl=[...(fb?['최초 처치 보상'+(BAL.exFB[eI]?' · 스테이지 탭에서 공훈 +'+BAL.exFB[eI]:'')]:[]),...(ia&&/오늘 첫/.test(ia[1])?['오늘 첫 처치 보상 · 월하 방어구 확정']:[])];setTimeout(()=>bxOpen({ex:1,wait:1,ph:4,gx:0,mx:tot,ac:ia&&ia[0],acs:ia&&ia[1],fl},()=>{if(pw)pw.it.forEach(it=>moonReveal(it,'이에야스 3페이즈 오늘 첫 도달'))}),500)})}else exPayIe(e);exEnd();return}
   e.i++;e.k=0;e.t=0;e.w=0;e.wv=0;e.wk=0;e.wq=0;exAdv(1);if(L){note('원정 '+SN(40+e.i)+' '+EX[e.i].n);toast2('원정 '+SN(40+e.i)+' '+EX[e.i].n+(exFast()?' (돌파한 스테이지 ×'+BAL.exSpd+')':''))}}
@@ -1667,8 +1667,8 @@ function hbBoxSvg(t,sz){t=t|0;const C=[['#a8743a','#6a4420','#8a5a2a','#4a4a52',
   if(sz==='in')return o;const w=sz||48;return `<svg viewBox="0 0 32 28" width="${w}" height="${Math.round(w*28/32)}" shape-rendering="crispEdges" style="width:${w}px;height:${Math.round(w*28/32)}px;flex:none;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))">${o}</svg>`}
 // 상자 열기(2026-12-11 사용자): 배경이 어두워지며 상자가 커지고 열림. 장신구 없으면 평범하게 열리며 공훈·월광석이 튀어나옴,
 // 장신구가 있으면 틈새로 달빛이 새어 나오며 세게 흔들리다 터지듯 열리고 달빛 기둥 → 월하 장비 획득 연출
-function bxOpen(o,done){const mo=!!o.ac,t=o.ph|0,el=document.createElement('div');el.className='bxO'+(mo?' moon':'')+(o.ex?' exb':'')+(o.hd?' hdb':'');el.style.setProperty('--bc',o.hd?'#b8c4d0':mo||o.ex?'#cfeaff':HBX[t][2]);
-  const inner=o.hd?hdBoxSvg('in'):o.ex?exBoxSvg('in'):hbBoxSvg(t,'in'),pt=Array.from({length:o.hd?8:16},(_,i)=>{const a=i/16*6.283,r=110+Math.random()*70;return `<i class="bxP" style="--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r)}px;animation-delay:${(Math.random()*.2).toFixed(2)}s"></i>`}).join(''),
+function bxOpen(o,done){const mo=!!o.ac,t=o.ph|0,el=document.createElement('div');el.className='bxO'+(mo?' moon':'')+(o.ex?' exb':'')+(o.hdx?' hdb':'');el.style.setProperty('--bc',o.hdx?'#b8c4d0':mo||o.ex?'#cfeaff':HBX[t][2]);
+  const inner=o.hdx?hdBoxSvg('in'):o.ex?exBoxSvg('in'):hbBoxSvg(t,'in'),pt=Array.from({length:o.hdx?8:16},(_,i)=>{const a=i/16*6.283,r=110+Math.random()*70;return `<i class="bxP" style="--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r)}px;animation-delay:${(Math.random()*.2).toFixed(2)}s"></i>`}).join(''),
     lk=mo?[[6,-150,90],[11,-118,120],[16,-92,150],[21,-64,120],[26,-32,90],[9,-165,70],[23,-15,70]].map(([x,a,w],i)=>`<i class="bxLk" style="left:${20+x*6.25}px;--w:${w}px;transform:rotate(${a}deg);animation-delay:${(i*.11).toFixed(2)}s"></i>`).join(''):'';
   el.innerHTML=`<div class="bxFl"></div><div class="bxSt"><div class="bxGl"></div><div class="bxRay"></div><div class="bxBm"></div>${pt}<svg class="bxBig" viewBox="0 0 32 28" shape-rendering="crispEdges"><defs><clipPath id="bxCL"><rect x="0" y="0" width="32" height="8"/></clipPath><clipPath id="bxCB"><rect x="0" y="8" width="32" height="20"/></clipPath></defs><g clip-path="url(#bxCB)">${inner}</g><g class="bxLid" clip-path="url(#bxCL)">${inner}</g></svg>${lk}</div>
   ${(o.fl||[]).length?`<div class="bxFb">${o.fl.map(x=>`<span>★ ${x}</span>`).join('')}</div>`:''}<div class="bxRws">${o.gx?`<span class="bxRc" style="--c:#ffd76a;animation-delay:.15s">${GHI(22)} +${fmt(o.gx)}</span>`:''}${o.mx?`<span class="bxRc" style="--c:#9fd8ff;animation-delay:.3s">${MSG(22)} +${fmt(o.mx)}</span>`:''}</div><button type="button" class="bxH bxOk">확인</button>`;
@@ -4781,10 +4781,10 @@ function coHurt(d,ar,src){const H=HB;
   const raw=d/Math.max(.05,1-P.def),yf=H.yd?0:H.va?1:(H.fr==='y'||H.rd?BAL.coYiFr:BAL.coBack),rf=H.rd?0:(H.va||H.fr==='r'||H.yd?1:BAL.coBack);
   const fw=coFront();let yD=d*yf*(fw==='y'?1+H.fgy:1),rD=raw*Math.max(BAL.coRyuDtk*(rEqR()===2&&D16()&&!rDayOn()?1-BAL.rRlFx[2][1]*rRF():1),RPw.dtk)*rf*BAL.coRyuAtk*(fw==='r'?1+H.fgr:1);if(H.va){yD=H.yd?0:maxHp()*dpM*solo;rD=H.rd?0:rMax()*dpM*solo}else if(ar){if(yD>0&&P.arm>0)yD=Math.max(yD*BAL.armMin,yD-P.arm);if(rD>0&&RPw.arm>0)rD=Math.max(rD*BAL.armMin,rD-RPw.arm)}  // 앞열 피로(28차)는 앞열 장수만, 일제사격 제외
   if(H.va&&L){if(yD>0)floatT(fxP.x,fxP.y-120,'일제사격 -'+fmt(Math.round(yD)),'#ff4040','dmg big');if(rD>0)coRF('일제사격 -'+fmt(Math.round(rD)),'#ff4040',1)}
-  if(yD>0){if(H.ysh>0){const a=Math.min(H.ysh,yD);H.ysh-=a;yD-=a}if(P.mn>=9&&D16()){if(fmT>0)yD*=1-BAL.mFull[2];else if(fmCd<=0&&S.hp-yD<maxHp()*BAL.mFull[0]){fmT=BAL.mFull[1];fmCd=BAL.mFull[3];yD*=1-BAL.mFull[2];if(L){pfx('만월!','#9fd8ff');SND.play('skill')}}}S.hp-=yD;
+  if(yD>0){if(H.ysh>0&&!(H.hd&&H.va)){const a=Math.min(H.ysh,yD);H.ysh-=a;yD-=a}if(!(H.hd&&H.va)&&P.mn>=9&&D16()){if(fmT>0)yD*=1-BAL.mFull[2];else if(fmCd<=0&&S.hp-yD<maxHp()*BAL.mFull[0]){fmT=BAL.mFull[1];fmCd=BAL.mFull[3];yD*=1-BAL.mFull[2];if(L){pfx('만월!','#9fd8ff');SND.play('skill')}}}S.hp-=yD;
     if(S.hp<=0&&P.us[8]&&undT<=0){S.hp=maxHp()*.1;undT=60;if(L)floatT(fxP.x,fxP.y-90,'불멸의 의지!','#2fb35a')}
     if(S.hp<=0){S.hp=0;H.yd=1;H.dc={k:H.va?'va':src||'atk',f:fw,fg:H.fgy||0};note('[협공] 이순신이 쓰러졌어요')}}
-  if(rD>0){if(H.rsh>0){const a=Math.min(H.rsh,rD);H.rsh-=a;rD-=a}H.rhp-=rD;if(L&&rf>=1&&rD>0)coRF('-'+fmt(Math.ceil(rD)),'#ff7a6a');
+  if(rD>0){if(H.rsh>0&&!(H.hd&&H.va)){const a=Math.min(H.rsh,rD);H.rsh-=a;rD-=a}H.rhp-=rD;if(L&&rf>=1&&rD>0)coRF('-'+fmt(Math.ceil(rD)),'#ff7a6a');
     if(H.rhp<=0){const l=rul('gut');if(l>0&&!H.gut){H.gut=1;H.rhp=rMax()*(.14+rUE('gut')*l);coRF('불굴!','#ffd36a',1)}else{H.rhp=0;H.rd=1;note('[협공] 류성룡이 쓰러졌어요');if(L)drawScene()}}}
   if(H.yd){S.hp=maxHp();hbEnd('dead');return true}  // 이순신이 쓰러지면 패배(류성룡만 남으면 시간만 끌어서, 2026-12-11 사용자)
   return false}
@@ -4867,7 +4867,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797299517;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797300405;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
