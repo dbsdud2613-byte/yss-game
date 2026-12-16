@@ -705,6 +705,7 @@ const BAL={
  msConv:2500,     // 9장 강화석 msConv개 → 월광석 1개(가방) — 밸런스 담당
 mRr:1,           // 월하 추가 옵션 재설정(2026-12-15 사용자, 본섭) 비용 = mRr×(floor(재설정 횟수/2)+1) 월광석 → 1,1,2,2,3,3,4,4…
  msDis:1,      // 월하 장비 분해 월광석(+ 강화에 쓴 월광석 80% 반환)
+ msRw2:2,       // 12-17부터 히데요시 상자·이에야스(처치·단계 보상) 월광석 배율(2026-12-16 사용자, xxOn)
  hbMs:[[0,1],[1,2],[3,4],[4,6],[6,10]], // 히데요시 상자 월광석(나무·청동·은·금·옥)
  hbBox:[[3,6],[8,14],[20,30],[35,50],[60,90]], // 실전 보상 상자(도달 페이즈: 나무·청동·은·금·옥) 공훈 범위
  hbVolT:20,     // 단독: 일제사격 간격(초)
@@ -1239,7 +1240,7 @@ function moonFx(){const w=Math.max(0,P.wc),M=BAL.moon[w];if(!M||Math.random()>=M
   if(w===3&&mob&&!mob.hb&&!(mob.stun>0)&&Math.random()<(isBo(mob)?BAL.moonStunB:BAL.moonStun)){mob.stun=1;if(L)mfx('기절!','#9fd8ff')}
   return dmgMob(d)}
 function moonArrow(d){if(L){const px=fxP.x+40,y=fxM.y-20+rnd(-14,14);addFx(`<g class="arrow" style="--dx:${fxM.x-px-40}px"><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#9fd8ff" stroke-width="7" opacity=".35"/><line x1="${px}" y1="${y}" x2="${px+44}" y2="${y}" stroke="#e8f6ff" stroke-width="3"/><path d="M${px+44},${y-5} L${px+52},${y} L${px+44},${y+5}Z" fill="#ffd76a"/></g>`,600);floatT(fxM.x+26,fxM.y-40,'달빛 '+fmt(d),'#9fd8ff','dmg moon')}}
-let xxT=0;function xxOn(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')>='2026-12-17'}  // 3타·극대치명 여는 날(기기 날짜, D17과 같음 — calc가 D17 선언보다 먼저 불려 따로 둠)
+let xxT=0;function xxOn(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')>='2026-12-17'}function msW(){return xxOn()?BAL.msRw2:1}  // 3타·극대치명 여는 날(기기 날짜, D17과 같음 — calc가 D17 선언보다 먼저 불려 따로 둠)
 function swing(){dS='atk';const cr=Math.random()<P.cri,xc=cr&&P.xc>0&&Math.random()<P.xc,xx=xc&&P.xx>0&&Math.random()<P.xx;let d=atk()*(0.9+Math.random()*0.2)*(xc?(P.cd+P.xcd)*(xx?BAL.xxM:1):cr?P.cd:1);if(xx&&L){const n=performance.now();if(n-xxT>700){xxT=n;floatT(fxM.x,fxM.y-96,'극대치명!','#ff5ad8','dmg big')}}if(P.wc===2&&!pack.length)d*=BAL.bowOne;const ev=!!mob&&roll('evade');if(L)fxHit(d,cr,ev);pkAoe(d,'atk');if(dmgMob(d,0,ev))return true;if(isMoon()&&moonFx())return true;if(P.wstun&&mob&&Math.random()<P.wstun*(isBo(mob)||mob.hb?BAL.mcBoss:1)&&!(mob.stun>0)){mob.stun=1;mfx('기절!','#ffd76a')}
   if(P.us[0]&&Math.random()<.1){mob.bl=3;if(L)floatT(fxM.x+30,fxM.y-40,'출혈','#ff4040')}
   if(cr&&P.us[6]){dS='etc';if(L)floatT(fxM.x-30,fxM.y-50,'포위!','#2fb35a');if(dmgMob(atk()*.27))return true}
@@ -1526,7 +1527,7 @@ function mrvNext(){const x=mrvQ.shift();if(!x)return;const[it,src,cb]=x;try{SND.
   el.innerHTML=st+du+`<div class="mrvC"><div class="mrvRay"></div><div class="mrvBeam"></div><div class="mrvRing"></div><div class="mrvRing r2"></div><div class="mrvOrb"><i></i><i></i></div>${mrvMoonSvg()}${sp}<div class="mrvIc">${icon(it.sl,'#9fd8ff',it)}</div><div class="mrvT">月 下 · 월하 장비 획득</div><div class="mrvN">${esc(iname(it))}</div><div class="mrvS">${esc(src)} · 품질 ${q}%${qn===2?' ★':''}</div><div class="mrvQ" style="--q:${q}%"><b></b></div><button type="button">확인</button></div>`;
   document.body.appendChild(el);const t0=Date.now(),close=()=>{if(Date.now()-t0<900)return;el.remove();if(cb)cb();setTimeout(mrvNext,200)};el.querySelector('button').onclick=e=>{e.stopPropagation();close()};el.addEventListener('click',e=>{if(e.target===el)close()})}
 function ieRw(k){const e=S.ex;if(!e)return;const pr=e.pr||(e.pr=[0,0]);if(pr[k])return;pr[k]=1;const h=S.iea||(S.iea={d:''}),d=hbToday(),f=k?'p':'g';if(h[f]===d)return;h[f]=d;  // 하루 한 번씩
-  const pw=e.pw||(e.pw={ms:0,it:[]});pw.ms+=msGain(BAL.ieMsP[k]);if(k===1)pw.it.push(mkMoonGear(Math.floor(Math.random()*6),49,BAL.mQLo));if(L)floatT(300,96,k?'3페이즈 보상 확보':'방패진 보상 확보','#9fd8ff')}  // 보상은 원정이 끝난 뒤 지급(2026-12-13 사용자) — exPayIe
+  const pw=e.pw||(e.pw={ms:0,it:[]});pw.ms+=msGain(BAL.ieMsP[k]*msW());if(k===1)pw.it.push(mkMoonGear(Math.floor(Math.random()*6),49,BAL.mQLo));if(L)floatT(300,96,k?'3페이즈 보상 확보':'방패진 보상 확보','#9fd8ff')}  // 보상은 원정이 끝난 뒤 지급(2026-12-13 사용자) — exPayIe
 function exPayIe(e){const pw=e&&e.pw;if(!pw)return null;e.pw=null;if(pw.ms){S.ms=(S.ms||0)+pw.ms;dirty('bag','gear')}pw.it.forEach(it=>moonGot(it,'이에야스 3페이즈 오늘 첫 도달',1));return pw}
 function ieArm(q){const h=S.iea||(S.iea={d:''}),d=hbToday();let Q=null,t='이에야스';if(h.d!==d){h.d=d;Q=BAL.mQHi;t+=' 오늘 첫 처치'}else if(Math.random()<BAL.ieArmP)Q=BAL.mQHi;if(!Q)return null;const it=mkMoonGear(Math.floor(Math.random()*6),49,Q);moonGot(it,t,q);return [it,t]}
 function hhAccMk(){const k=Math.floor(Math.random()*3),it=mkMoonGear(k?7:6,36,BAL.hhAccQ);if(k)it.mk=k-1;return it}
@@ -1563,7 +1564,7 @@ function mcFire(k){k=k?1:0;const o=k?drOn():mcOn();if(!o||!mob||deadT>0)return;i
   dS='ship';for(const q of tg)if(q!==mob)pkHit(q,d);if(tg.includes(mob)&&mob.hp>0){if(dmgMob(d,0,false))return}hud()}
 function exKill(m){exLoot(m);const e=S.ex;if(!e||m.ex!==e.i)return;
   const p=BAL.exMs[m.ex];let n=0;if(Array.isArray(p))n=p[0]+Math.floor(Math.random()*(p[1]-p[0]+1));else if(Math.random()<p)n=1;
-  const fb=e.i>=(S.exb|0);let hdR=1;if(m.ex===4){const dd=exDay();hdR=fb||(dd.h|0)<BAL.hdDay;if(hdR)dd.h=(dd.h|0)+1;else n=0}if(fb&&m.ex===4)n+=BAL.exFBms;n=msGain(n);
+  const fb=e.i>=(S.exb|0);let hdR=1;if(m.ex===4){const dd=exDay();hdR=fb||(dd.h|0)<BAL.hdDay;if(hdR)dd.h=(dd.h|0)+1;else n=0}if(fb&&m.ex===4)n+=BAL.exFBms;if(m.ex===EX.length-1)n*=msW();n=msGain(n);
   if(n){S.ms=(S.ms||0)+n;e.ms=(e.ms||0)+n;dirty('bag','gear');if(L&&typeof floatT==='function')floatT(300,96,'+월광석 '+n,'#9fd8ff')}
   e.k++;dirty('stage');if(!m.boss){e.wk=(e.wk||0)+1;if(e.wk<(e.wq||1))return;e.wv=(e.wv||0)+1;e.wk=0;e.wq=0;if(e.wv<BAL.exWv){if(L){mfx('무리 격파 '+e.wv+'/'+BAL.exWv,'#ffd76a');exAdv(0)}return}}else if(e.k<exNeed(m))return;
   let fbT=null;if(fb){S.exb=e.i+1;if(L){const g=BAL.exFB[e.i];fbT=()=>{toast3(m.boss?m.n+' 첫 격파':'첫 돌파',SN(m.id)+' '+m.n+(g?' · 스테이지 탭에서 공훈 +'+g:'')+(fb&&m.ex===4?' · 월광석 +'+BAL.exFBms:''),{g:'破'});ghC=null;updDots()};if(m.ex!==EX.length-1){fbT();fbT=null}}}
@@ -1646,16 +1647,16 @@ const swOn=()=>hbToday()>=DSW;
 const hbSwN=()=>ST().hb|0,hbSwOK=()=>swOn()&&hbSwN()>=BAL.swN&&(S.hbest||0)>0,hbSwPh=()=>{let ph=0;while(ph<4&&(S.hbest||0)>=BAL.hbPh[ph+1])ph++;if(S.hp3!==1)ph=Math.min(ph,1);if(S.hp5!==1)ph=Math.min(ph,3);return ph};
 const exSwN=()=>(S.cx[EX[EX.length-1].id]||{}).k|0,exSwOK=()=>swOn()&&exOpen()&&exSwN()>=BAL.swN;
 function hbSweep(){if(HB||S.dg||S.ex||!hbOpen()||!hbSwOK())return;if(hbLeft()<=0){toast('오늘 도전을 모두 썼어요. 내일 다시 도전할 수 있어요');return}
-  const t=hbToday();if(!S.hbd||S.hbd.d!==t)S.hbd={d:t,n:0};S.hbd.n++;const ph=hbSwPh(),[a,b]=BAL.hbBox[ph],gx=a+Math.floor(Math.random()*(b-a+1)),[c,e]=BAL.hbMs[ph],mx=msGain(c+Math.floor(Math.random()*(e-c+1)));S.gh=(S.gh||0)+gx;S.ms=(S.ms||0)+mx;
+  const t=hbToday();if(!S.hbd||S.hbd.d!==t)S.hbd={d:t,n:0};S.hbd.n++;const ph=hbSwPh(),[a,b]=BAL.hbBox[ph],gx=a+Math.floor(Math.random()*(b-a+1)),[c,e]=BAL.hbMs[ph],mx=msGain((c+Math.floor(Math.random()*(e-c+1)))*msW());S.gh=(S.gh||0)+gx;S.ms=(S.ms||0)+mx;
   const d0=(S.hba||{}).d,ac=hbAccRoll(ph),acs=ac?HBX[ph][0]+' 상자 · 소탕'+(d0!==(S.hba||{}).d?' · 오늘 첫 은 이상 상자':''):'';if(ac)moonGot(ac,acs,1);
   dirty('stage','bag','gear');note(`히데요시 소탕 · ${ph+1}페이즈 · ${HBX[ph][0]} 상자 공훈 +${gx}${mx?' · 월광석 +'+mx:''}`);
   if(L)bxOpen({ph,gx,mx,ac,acs,fl:['소탕 · 최고 기록 '+fmt(S.hbest)+' ('+(ph+1)+'페이즈)',...(ac&&/오늘 첫/.test(acs)?['오늘 첫 은 이상 상자 보상 · 월하 장신구 확정']:[])]});if(typeof shopUp==='function')shopUp();save();render()}
 function exSweep(){if(S.ex||HB||S.dg||!exSwOK())return;if(exLeft()<=0){toast('오늘 원정 '+BAL.exDay+'번을 모두 떠났어요. 내일 다시 원정할 수 있어요');return}
   const dd=exDay();dd.s=(dd.s|0)+1;let ms=0;const rv=[];
   for(const m of EX){const p=BAL.exMs[m.ex],roll=()=>Array.isArray(p)?p[0]+Math.floor(Math.random()*(p[1]-p[0]+1)):Math.random()<p?1:0;
-    if(m.boss){let n=roll();if(m.ex===4){if((dd.h|0)<BAL.hdDay){dd.h=(dd.h|0)+1;const sh=exShip();if(sh)rv.push(sh)}else n=0}ms+=msGain(n)}
+    if(m.boss){let n=roll();if(m.ex===EX.length-1)n*=msW();if(m.ex===4){if((dd.h|0)<BAL.hdDay){dd.h=(dd.h|0)+1;const sh=exShip();if(sh)rv.push(sh)}else n=0}ms+=msGain(n)}
     else for(let w=0;w<BAL.exWv;w++){const k=BAL.exPk[0]+Math.floor(Math.random()*(BAL.exPk[1]-BAL.exPk[0]+1));for(let j=0;j<k;j++)ms+=msGain(roll())}}
-  const h=S.iea||(S.iea={d:''}),td=hbToday();for(const k of[0,1]){const f=k?'p':'g';if(h[f]===td)continue;h[f]=td;ms+=msGain(BAL.ieMsP[k]);if(k===1){const it=mkMoonGear(Math.floor(Math.random()*6),49,BAL.mQLo),s='이에야스 3페이즈 오늘 첫 도달';moonGot(it,s,1);rv.push([it,s])}}
+  const h=S.iea||(S.iea={d:''}),td=hbToday();for(const k of[0,1]){const f=k?'p':'g';if(h[f]===td)continue;h[f]=td;ms+=msGain(BAL.ieMsP[k]*msW());if(k===1){const it=mkMoonGear(Math.floor(Math.random()*6),49,BAL.mQLo),s='이에야스 3페이즈 오늘 첫 도달';moonGot(it,s,1);rv.push([it,s])}}
   const ia=ieArm(1);dd.n=(dd.n|0)+1;S.ms=(S.ms||0)+ms;dirty('stage','bag','gear');note('원정 소탕 · 이에야스까지 완주 · 월광석 +'+ms);
   if(L)bxOpen({ex:1,ph:4,gx:0,mx:ms,ac:ia&&ia[0],acs:ia&&ia[1],fl:['소탕 · 이에야스까지 완주',...(ia&&/오늘 첫/.test(ia[1])?['오늘 첫 처치 보상 · 월하 방어구 확정']:[])]},()=>rv.forEach(([it,s])=>moonReveal(it,s)));save();render()}
 function tkBuy(k){if(!tkbOn())return;const t=tkbDay();if(tkbLeft()<=0){toast('오늘 교환을 모두 했어요('+TKBN+'번). 내일 다시 할 수 있어요');return}if((S.ct[8]||0)<TKB){toast('9장 던전 입장권이 '+TKB+'장 있어야 해요');return}S.ct[8]-=TKB;t[k]=(t[k]|0)+1;SND.play('enh',1);toast2((k==='h'?'히데요시 실전':'원정 출발')+' +1 · 오늘 남은 교환 '+tkbLeft()+'번');save();render()}
@@ -1726,7 +1727,7 @@ function hbBoard(o){let el=$('hbBd');if(el)el.remove();el=document.createElement
   const c=el.querySelector('#hbCnt'),t0=performance.now(),D=o.d;const tk=n=>{const k=Math.min(1,(n-t0)/800);c.textContent=fmt(Math.floor(D*(1-(1-k)**3)));if(k<1&&el.isConnected)requestAnimationFrame(tk)};requestAnimationFrame(tk)}
 let hAc=null,hAcS='';
 const coDcT=(H)=>{const c=H.dc;if(!c)return '';const t={va:'일제사격에 쓰러졌어요',can:'대포 포격에 쓰러졌어요',sum:'소환 장수의 공격에 쓰러졌어요'}[c.k]||(c.f==='y'?'앞열에서 히데요시의 공격을 받다 쓰러졌어요':'히데요시의 공격에 쓰러졌어요');return t+(c.f==='y'&&c.fg>=.05?` (앞열 피로 +${Math.round(c.fg*100)}%)`:'')+(H.rd?' · 류성룡이 먼저 쓰러졌어요':'')};
-function hbEnd(r){if(!HB)return;hAc=null;const dct=HB.co&&r==='dead'?coDcT(HB):'';const pr=!!HB.pr,ph=HB.ph|0,hd=!!HB.hd;if(!pr)ST().hb=(ST().hb||0)+1;HB.intro=0;hbDlg();const co=HB.co,d=Math.floor(HB.dmg),t=HB.t,pb=hd?S.hhb||0:S.hbest||0,nb=!pr&&d>pb,bsrc=HB.src||{},bmul=hbMul(),bco=!!HB.co;if(nb){if(hd)S.hhb=d;else S.hbest=d}let gx=0,mx=0;if(!pr){const[a,b]=BAL.hbBox[ph];gx=(a+Math.floor(Math.random()*(b-a+1)))*(hd?BAL.hhRw:1);S.gh=(S.gh||0)+gx;const[c,e]=BAL.hbMs[ph];mx=msGain((c+Math.floor(Math.random()*(e-c+1)))*(hd?BAL.hhRw:1));S.ms=(S.ms||0)+mx;const d0=(S.hba||{}).d;hAc=hd?(d>=BAL.hhAcc?hhAccMk():null):hbAccRoll(ph);if(hAc){hAcS=hd?'하드모드 · 딜 '+fmt(BAL.hhAcc)+' 이상':HBX[ph][0]+' 상자'+(d0!==(S.hba||{}).d?' · 오늘 첫 은 이상 상자':'');moonGot(hAc,hAcS,1)}}HB=null;coHud();mob=null;spawnT=.6;pDot={t:0,dps:0};pStun=0;S.hp=maxHp();dirty('stage','rank');
+function hbEnd(r){if(!HB)return;hAc=null;const dct=HB.co&&r==='dead'?coDcT(HB):'';const pr=!!HB.pr,ph=HB.ph|0,hd=!!HB.hd;if(!pr)ST().hb=(ST().hb||0)+1;HB.intro=0;hbDlg();const co=HB.co,d=Math.floor(HB.dmg),t=HB.t,pb=hd?S.hhb||0:S.hbest||0,nb=!pr&&d>pb,bsrc=HB.src||{},bmul=hbMul(),bco=!!HB.co;if(nb){if(hd)S.hhb=d;else S.hbest=d}let gx=0,mx=0;if(!pr){const[a,b]=BAL.hbBox[ph];gx=(a+Math.floor(Math.random()*(b-a+1)))*(hd?BAL.hhRw:1);S.gh=(S.gh||0)+gx;const[c,e]=BAL.hbMs[ph];mx=msGain((c+Math.floor(Math.random()*(e-c+1)))*(hd?BAL.hhRw:1)*msW());S.ms=(S.ms||0)+mx;const d0=(S.hba||{}).d;hAc=hd?(d>=BAL.hhAcc?hhAccMk():null):hbAccRoll(ph);if(hAc){hAcS=hd?'하드모드 · 딜 '+fmt(BAL.hhAcc)+' 이상':HBX[ph][0]+' 상자'+(d0!==(S.hba||{}).d?' · 오늘 첫 은 이상 상자':'');moonGot(hAc,hAcS,1)}}HB=null;coHud();mob=null;spawnT=.6;pDot={t:0,dps:0};pStun=0;S.hp=maxHp();dirty('stage','rank');
   const msg=`${pr?'[연습] ':''}${hd?'[하드] ':''}${co?'협공 ':''}히데요시 도전 종료 · ${Math.floor(t/60)}분 ${Math.floor(t%60)}초 · ${ph+1}페이즈 · 누적 피해 ${fmt(d)}${nb?' · 최고 기록!':''}${gx?' · '+HBX[ph][0]+' 상자 공훈 +'+gx+(mx?' · 월광석 +'+mx:''):''}`;note(msg);if(L){toast(msg);drawScene();if(r!=='away')hbBoard({dct,d,t,nb,pb,src:bsrc,mul:bmul,co:bco,pr,ph,gx,mx,r,ac:hAc,acs:hAcS,fl:hAc&&hd?['하드모드 딜 '+fmt(BAL.hhAcc)+' 이상 · 월하 장신구 확정']:hAc&&/오늘 첫/.test(hAcS)?['오늘 첫 은 이상 상자 보상 · 월하 장신구 확정']:[],hd});else if(hAc)moonReveal(hAc,hAcS)}else if(gx)toast2(HBX[ph][0]+' 상자: 공훈 +'+gx+(mx?' · 월광석 +'+mx:''));if(gx&&typeof shopUp==='function')shopUp();save();try{cloudSave()}catch(_){}}
 function hbTick(dt){if(HB.bi>0){HB.bi-=dt;if(HB.bi<=0){HB.bi=0;bossCardEnd()}return true}if(HB.intro>0){HB.intro-=dt;hbDlg();return true}HB.t+=dt;const M=hbMul();if(HB.co&&coTick(dt))return true;
   {const pm=HB.co?4:1;let ph=0;while(ph<pm&&HB.dmg>=BAL.hbPh[ph+1])ph++;if(ph>(HB.ph|0)){HB.ph=ph;if(ph>=4&&!HB.pr&&!HB.hd&&S.hp5!==1){S.hp5=1;dirty('stage');if(D17())setTimeout(()=>toast3('히데요시 하드모드','5페이즈를 보았어요 — 스테이지 탭 히데요시 카드에서 하드모드(협공, 하루 1번)에 도전할 수 있어요',{g:'天'}),3000)}if(ph>=2&&!HB.pr&&S.hp3!==1){S.hp3=1;exGd=1;dirty('stage');setTimeout(()=>toast3('10장 원정 · 나고야 성','히데요시 3페이즈를 보았어요 — 스테이지 탭에서 원정을 떠날 수 있어요',{g:'征'}),2500)}HB.rage=ph>=4?1:0;const PN=['','공격력·공격 속도 상승','공격력·공격 속도 더 상승','대포 포격 시작','광폭화!'];if(L){SND.play('boom');floatT(400,60,(ph+1)+'페이즈 · '+PN[ph],ph>=4?'#ff4040':'#ffb03a','dmg big');const f=$('fig');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}drawScene()}}}
@@ -3581,7 +3582,7 @@ function itemTile(it,extra='',hm){return `<button class="ib ${it.r>=3?'lg':''}${
 const done=m=>cx(m.id).d.length===TB[m.id].length;
 let mmId=null;
 const kBon=id=>Math.min(10,Math.floor(((S.cx[id]||{}).k||0)/100))/10;
-let mmSig='';function exDetail(id){const m=MX(id),c=cx(id),th=exLtTh(m.ex),b=(S.lt||{})[id]|0,q=ltT(id),k=EXCK[m.ex],v=BAL.exCxV[m.ex],p=BAL.exMs[m.ex];
+let mmSig='';function exDetail(id){const m=MX(id),c=cx(id),th=exLtTh(m.ex),b=(S.lt||{})[id]|0,q=ltT(id),k=EXCK[m.ex],v=BAL.exCxV[m.ex],p=m.ex===EX.length-1&&Array.isArray(BAL.exMs[m.ex])?BAL.exMs[m.ex].map(x=>x*msW()):BAL.exMs[m.ex];
   if(!c.k){$('mmBody').innerHTML=`<div class="mfig unseen">${face(m,1)}</div><h2>${SN(id)} ???</h2><p class="mstat">원정(10장)에서 만날 수 있어요. 한 번 쓰러뜨리면 정보가 기록돼요.</p><div class="lts">${LGN.map((g,i)=>`<div class="lt unk" style="--rc:${LGC[i]}">${ltIc(id*5+i)}<span><b>???</b><small>${g} · 처치 ${fmt(th[i])}</small></span></div>`).join('')}</div>`;$('mm').classList.add('show');return}
   $('mmBody').innerHTML=`<div class="mfig">${face(m,1)}</div><h2>${SN(id)} ${esc(m.n)}</h2><div><span class="chip">${TR[m.tr].n}</span>${m.boss?'<span class="chip">보스</span>':''}<span class="chip">처치 ${fmt(c.k)}</span>${q?`<span class="chip" style="color:${TQT[q]};border-color:${TQC[q]}">도감 ${TQN[q]} 단계</span>`:''}<span class="chip" style="color:#6ab0e0;border-color:#6ab0e0">월광석 ${Array.isArray(p)?p.join('~')+'개 확정':(p*100).toFixed(0)+'%'}</span></div>
   <p class="mstat">체력 <b>${fmt(m.hp)}</b> · 공격 <b>${fmt(m.atk)}</b> / ${m.iv}초 · 경험치 <b>${fmt(m.xp)}</b><br>${esc(m.d)}</p>
@@ -3840,7 +3841,8 @@ const PNS=[['2.3',[
   '<b>⚡ 소탕</b>: 히데요시 실전을 <b>25번</b> 이상 도전했으면 <b>최고 기록</b>의 페이즈 상자를, 이에야스를 <b>25번</b> 이상 쓰러뜨렸으면 <b>이에야스까지 완주한 보상</b>을 바로 받을 수 있어요. 스테이지 탭 히데요시·원정 카드에서 눌러요.',
   '소탕도 하루 도전 횟수를 1번 써요. 랭킹·최고 기록·도감 처치 수에는 들어가지 않아요. 하드모드는 소탕할 수 없어요.',
   '<b>추가타 3타</b>: 추가타 확률이 100%를 넘는 몫(최대 100%)의 확률로 한 번 더 때려요 — 평타 한 번에 최대 <b>3타</b>.',
-  '<b>극대치명</b>: 극치명 확률이 100%를 넘는 몫(치명타 확률 200%를 넘는 몫, 최대 100%)의 확률로 극치명이 <b>극대치명</b>이 돼 극치명 피해가 <b>2배</b>예요. 대신 치명타 확률 200%를 넘는 1%p마다 극치명 피해 +4.5%p 효과는 없어져요.']],['2.2.1',[
+  '<b>극대치명</b>: 극치명 확률이 100%를 넘는 몫(치명타 확률 200%를 넘는 몫, 최대 100%)의 확률로 극치명이 <b>극대치명</b>이 돼 극치명 피해가 <b>2배</b>예요. 대신 치명타 확률 200%를 넘는 1%p마다 극치명 피해 +4.5%p 효과는 없어져요.',
+  '<b>월광석 보상 2배</b>: 히데요시 상자(실전·하드모드·소탕)와 이에야스 보상(처치·방패진 붕괴·3페이즈 도달, 소탕 포함)의 월광석이 <b>2배</b>가 돼요.']],['2.2.1',[
   '<b>아이템 품질 표기 방식 변경</b><br>변경 전: 장비 품질(%·칸의 별)은 <b>주 능력치</b> 품질만 봤어요 — 70% 이상 은별, 90% 이상 금별.<br>변경 후: 장비 품질은 <b>주 능력치와 추가 옵션 모든 줄</b> 품질의 <b>평균</b>이에요. 줄 수에 맞춰 같은 등급 장비 중 <b>상위 약 30%</b>는 은별, <b>상위 약 10%</b>는 금별이에요(장비 정보 맨 윗줄에 품질 %와 은별·금별 표시).',
   '장비 정보에서 <b>줄마다</b> 그 줄의 품질 별도 보여 줘요 — 70% 이상 은별, 90% 이상 금별.',
   '표시만 바뀌었어요. 장비 능력치·합성·부위 교환은 그대로예요.']],['2.2',[
@@ -4929,7 +4931,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797375546;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797395790;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
