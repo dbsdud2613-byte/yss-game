@@ -705,7 +705,7 @@ const BAL={
  msConv:2500,     // 9장 강화석 msConv개 → 월광석 1개(가방) — 밸런스 담당
 mRr:1,           // 월하 추가 옵션 재설정(2026-12-15 사용자, 본섭) 비용 = mRr×(floor(재설정 횟수/2)+1) 월광석 → 1,1,2,2,3,3,4,4…
  msDis:1,      // 월하 장비 분해 월광석(+ 강화에 쓴 월광석 80% 반환)
- msRw2:2,       // 12-17부터 히데요시 상자·이에야스(처치·단계 보상) 월광석 배율(2026-12-16 사용자, xxOn)
+ msRw2:2,       // 12-17부터 히데요시 상자·원정(일반 몹·혼다·이에야스 처치·단계 보상) 월광석 배율(2026-12-16 사용자, xxOn)
  hbMs:[[0,1],[1,2],[3,4],[4,6],[6,10]], // 히데요시 상자 월광석(나무·청동·은·금·옥)
  hbBox:[[3,6],[8,14],[20,30],[35,50],[60,90]], // 실전 보상 상자(도달 페이즈: 나무·청동·은·금·옥) 공훈 범위
  hbVolT:20,     // 단독: 일제사격 간격(초)
@@ -1564,7 +1564,7 @@ function mcFire(k){k=k?1:0;const o=k?drOn():mcOn();if(!o||!mob||deadT>0)return;i
   dS='ship';for(const q of tg)if(q!==mob)pkHit(q,d);if(tg.includes(mob)&&mob.hp>0){if(dmgMob(d,0,false))return}hud()}
 function exKill(m){exLoot(m);const e=S.ex;if(!e||m.ex!==e.i)return;
   const p=BAL.exMs[m.ex];let n=0;if(Array.isArray(p))n=p[0]+Math.floor(Math.random()*(p[1]-p[0]+1));else if(Math.random()<p)n=1;
-  const fb=e.i>=(S.exb|0);let hdR=1;if(m.ex===4){const dd=exDay();hdR=fb||(dd.h|0)<BAL.hdDay;if(hdR)dd.h=(dd.h|0)+1;else n=0}if(fb&&m.ex===4)n+=BAL.exFBms;if(m.ex===EX.length-1)n*=msW();n=msGain(n);
+  const fb=e.i>=(S.exb|0);let hdR=1;if(m.ex===4){const dd=exDay();hdR=fb||(dd.h|0)<BAL.hdDay;if(hdR)dd.h=(dd.h|0)+1;else n=0}n*=msW();if(fb&&m.ex===4)n+=BAL.exFBms;n=msGain(n);
   if(n){S.ms=(S.ms||0)+n;e.ms=(e.ms||0)+n;dirty('bag','gear');if(L&&typeof floatT==='function')floatT(300,96,'+월광석 '+n,'#9fd8ff')}
   e.k++;dirty('stage');if(!m.boss){e.wk=(e.wk||0)+1;if(e.wk<(e.wq||1))return;e.wv=(e.wv||0)+1;e.wk=0;e.wq=0;if(e.wv<BAL.exWv){if(L){mfx('무리 격파 '+e.wv+'/'+BAL.exWv,'#ffd76a');exAdv(0)}return}}else if(e.k<exNeed(m))return;
   let fbT=null;if(fb){S.exb=e.i+1;if(L){const g=BAL.exFB[e.i];fbT=()=>{toast3(m.boss?m.n+' 첫 격파':'첫 돌파',SN(m.id)+' '+m.n+(g?' · 스테이지 탭에서 공훈 +'+g:'')+(fb&&m.ex===4?' · 월광석 +'+BAL.exFBms:''),{g:'破'});ghC=null;updDots()};if(m.ex!==EX.length-1){fbT();fbT=null}}}
@@ -1654,8 +1654,8 @@ function hbSweep(){if(HB||S.dg||S.ex||!hbOpen()||!hbSwOK())return;if(hbLeft()<=0
 function exSweep(){if(S.ex||HB||S.dg||!exSwOK())return;if(exLeft()<=0){toast('오늘 원정 '+BAL.exDay+'번을 모두 떠났어요. 내일 다시 원정할 수 있어요');return}
   const dd=exDay();dd.s=(dd.s|0)+1;let ms=0;const rv=[];
   for(const m of EX){const p=BAL.exMs[m.ex],roll=()=>Array.isArray(p)?p[0]+Math.floor(Math.random()*(p[1]-p[0]+1)):Math.random()<p?1:0;
-    if(m.boss){let n=roll();if(m.ex===EX.length-1)n*=msW();if(m.ex===4){if((dd.h|0)<BAL.hdDay){dd.h=(dd.h|0)+1;const sh=exShip();if(sh)rv.push(sh)}else n=0}ms+=msGain(n)}
-    else for(let w=0;w<BAL.exWv;w++){const k=BAL.exPk[0]+Math.floor(Math.random()*(BAL.exPk[1]-BAL.exPk[0]+1));for(let j=0;j<k;j++)ms+=msGain(roll())}}
+    if(m.boss){let n=roll()*msW();if(m.ex===4){if((dd.h|0)<BAL.hdDay){dd.h=(dd.h|0)+1;const sh=exShip();if(sh)rv.push(sh)}else n=0}ms+=msGain(n)}
+    else for(let w=0;w<BAL.exWv;w++){const k=BAL.exPk[0]+Math.floor(Math.random()*(BAL.exPk[1]-BAL.exPk[0]+1));for(let j=0;j<k;j++)ms+=msGain(roll()*msW())}}
   const h=S.iea||(S.iea={d:''}),td=hbToday();for(const k of[0,1]){const f=k?'p':'g';if(h[f]===td)continue;h[f]=td;ms+=msGain(BAL.ieMsP[k]*msW());if(k===1){const it=mkMoonGear(Math.floor(Math.random()*6),49,BAL.mQLo),s='이에야스 3페이즈 오늘 첫 도달';moonGot(it,s,1);rv.push([it,s])}}
   const ia=ieArm(1);dd.n=(dd.n|0)+1;S.ms=(S.ms||0)+ms;dirty('stage','bag','gear');note('원정 소탕 · 이에야스까지 완주 · 월광석 +'+ms);
   if(L)bxOpen({ex:1,ph:4,gx:0,mx:ms,ac:ia&&ia[0],acs:ia&&ia[1],fl:['소탕 · 이에야스까지 완주',...(ia&&/오늘 첫/.test(ia[1])?['오늘 첫 처치 보상 · 월하 방어구 확정']:[])]},()=>rv.forEach(([it,s])=>moonReveal(it,s)));save();render()}
@@ -3582,9 +3582,9 @@ function itemTile(it,extra='',hm){return `<button class="ib ${it.r>=3?'lg':''}${
 const done=m=>cx(m.id).d.length===TB[m.id].length;
 let mmId=null;
 const kBon=id=>Math.min(10,Math.floor(((S.cx[id]||{}).k||0)/100))/10;
-let mmSig='';function exDetail(id){const m=MX(id),c=cx(id),th=exLtTh(m.ex),b=(S.lt||{})[id]|0,q=ltT(id),k=EXCK[m.ex],v=BAL.exCxV[m.ex],p=m.ex===EX.length-1&&Array.isArray(BAL.exMs[m.ex])?BAL.exMs[m.ex].map(x=>x*msW()):BAL.exMs[m.ex];
+let mmSig='';function exDetail(id){const m=MX(id),c=cx(id),th=exLtTh(m.ex),b=(S.lt||{})[id]|0,q=ltT(id),k=EXCK[m.ex],v=BAL.exCxV[m.ex],p=Array.isArray(BAL.exMs[m.ex])?BAL.exMs[m.ex].map(x=>x*msW()):BAL.exMs[m.ex];
   if(!c.k){$('mmBody').innerHTML=`<div class="mfig unseen">${face(m,1)}</div><h2>${SN(id)} ???</h2><p class="mstat">원정(10장)에서 만날 수 있어요. 한 번 쓰러뜨리면 정보가 기록돼요.</p><div class="lts">${LGN.map((g,i)=>`<div class="lt unk" style="--rc:${LGC[i]}">${ltIc(id*5+i)}<span><b>???</b><small>${g} · 처치 ${fmt(th[i])}</small></span></div>`).join('')}</div>`;$('mm').classList.add('show');return}
-  $('mmBody').innerHTML=`<div class="mfig">${face(m,1)}</div><h2>${SN(id)} ${esc(m.n)}</h2><div><span class="chip">${TR[m.tr].n}</span>${m.boss?'<span class="chip">보스</span>':''}<span class="chip">처치 ${fmt(c.k)}</span>${q?`<span class="chip" style="color:${TQT[q]};border-color:${TQC[q]}">도감 ${TQN[q]} 단계</span>`:''}<span class="chip" style="color:#6ab0e0;border-color:#6ab0e0">월광석 ${Array.isArray(p)?p.join('~')+'개 확정':(p*100).toFixed(0)+'%'}</span></div>
+  $('mmBody').innerHTML=`<div class="mfig">${face(m,1)}</div><h2>${SN(id)} ${esc(m.n)}</h2><div><span class="chip">${TR[m.tr].n}</span>${m.boss?'<span class="chip">보스</span>':''}<span class="chip">처치 ${fmt(c.k)}</span>${q?`<span class="chip" style="color:${TQT[q]};border-color:${TQC[q]}">도감 ${TQN[q]} 단계</span>`:''}<span class="chip" style="color:#6ab0e0;border-color:#6ab0e0">월광석 ${Array.isArray(p)?p.join('~')+'개 확정':(p*100).toFixed(0)+'%'+(msW()>1?' · '+msW()+'개':'')}</span></div>
   <p class="mstat">체력 <b>${fmt(m.hp)}</b> · 공격 <b>${fmt(m.atk)}</b> / ${m.iv}초 · 경험치 <b>${fmt(m.xp)}</b><br>${esc(m.d)}</p>
   <div class="psv">${(MP[id]||[]).map(k=>`<div><b>${PASS[k][0]}</b> ${PASS[k][1]}</div>`).join('')}</div>
   <h3 style="font-size:18px;margin:10px 0 2px">전리품 ${ltN(id)} / 5</h3><p class="mstat" style="margin:0">10장은 운이 아니라 <b>누적 처치 수</b>로 얻어요(원정에 실패해도 처치 수는 남아요). 효과는 어디서나 적용돼요.</p><div class="lts">`+
@@ -3842,7 +3842,7 @@ const PNS=[['2.3',[
   '소탕도 하루 도전 횟수를 1번 써요. 랭킹·최고 기록·도감 처치 수에는 들어가지 않아요. 하드모드는 소탕할 수 없어요.',
   '<b>추가타 3타</b>: 추가타 확률이 100%를 넘는 몫(최대 100%)의 확률로 한 번 더 때려요 — 평타 한 번에 최대 <b>3타</b>.',
   '<b>극대치명</b>: 극치명 확률이 100%를 넘는 몫(치명타 확률 200%를 넘는 몫, 최대 100%)의 확률로 극치명이 <b>극대치명</b>이 돼 극치명 피해가 <b>2배</b>예요. 대신 치명타 확률 200%를 넘는 1%p마다 극치명 피해 +4.5%p 효과는 없어져요.',
-  '<b>월광석 보상 2배</b>: 히데요시 상자(실전·하드모드·소탕)와 이에야스 보상(처치·방패진 붕괴·3페이즈 도달, 소탕 포함)의 월광석이 <b>2배</b>가 돼요.']],['2.2.1',[
+  '<b>월광석 보상 2배</b>: 히데요시 상자(실전·하드모드·소탕)와 원정(일반 몹·혼다·이에야스 처치·방패진 붕괴·3페이즈 도달, 소탕 포함)의 월광석이 <b>2배</b>가 돼요.']],['2.2.1',[
   '<b>아이템 품질 표기 방식 변경</b><br>변경 전: 장비 품질(%·칸의 별)은 <b>주 능력치</b> 품질만 봤어요 — 70% 이상 은별, 90% 이상 금별.<br>변경 후: 장비 품질은 <b>주 능력치와 추가 옵션 모든 줄</b> 품질의 <b>평균</b>이에요. 줄 수에 맞춰 같은 등급 장비 중 <b>상위 약 30%</b>는 은별, <b>상위 약 10%</b>는 금별이에요(장비 정보 맨 윗줄에 품질 %와 은별·금별 표시).',
   '장비 정보에서 <b>줄마다</b> 그 줄의 품질 별도 보여 줘요 — 70% 이상 은별, 90% 이상 금별.',
   '표시만 바뀌었어요. 장비 능력치·합성·부위 교환은 그대로예요.']],['2.2',[
@@ -4931,7 +4931,7 @@ function coHud(){const H=HB;let o=$('coBar');coGs();if(!H||!H.co){if(o)o.style.d
   const b=$('coRbar');if(b)b.setAttribute('width',Math.max(0,150*H.rhp/rMax()));{const g=$('coRgut');if(g){const v=rul('gut')>0&&!H.gut&&!H.rd?'':'none';if(g.style.display!==v)g.style.display=v}}{const sb=(e,w)=>{if(!e)return;w=Math.max(0,Math.min(150,w));e.setAttribute('width',w);e.setAttribute('x',366-w)};sb($('coYshB'),H.yd?0:150*H.ysh/maxHp());sb($('coRshB'),H.rd?0:150*H.rsh/rMax())}
   H.sms.forEach((m,i)=>{const e=$('coS'+i);if(e)e.setAttribute('width',Math.max(0,52*m.hp/m.max))});}
 
-const GV=1797395790;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
+const GV=1797395880;// 배포 버전(deploy.py가 배포할 때 시각으로 바꿈). 더 새 버전이 나오면 옛 창은 저장하지 않고 새로고침
 const RESET_ID='launch-2026-12-10';try{if(localStorage.getItem('yss_reset')!==RESET_ID){localStorage.removeItem(KEY);localStorage.removeItem('yss-auth');localStorage.setItem('yss_reset',RESET_ID)}}catch(_){}
 let st0=fresh();try{const c=localStorage.getItem(KEY);if(c)st0=decode(c)}catch(_){}
 load(st0);
